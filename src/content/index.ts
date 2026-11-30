@@ -1,0 +1,26 @@
+import { habilidades } from "./habilidades";
+import { perfil } from "./perfil";
+import { proyectos } from "./proyectos";
+import { validarContenido } from "./validar";
+
+// Se valida al cargar: si algo está mal, `next dev` muestra el error y `next build` se detiene.
+const { errores, pendientes } = validarContenido({ perfil, proyectos, habilidades });
+
+if (errores.length > 0) {
+  throw new Error(`Contenido con errores:\n- ${errores.join("\n- ")}`);
+}
+
+const esProduccion = process.env.NODE_ENV === "production";
+const permitirPendientes = process.env.PERMITIR_PENDIENTES === "1";
+
+if (esProduccion && !permitirPendientes && pendientes.length > 0) {
+  throw new Error(
+    `No se publica con datos pendientes (${pendientes.length}). Corre «npm run revisar» para ver la lista.\n` +
+      pendientes.map((p) => `- ${p.ruta}: ${p.nota}`).join("\n"),
+  );
+}
+
+export { habilidades, perfil, proyectos };
+export const proyectoDestacado = proyectos.find((p) => p.destacado)!;
+export const otrosProyectos = proyectos.filter((p) => !p.destacado);
+export const proyectosConCaso = proyectos.filter((p) => p.caso);

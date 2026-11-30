@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* Paleta: negro azulado de fondo, verde menta para lo que funciona, ámbar para estados intermedios. */
+@theme {
+  --color-fondo: #070b14;
+  --color-superficie: #0b1220;
+  --color-superficie-2: #0f1a2e;
+  --color-borde: #22304d;
+  --color-borde-fuerte: #2b3a5c;
+  --color-texto: #e6ecf5;
+  --color-suave: #b7c3d6;
+  --color-tenue: #93a1b8;
+  --color-menta: #5eeab5;
+  --color-menta-claro: #a7f5d6;
+  --color-menta-fondo: #0f2a2a;
+  --color-ambar: #f2b441;
+  --color-ambar-fondo: #2a2110;
+  --color-ambar-borde: #6b5320;
+}
+
+@theme inline {
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 1.5rem;
+  }
+
+  body {
+    background-color: var(--color-fondo);
+    background-image:
+      linear-gradient(#0c1322 1px, transparent 1px),
+      linear-gradient(90deg, #0c1322 1px, transparent 1px);
+    background-size: 48px 48px;
+    color: var(--color-texto);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-menta);
+    color: #06231a;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-menta);
+    outline-offset: 3px;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

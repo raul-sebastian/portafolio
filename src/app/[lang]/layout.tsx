@@ -1,0 +1,55 @@
+import type { Metadata } from "next";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
+import { Cabecera } from "@/components/Cabecera";
+import { textoPlano } from "@/components/Txt";
+import { perfil } from "@/content";
+import { esIdioma, idiomasPublicados } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+import "../globals.css";
+
+const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-sans" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono" });
+
+// Solo se generan los idiomas publicados; cualquier otro da 404.
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return idiomasPublicados.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  if (!esIdioma(lang)) return {};
+  const titulo = `${perfil.nombre} · ${textoPlano(perfil.rol, lang)}`;
+  const descripcion = textoPlano(perfil.resumen, lang);
+  return {
+    metadataBase: new URL(perfil.sitio),
+    title: { default: titulo, template: `%s · ${perfil.nombre}` },
+    description: descripcion,
+    alternates: { canonical: `/${lang}/` },
+    openGraph: { type: "website", title: titulo, description: descripcion, url: `/${lang}/` },
+  };
+}
+
+export default async function Layout({ children, params }: { children: ReactNode; params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!esIdioma(lang)) notFound();
+  return (
+    <html lang={lang} className={`${sans.variable} ${mono.variable}`}>
+      <body className="min-h-screen leading-relaxed">
+        <a
+          href="#contenido"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-10 focus:rounded-lg focus:bg-menta focus:px-4 focus:py-2 focus:text-[#06231a]"
+        >
+          {ui(lang).saltar}
+        </a>
+        <Cabecera idioma={lang} />
+        <main id="contenido">{children}</main>
+        <footer className="mx-auto w-full max-w-6xl border-t border-borde px-6 py-6 font-mono text-[0.8125rem] text-tenue">
+          © {new Date().getFullYear()} {perfil.nombre}
+        </footer>
+      </body>
+    </html>
+  );
+}

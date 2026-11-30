@@ -1,0 +1,159 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
+import { Contacto } from "@/components/Contacto";
+import { ExploradorProyecto } from "@/components/ExploradorProyecto";
+import { Insignia } from "@/components/Insignia";
+import { MarcaPendiente, Txt, textoPlano } from "@/components/Txt";
+import { proyectosConCaso } from "@/content";
+import { esPendiente } from "@/content/pendiente";
+import type { Idioma } from "@/i18n/config";
+import { idiomasPublicados } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+
+type Params = Promise<{ lang: string; slug: string }>;
+
+// Una página por cada proyecto con caso de estudio, en cada idioma publicado.
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return idiomasPublicados.flatMap((lang) => proyectosConCaso.map((p) => ({ lang, slug: p.slug })));
+}
+
+function buscar(slug: string) {
+  return proyectosConCaso.find((p) => p.slug === slug);
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { lang, slug } = await params;
+  const p = buscar(slug);
+  if (!p) return {};
+  const idioma = lang as Idioma;
+  return {
+    title: textoPlano(p.nombre, idioma),
+    description: textoPlano(p.resumen, idioma),
+    alternates: { canonical: `/${idioma}/proyectos/${p.slug}/` },
+  };
+}
+
+function Bloque({ titulo, children }: { titulo: string; children: ReactNode }) {
+  return (
+    <section className="grid gap-x-12 gap-y-3 border-t border-borde py-10 md:grid-cols-[14rem_minmax(0,1fr)]">
+      <h2 className="text-xl font-semibold">{titulo}</h2>
+      <div className="flex max-w-[65ch] flex-col gap-4 text-suave">{children}</div>
+    </section>
+  );
+}
+
+export default async function CasoDeEstudio({ params }: { params: Params }) {
+  const { lang, slug } = await params;
+  const idioma = lang as Idioma;
+  const p = buscar(slug);
+  if (!p?.caso) notFound();
+  const caso = p.caso;
+  const t = ui(idioma).proyecto;
+
+  return (
+    <article>
+      <header className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 pb-12 pt-10">
+        <Link href={`/${idioma}/`} className="inline-flex min-h-11 items-center self-start text-[0.9375rem] text-suave hover:text-texto">
+          ← {t.volver}
+        </Link>
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+            <h1 className="m-0 text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.02em]">
+              <Txt t={p.nombre} idioma={idioma} />
+            </h1>
+            <Insignia estado={p.estado} idioma={idioma} />
+          </div>
+          <p className="max-w-[65ch] text-[1.0625rem] text-suave">
+            <Txt t={p.resumen} idioma={idioma} />
+          </p>
+        </div>
+        <dl className="m-0 grid grid-cols-[repeat(auto-fit,minmax(min(15rem,100%),1fr))] gap-x-8 gap-y-4 border-t border-borde pt-5 text-[0.9375rem]">
+          <div className="flex flex-col gap-1">
+            <dt className="font-mono text-xs uppercase tracking-[0.06em] text-tenue">{t.periodo}</dt>
+            <dd className="m-0">
+              <Txt t={p.periodo} idioma={idioma} />
+            </dd>
+          </div>
+          <div className="flex flex-col gap-1">
+            <dt className="font-mono text-xs uppercase tracking-[0.06em] text-tenue">{t.rol}</dt>
+            <dd className="m-0">
+              <Txt t={p.rol} idioma={idioma} />
+            </dd>
+          </div>
+          <div className="flex flex-col gap-1">
+            <dt className="font-mono text-xs uppercase tracking-[0.06em] text-tenue">{t.stack}</dt>
+            <dd className="m-0 font-mono text-[0.875rem]">
+              {esPendiente(p.stack) ? <MarcaPendiente nota={p.stack.nota} /> : p.stack.join(" · ")}
+            </dd>
+          </div>
+        </dl>
+        {p.enlaces && p.enlaces.length > 0 && (
+          <div className="flex flex-wrap gap-x-6">
+            {p.enlaces.map((e) => (
+              <a key={e.href} href={e.href} className="inline-flex min-h-11 items-center font-medium text-menta hover:text-menta-claro">
+                <Txt t={e.etiqueta} idioma={idioma} />
+              </a>
+            ))}
+          </div>
+        )}
+      </header>
+
+      <div className="mx-auto w-full max-w-6xl px-6">
+        <Bloque titulo={t.problema}>
+          <p>
+            <Txt t={caso.problema} idioma={idioma} />
+          </p>
+        </Bloque>
+        <Bloque titulo={t.responsabilidad}>
+          <p>
+            <Txt t={caso.responsabilidad} idioma={idioma} />
+          </p>
+        </Bloque>
+
+        <section className="border-t border-borde py-10">
+          <ExploradorProyecto caso={caso} idioma={idioma} />
+        </section>
+
+        <Bloque titulo={t.retos}>
+          {esPendiente(caso.retos) ? (
+            <MarcaPendiente nota={caso.retos.nota} />
+          ) : (
+            caso.retos.map((r, i) => (
+              <div key={i} className="flex flex-col gap-1">
+                <h3 className="font-semibold text-texto">
+                  <Txt t={r.titulo} idioma={idioma} />
+                </h3>
+                <p>
+                  <Txt t={r.detalle} idioma={idioma} />
+                </p>
+              </div>
+            ))
+          )}
+        </Bloque>
+        <Bloque titulo={t.pruebas}>
+          <p>
+            <Txt t={caso.pruebas} idioma={idioma} />
+          </p>
+        </Bloque>
+        <Bloque titulo={t.aprendizajes}>
+          {esPendiente(caso.aprendizajes) ? (
+            <MarcaPendiente nota={caso.aprendizajes.nota} />
+          ) : (
+            <ul className="m-0 flex list-disc flex-col gap-2 pl-5 marker:text-menta">
+              {caso.aprendizajes.map((a, i) => (
+                <li key={i}>
+                  <Txt t={a} idioma={idioma} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </Bloque>
+      </div>
+
+      <Contacto idioma={idioma} />
+    </article>
+  );
+}

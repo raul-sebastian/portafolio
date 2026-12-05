@@ -27,9 +27,9 @@ export const venueFlow: Proyecto = {
             tipo: "arbol",
             titulo: "Flujo de reservación",
             lineas: [
-              "Elegir espacio, horario y número de personas",
-              "→ Comprobar fechas, capacidad y reservas activas",
-              "→ Si pasa la validación, guardar la reserva",
+              "Elegir espacio, horario y cupo",
+              "→ Revisar cupo y traslapes",
+              "→ Si pasa, guardar la reserva",
             ],
           },
         ],
@@ -47,8 +47,8 @@ export const venueFlow: Proyecto = {
             titulo: "Flujo de asistencia",
             lineas: [
               "Evento → registro de asistente",
-              "Registro → enlace individual representado como QR",
-              "Check-in → guardar estado y hora de llegada",
+              "Registro → enlace con QR",
+              "Check-in → hora de llegada",
             ],
           },
         ],

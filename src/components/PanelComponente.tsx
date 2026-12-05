@@ -35,7 +35,8 @@ export function PanelComponente({ c, idioma }: { c: Componente; idioma: Idioma }
           </>
         )}
       </div>
-      <div className="flex min-w-0 flex-col gap-3">
+      {/* La evidencia (esquemas o código) necesita ancho: ocupa toda la fila. */}
+      <div className="col-span-full flex min-w-0 flex-col gap-3">
         <Subtitulo>{t.evidencia}</Subtitulo>
         {c.evidencia.map((e, i) => (
           <BloqueEvidencia key={i} e={e} idioma={idioma} />

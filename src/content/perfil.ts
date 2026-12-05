@@ -1,4 +1,3 @@
-import { pendiente } from "./pendiente";
 import type { Perfil } from "./tipos";
 
 export const perfil: Perfil = {
@@ -6,7 +5,7 @@ export const perfil: Perfil = {
   rol: "Desarrollador Full-Stack enfocado en Backend",
   disponibilidad: "Disponible para puestos Junior",
   resumen:
-    "Construyo aplicaciones web con Next.js, Prisma y PostgreSQL. Mi proyecto principal es un expediente clínico electrónico con autenticación y control de acceso por roles. Aquí puedes explorar cómo está hecho.",
+    "Construyo aplicaciones web con Next.js, Prisma y PostgreSQL. Mi proyecto principal es un sistema web de expediente clínico con autenticación y control de acceso por rol y por área. Aquí puedes explorar cómo está hecho.",
   busco: "Puesto Junior, Full-Stack o Backend",
   stackPrincipal: "Next.js · TypeScript · Prisma · PostgreSQL",
   formacion: "Ingeniería en Computación, Centro Universitario UAEM Tianguistenco. Titulación esperada: 2027",
@@ -19,6 +18,7 @@ export const perfil: Perfil = {
     github: "https://github.com/raul-sebastian",
     // Quita las barras cuando tengas la URL de tu LinkedIn:
     // linkedin: "https://www.linkedin.com/in/...",
-    cv: pendiente("Coloca tu CV en public/cv/ y escribe aquí su ruta, p. ej. /cv/raul-garcia-cv-es.pdf"),
+    // Fuente editable en cv/cv-es.html (versión pública: sin teléfono ni nombre de la clínica).
+    cv: "/cv/raul-garcia-cv-es.pdf",
   },
 };

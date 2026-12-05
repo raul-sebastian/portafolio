@@ -10,7 +10,7 @@ export interface Pendiente {
 /** Texto en español (string) o en ambos idiomas. */
 export type Texto = string | { es: string; en: string } | Pendiente;
 
-export type Estado = "en-desarrollo" | "en-linea" | "en-pausa";
+export type Estado = "en-desarrollo" | "en-linea" | "en-pausa" | "demo" | "terminado";
 
 export type Evidencia =
   | {
@@ -58,7 +58,8 @@ export interface Proyecto {
   /** Parte de la URL: /es/proyectos/<slug>/ */
   slug: string;
   nombre: Texto;
-  estado: Estado;
+  /** Si aún no se sabe, márcalo con pendiente(): no se publica un estado inventado. */
+  estado: Estado | Pendiente;
   /** Exactamente un proyecto debe ser el destacado. */
   destacado?: boolean;
   resumen: Texto;

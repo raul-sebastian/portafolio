@@ -18,7 +18,7 @@ export const habilidades: Habilidad[] = [
   {
     nombre: "Next.js",
     contexto: "Rutas y pantallas del sistema",
-    enlaceTexto: "Ver la estructura de rutas",
+    enlaceTexto: "Ver las pantallas por rol",
     referencia: { proyecto: "expediente-clinico", componente: "interfaz" },
   },
   {

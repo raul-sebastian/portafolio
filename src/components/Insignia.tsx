@@ -1,14 +1,19 @@
-import type { Estado } from "@/content/tipos";
+import { esPendiente } from "@/content/pendiente";
+import type { Estado, Pendiente } from "@/content/tipos";
 import type { Idioma } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
+import { MarcaPendiente } from "./Txt";
 
 const estilos: Record<Estado, { borde: string; texto: string; punto: string }> = {
   "en-linea": { borde: "border-menta/40", texto: "text-menta", punto: "bg-menta" },
   "en-desarrollo": { borde: "border-ambar-borde", texto: "text-ambar", punto: "bg-ambar" },
   "en-pausa": { borde: "border-borde-fuerte", texto: "text-tenue", punto: "bg-tenue" },
+  demo: { borde: "border-borde-fuerte", texto: "text-suave", punto: "bg-menta" },
+  terminado: { borde: "border-borde-fuerte", texto: "text-suave", punto: "bg-suave" },
 };
 
-export function Insignia({ estado, idioma }: { estado: Estado; idioma: Idioma }) {
+export function Insignia({ estado, idioma }: { estado: Estado | Pendiente; idioma: Idioma }) {
+  if (esPendiente(estado)) return <MarcaPendiente nota={estado.nota} />;
   const e = estilos[estado];
   return (
     <span

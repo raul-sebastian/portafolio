@@ -3,6 +3,7 @@ import { esPendiente } from "@/content/pendiente";
 import type { Componente, Evidencia } from "@/content/tipos";
 import type { Idioma } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
+import { BloqueDesplazable } from "./BloqueDesplazable";
 import { MarcaPendiente, Txt } from "./Txt";
 
 function Subtitulo({ children }: { children: ReactNode }) {
@@ -64,9 +65,9 @@ function BloqueEvidencia({ e, idioma }: { e: Evidencia; idioma: Idioma }) {
         <Txt t={e.titulo} idioma={idioma} />
         {e.tipo === "codigo" && e.fuente && <span className="ml-2 font-mono text-xs text-tenue">{e.fuente}</span>}
       </figcaption>
-      <pre className="m-0 overflow-x-auto rounded-lg border border-borde bg-fondo px-4 py-3.5 font-mono text-[0.8125rem] leading-[1.7] text-[#c9d4e5]">
+      <BloqueDesplazable aviso={ui(idioma).proyecto.deslizar}>
         <code>{lineas.join("\n")}</code>
-      </pre>
+      </BloqueDesplazable>
     </figure>
   );
 }

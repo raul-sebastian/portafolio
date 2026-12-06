@@ -117,6 +117,8 @@ export interface Perfil {
   ubicacion: Texto;
   /** URL pública definitiva; se usa en el sitemap y en las etiquetas para buscadores. */
   sitio: string;
+  /** Repositorio público con el código de este sitio; se enlaza en el pie de página. */
+  codigoSitio?: string;
   contacto: {
     correo: string | Pendiente;
     github: string | Pendiente;

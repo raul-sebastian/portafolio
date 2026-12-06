@@ -14,7 +14,7 @@ export const expedienteClinico: Proyecto = {
   estado: "demo",
   destacado: true,
   resumen:
-    "Aplicación web para que recepción y las áreas de una clínica privada compartan el expediente de cada paciente: visitas, historia clínica, recetas y documentos firmados, con control de acceso por rol y por área. La desarrollé como único programador durante mis prácticas profesionales. Todo lo que se muestra aquí usa datos ficticios.",
+    "Aplicación web para que recepción y las áreas de una clínica privada compartan el expediente de cada paciente, con control de acceso por rol y por área. La desarrollé como único programador en mis prácticas profesionales. Todo lo que se muestra usa datos ficticios.",
   periodo: "Agosto – diciembre 2026 · prácticas profesionales",
   rol: "Desarrollador único: levantamiento de requisitos con la dirección y el personal de las áreas, diseño, desarrollo y pruebas",
   stack: [
@@ -54,7 +54,7 @@ export const expedienteClinico: Proyecto = {
     problema:
       "Cada área de la clínica trabaja con sus propios formatos y su propia hoja impresa. Hacía falta un expediente único: que recepción lo abriera al registrar la visita, que cada área lo completara con sus formatos y que cada persona viera solo lo que le corresponde.",
     responsabilidad:
-      "Fui el único desarrollador. Levanté requisitos con la dirección y con el personal de las áreas (unas cuatro personas, porque el director también atiende medicina general y ultrasonido) para entender cómo trabajan las cinco áreas con formatos propios: medicina general, odontología, análisis clínicos, optometría y ultrasonido. Con eso diseñé el modelo de datos, programé el sistema completo y lo probé. Presenté el resultado a la dirección con un video demostrativo. Al terminar mis prácticas funciona en mi equipo con datos de prueba, pero todavía no se ha instalado en la clínica.",
+      "Fui el único desarrollador. Levanté requisitos con la dirección y el personal de las cinco áreas (medicina general, odontología, análisis clínicos, optometría y ultrasonido), diseñé el modelo de datos, programé el sistema y lo probé. Presenté el resultado a la dirección con un video demostrativo. Hoy funciona en mi equipo con datos de prueba; todavía no se ha instalado en la clínica.",
     arquitectura: [
       {
         id: "interfaz",
@@ -189,7 +189,7 @@ export const expedienteClinico: Proyecto = {
       },
     ],
     pruebas:
-      "404 pruebas automáticas con el ejecutor de pruebas de Node para las reglas del sistema: permisos, recetas, plantillas, laboratorio y recepción. Además, scripts que recorren flujos completos y permisos contra una base de datos de desarrollo. En cada pull request, GitHub Actions corre lint, pruebas, build y revisión de tipos. Todavía no hay pruebas con el personal, porque el sistema no se ha instalado en la clínica: lo probé yo con datos ficticios.",
+      "404 pruebas automáticas (con el ejecutor de pruebas de Node) cubren las reglas del sistema: permisos, recetas, plantillas, laboratorio y recepción. Otros scripts recorren flujos completos contra una base de desarrollo, y en cada pull request GitHub Actions corre lint, pruebas, build y revisión de tipos. Aún no hay pruebas con el personal: lo probé yo con datos ficticios.",
     aprendizajes: [
       "Empezar antes las entrevistas con cada área. Tardé en hacerlas por inseguridad, y eso retrasó tener claros los formatos que cada una necesitaba.",
       "Comunicarme más seguido con el cliente: mostrar avances pequeños a la dirección y acordar prioridades con frecuencia, en lugar de esperar a tener algo terminado.",

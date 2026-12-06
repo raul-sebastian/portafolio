@@ -9,7 +9,7 @@ import { MarcaPendiente, Txt } from "./Txt";
 
 function Fila({ nombre, children }: { nombre: string; children: ReactNode }) {
   return (
-    <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-borde py-4">
+    <div className="flex flex-col gap-1 border-b border-borde py-4 sm:flex-row sm:items-baseline sm:gap-x-6">
       <dt className="w-24 shrink-0 font-mono text-xs uppercase tracking-[0.06em] text-tenue">{nombre}</dt>
       <dd className="m-0 min-w-0 break-words">{children}</dd>
     </div>

@@ -7,6 +7,8 @@ type Capa = {
   nombre: string;
   nota: string;
   z: number;
+  /** Cuánto se separa la capa al «respirar» (px): las de arriba se mueven más. */
+  flote: number;
   cara: string;
   canto: string;
   /** Color de las aristas; por defecto oscuro, claro en la capa más honda. */
@@ -18,6 +20,8 @@ type Capa = {
 
 // Corte isométrico de un sistema: arriba lo que ve la gente, abajo lo que no se ve.
 // El dibujo es decorativo; la lista de capas es lo que leen los lectores de pantalla.
+// Al cargar, las capas salen de una sola placa y luego «respiran»; los datos brillan.
+// Con «reducir movimiento» activado, todo queda quieto.
 export function CorteCapas({ idioma }: { idioma: Idioma }) {
   const t = ui(idioma);
   const capas: Capa[] = [
@@ -26,6 +30,7 @@ export function CorteCapas({ idioma }: { idioma: Idioma }) {
       nombre: t.capas.interfaz,
       nota: t.capas.interfazNota,
       z: 270,
+      flote: 16,
       cara: "#eef1f8",
       canto: "#b9c2d9",
       arriba: 4,
@@ -44,6 +49,7 @@ export function CorteCapas({ idioma }: { idioma: Idioma }) {
       nombre: t.capas.sesion,
       nota: t.capas.sesionNota,
       z: 180,
+      flote: 10,
       cara: "#9db0d8",
       canto: "#7488b8",
       arriba: 18,
@@ -58,6 +64,7 @@ export function CorteCapas({ idioma }: { idioma: Idioma }) {
       nombre: t.capas.permisos,
       nota: t.capas.permisosNota,
       z: 90,
+      flote: 5,
       cara: "#2e5090",
       canto: "#213b6c",
       arriba: 31,
@@ -77,6 +84,7 @@ export function CorteCapas({ idioma }: { idioma: Idioma }) {
       nombre: t.capas.datos,
       nota: t.capas.datosNota,
       z: 0,
+      flote: 0,
       cara: "#070b16",
       canto: "#04070f",
       linea: "rgb(157 176 216 / 0.4)",
@@ -84,7 +92,11 @@ export function CorteCapas({ idioma }: { idioma: Idioma }) {
       dibujo: (
         <div className="absolute inset-[26px] grid grid-cols-3 gap-2.5">
           {Array.from({ length: 6 }, (_, i) => (
-            <span key={i} className="border-[1.5px] border-senal shadow-[0_0_10px_rgb(242_165_65/0.5)]" />
+            <span
+              key={i}
+              className="corte-celda border-[1.5px] border-senal"
+              style={{ "--i": i } as CSSProperties}
+            />
           ))}
         </div>
       ),
@@ -96,11 +108,21 @@ export function CorteCapas({ idioma }: { idioma: Idioma }) {
       <div className="corte" aria-hidden="true">
         <div className="corte-pila">
           {/* Se pintan de abajo hacia arriba para que la interfaz quede encima. */}
-          {[...capas].reverse().map((c) => (
+          {[...capas].reverse().map((c, orden) => (
             <div
               key={c.nivel}
               className="corte-capa"
-              style={{ "--z": `${c.z}px`, "--cara": c.cara, "--canto-color": c.canto, "--linea": c.linea } as CSSProperties}
+              style={
+                {
+                  "--z": `${c.z}px`,
+                  "--flote": `${c.flote}px`,
+                  // La de arriba sale primero, para que nunca la tape una de abajo.
+                  "--orden": capas.length - 1 - orden,
+                  "--cara": c.cara,
+                  "--canto-color": c.canto,
+                  "--linea": c.linea,
+                } as CSSProperties
+              }
             >
               <div className="corte-cara">{c.dibujo}</div>
               <div className="corte-canto-a" />
@@ -113,11 +135,11 @@ export function CorteCapas({ idioma }: { idioma: Idioma }) {
       <figcaption className="sr-only">{t.inicio.corte}</figcaption>
       {/* En escritorio cada etiqueta apunta a su capa; en tableta es una leyenda debajo y en celular va al lado. */}
       <ol className="m-0 grid list-none gap-y-3 border-l-2 border-texto p-0 pl-4 text-[0.875rem] sm:mt-0 sm:grid-cols-2 sm:gap-x-6 sm:border-l-0 sm:border-t-2 sm:pl-0 sm:pt-4 lg:contents">
-        {capas.map((c) => (
+        {capas.map((c, i) => (
           <li
             key={c.nivel}
-            className="flex flex-col lg:absolute lg:top-(--y) lg:left-[calc(var(--izq)+201px*var(--escala))] lg:z-10 lg:flex-row lg:items-center lg:gap-2.5 lg:whitespace-nowrap lg:before:h-[1.5px] lg:before:w-8 lg:before:bg-current lg:before:content-['']"
-            style={{ "--y": `${c.arriba}%` } as CSSProperties}
+            className="corte-etiqueta flex flex-col lg:absolute lg:top-(--y) lg:left-[calc(var(--izq)+201px*var(--escala))] lg:z-10 lg:flex-row lg:items-center lg:gap-2.5 lg:whitespace-nowrap lg:before:h-[1.5px] lg:before:w-8 lg:before:bg-current lg:before:content-['']"
+            style={{ "--y": `${c.arriba}%`, "--i": i } as CSSProperties}
           >
             <span className="flex flex-col">
               <span className="font-semibold">

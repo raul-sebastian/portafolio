@@ -114,6 +114,8 @@ export interface Perfil {
   lema: { linea1: Texto; linea2: Texto };
   /** Primera frase bajo el título: quién eres, en una línea. */
   presentacion: Texto;
+  /** Frase corta bajo el título de la portada: qué haces, en una o dos líneas. */
+  bajada: Texto;
   /** También es la descripción para buscadores. */
   resumen: Texto;
   busco: Texto;

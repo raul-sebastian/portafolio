@@ -6,6 +6,7 @@ export const perfil: Perfil = {
   disponibilidad: "Disponible para puestos Junior",
   lema: { linea1: "Construyo lo que no se ve.", linea2: "Y lo explico." },
   presentacion: "Soy Raúl Sebastián, desarrollador full-stack enfocado en backend.",
+  bajada: "Diseño lo que hay debajo de cada pantalla: sesiones, permisos y datos. Y te muestro cómo lo hago.",
   resumen:
     "Debajo de cada pantalla hay sesiones, permisos y datos: eso es lo que diseño. Mi proyecto principal es un sistema web de expediente clínico; entra y te muestro cómo está hecho.",
   busco: "Puesto Junior, Full-Stack o Backend",

@@ -117,6 +117,7 @@ export function validarContenido({ perfil, proyectos, habilidades }: Contenido):
     exigir(perfil.lema.linea1, "perfil.lema.linea1");
     exigir(perfil.lema.linea2, "perfil.lema.linea2");
     exigir(perfil.presentacion, "perfil.presentacion");
+    exigir(perfil.bajada, "perfil.bajada");
     exigir(perfil.resumen, "perfil.resumen");
     exigir(perfil.busco, "perfil.busco");
     exigir(perfil.formacion, "perfil.formacion");

@@ -49,6 +49,18 @@ export interface CasoDeEstudio {
   aprendizajes: Texto[] | Pendiente;
 }
 
+/** Una cifra verificable del repositorio, p. ej. { valor: "44", etiqueta: "migraciones" }. */
+export interface Cifra {
+  valor: string;
+  etiqueta: Texto;
+}
+
+/** Un punto fuerte del proyecto que lleva al componente donde se explica. */
+export interface Destacado {
+  texto: Texto;
+  componente: string;
+}
+
 export interface Enlace {
   etiqueta: Texto;
   href: string;
@@ -58,6 +70,8 @@ export interface Proyecto {
   /** Parte de la URL: /es/proyectos/<slug>/ */
   slug: string;
   nombre: Texto;
+  /** Nombre breve para etiquetas pequeñas (habilidades). Si falta, se usa `nombre`. */
+  nombreCorto?: Texto;
   /** Si aún no se sabe, márcalo con pendiente(): no se publica un estado inventado. */
   estado: Estado | Pendiente;
   /** Exactamente un proyecto debe ser el destacado. */
@@ -67,16 +81,29 @@ export interface Proyecto {
   rol: Texto;
   stack: string[] | Pendiente;
   enlaces?: Enlace[];
+  /** Cifras para la vista previa de la portada (solo el proyecto destacado). */
+  cifras?: Cifra[];
+  /** Puntos fuertes para la vista previa de la portada; cada uno apunta a un componente. */
+  destacados?: Destacado[];
   /** Sin caso de estudio, el proyecto aparece como tarjeta sin página propia. */
   caso?: CasoDeEstudio;
 }
 
+/** Dónde se usó una tecnología. Con `componente`, el enlace abre esa parte del caso de estudio. */
+export interface Uso {
+  proyecto: string;
+  componente?: string;
+}
+
 export interface Habilidad {
   nombre: string;
-  contexto: Texto;
-  enlaceTexto: Texto;
-  /** Debe apuntar a un componente real; si no existe, el build falla. */
-  referencia: { proyecto: string; componente: string };
+  /** Debe apuntar a proyectos y componentes reales; si no existen, el build falla. */
+  usos: Uso[];
+}
+
+export interface GrupoHabilidades {
+  titulo: Texto;
+  habilidades: Habilidad[];
 }
 
 export interface Perfil {

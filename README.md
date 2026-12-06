@@ -18,7 +18,7 @@ npm run dev          # http://localhost:3000/es/
 ```
 src/content/          ← lo único que editas para cambiar textos
   perfil.ts           nombre, rol, resumen, contacto, CV
-  habilidades.ts      tecnologías y el componente que las demuestra
+  habilidades.ts      tecnologías por grupo y dónde se usó cada una
   proyectos/
     index.ts          lista y orden de los proyectos
     expediente-clinico.ts
@@ -45,7 +45,7 @@ Así no se puede publicar nada inventado por accidente. Para una vista previa pr
 1. `cp src/content/proyectos/_plantilla.ts src/content/proyectos/mi-proyecto.ts`
 2. Cambia `slug`, el nombre de la constante y rellena los campos.
 3. Agrégalo a la lista de `src/content/proyectos/index.ts`.
-4. Opcional: agrega habilidades que apunten a sus componentes en `habilidades.ts`.
+4. Opcional: en `habilidades.ts`, agrega el proyecto a los `usos` de las tecnologías que usaste.
 5. `npm run revisar` y después `npm run dev` para verlo.
 
 Sin `caso`, el proyecto aparece como tarjeta en «Otros proyectos». Con `caso`, obtiene su propia página en `/es/proyectos/<slug>/`.

@@ -10,6 +10,7 @@ import type { Proyecto } from "../tipos";
 export const expedienteClinico: Proyecto = {
   slug: "expediente-clinico",
   nombre: "Sistema web de expediente clínico",
+  nombreCorto: "Expediente clínico",
   estado: "demo",
   destacado: true,
   resumen:
@@ -26,6 +27,28 @@ export const expedienteClinico: Proyecto = {
     "Tailwind CSS",
     "Zod",
     "GitHub Actions",
+  ],
+  // Cifras del repositorio al terminar las prácticas (las mismas del componente «datos»).
+  cifras: [
+    { valor: "5", etiqueta: "áreas clínicas" },
+    { valor: "33", etiqueta: "modelos de datos" },
+    { valor: "44", etiqueta: "migraciones" },
+    { valor: "404", etiqueta: "pruebas automáticas" },
+    { valor: "109", etiqueta: "pull requests" },
+  ],
+  destacados: [
+    {
+      texto: "Permisos por rol y por área, revisados en el servidor en cada página y cada acción.",
+      componente: "autorizacion",
+    },
+    {
+      texto: "Sesiones que caducan por inactividad y se invalidan al cambiar la contraseña.",
+      componente: "autenticacion",
+    },
+    {
+      texto: "Documentos firmados que ya no se editan y bitácoras que PostgreSQL protege contra cambios.",
+      componente: "base-de-datos",
+    },
   ],
   caso: {
     problema:

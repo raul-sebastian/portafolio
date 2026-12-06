@@ -38,11 +38,13 @@ const es = {
     deslizar: "Desliza para ver todo →",
     otros: "Otros proyectos",
     abrir: "Abrir",
+    cifras: "Cifras del repositorio",
+    verComo: "Ver cómo funciona",
   },
   habilidades: {
     eyebrow: "Habilidades",
     titulo: "Tecnologías, con el lugar donde las usé",
-    ayuda: "Cada fila lleva a la parte del proyecto donde se puede comprobar.",
+    ayuda: "Cada etiqueta lleva al proyecto donde la usé, y a la parte exacta cuando está documentada.",
   },
   contacto: {
     eyebrow: "Contacto",
@@ -104,11 +106,13 @@ const en: Diccionario = {
     deslizar: "Scroll to see more →",
     otros: "Other projects",
     abrir: "Open",
+    cifras: "Repository figures",
+    verComo: "See how it works",
   },
   habilidades: {
     eyebrow: "Skills",
     titulo: "Technologies, and where I used them",
-    ayuda: "Each row links to the part of the project where you can check it.",
+    ayuda: "Each tag links to the project where I used it, and to the exact part when it is documented.",
   },
   contacto: {
     eyebrow: "Contact",

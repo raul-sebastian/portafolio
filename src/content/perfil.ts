@@ -4,8 +4,10 @@ export const perfil: Perfil = {
   nombre: "Raúl García",
   rol: "Desarrollador Full-Stack enfocado en Backend",
   disponibilidad: "Disponible para puestos Junior",
+  lema: { linea1: "Construyo lo que no se ve.", linea2: "Y lo explico." },
+  presentacion: "Soy Raúl García, desarrollador full-stack enfocado en backend.",
   resumen:
-    "Construyo aplicaciones web de punta a punta, con el foco en el backend: modelo de datos, autenticación y permisos. Mi proyecto principal es un sistema web de expediente clínico; aquí puedes explorar cómo está hecho.",
+    "Debajo de cada pantalla hay sesiones, permisos y datos: eso es lo que diseño. Mi proyecto principal es un sistema web de expediente clínico; baja y te muestro cómo está hecho.",
   busco: "Puesto Junior, Full-Stack o Backend",
   stackPrincipal: "Next.js · TypeScript · Prisma · PostgreSQL",
   formacion: "Ingeniería en Computación, Centro Universitario UAEM Tianguistenco. Titulación esperada: 2027",

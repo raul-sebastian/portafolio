@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { perfil } from "@/content";
 import "./globals.css";
 
 // 404 para cualquier dirección que no existe. Como el layout principal vive en
 // [lang], esta página trae sus propias fuentes y estilos.
-const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-sans" });
+// Archivo variable con eje de anchura: los títulos usan la versión expandida.
+const sans = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono" });
 
 export const metadata: Metadata = {
@@ -18,7 +19,7 @@ export default function GlobalNotFound() {
     <html lang="es" className={`${sans.variable} ${mono.variable}`}>
       <body className="min-h-screen leading-relaxed">
         <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-center gap-5 px-6 py-16">
-          <p className="font-mono text-[0.8125rem] tracking-[0.04em] text-menta">Error 404</p>
+          <p className="font-mono text-[0.8125rem] tracking-[0.04em] text-accion">Error 404</p>
           <h1 className="text-[clamp(2.25rem,6vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.025em]">
             Esta página no existe
           </h1>
@@ -28,13 +29,13 @@ export default function GlobalNotFound() {
           <div className="flex flex-wrap gap-3 pt-2">
             <a
               href="/es/"
-              className="inline-flex min-h-12 items-center rounded-lg bg-menta px-5 font-semibold text-[#06231a] hover:bg-menta-claro"
+              className="inline-flex min-h-12 items-center rounded-lg bg-accion px-5 font-semibold text-fondo hover:bg-accion-hover"
             >
               Ir al inicio
             </a>
             <a
               href="/es/#contacto"
-              className="inline-flex min-h-12 items-center rounded-lg border border-borde-fuerte px-5 font-medium text-texto hover:border-menta"
+              className="inline-flex min-h-12 items-center rounded-lg border border-borde-fuerte px-5 font-medium text-texto hover:border-accion"
             >
               Contacto
             </a>

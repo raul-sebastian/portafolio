@@ -6,13 +6,15 @@ export const perfil: Perfil = {
   disponibilidad: "Disponible para puestos Junior",
   lema: { linea1: "Construyo lo que no se ve.", linea2: "Y lo explico." },
   presentacion: "Soy Raúl Sebastián, desarrollador full-stack enfocado en backend.",
-  bajada: "Diseño lo que hay debajo de cada pantalla: sesiones, permisos y datos. Y te muestro cómo lo hago.",
+  bajada: "Desarrollo sistemas web seguros, de la interfaz a la base de datos, y te explico cada decisión que tomo.",
   resumen:
     "Debajo de cada pantalla hay sesiones, permisos y datos: eso es lo que diseño. Mi proyecto principal es un sistema web de expediente clínico; entra y te muestro cómo está hecho.",
   busco: "Puesto Junior, Full-Stack o Backend",
   stackPrincipal: "Next.js · TypeScript · Prisma · PostgreSQL",
   formacion: "Ingeniería en Computación, Centro Universitario UAEM Tianguistenco. Titulación esperada: 2027",
   ubicacion: "Estado de México · Remoto (preferente) o presencial · Abierto a reubicación",
+  // Provisional hasta elegir el nombre de la marca.
+  marca: { monograma: "rs" },
   // Dirección pública actual (Cloudflare Pages). Cámbiala cuando conectes tu dominio.
   sitio: "https://raul-garcia-dev.pages.dev",
   codigoSitio: "https://github.com/raul-sebastian/portafolio",

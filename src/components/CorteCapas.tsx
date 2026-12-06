@@ -90,7 +90,7 @@ export function CorteCapas({ idioma }: { idioma: Idioma }) {
       linea: "rgb(157 176 216 / 0.4)",
       arriba: 44,
       dibujo: (
-        <div className="absolute inset-[26px] grid grid-cols-3 gap-2.5">
+        <div className="absolute inset-[26px] grid grid-cols-3 gap-2.5 [background:radial-gradient(closest-side,rgb(242_165_65/0.16),transparent)]">
           {Array.from({ length: 6 }, (_, i) => (
             <span
               key={i}

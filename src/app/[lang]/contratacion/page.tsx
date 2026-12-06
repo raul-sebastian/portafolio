@@ -7,8 +7,8 @@ import { titulo2 } from "@/components/estilos";
 import { Habilidades } from "@/components/Habilidades";
 import { Insignia } from "@/components/Insignia";
 import { Nivel } from "@/components/Nivel";
-import { MarcaPendiente, Txt, textoPlano } from "@/components/Txt";
-import { otrosProyectos, perfil, proyectoDestacado } from "@/content";
+import { Txt, textoPlano } from "@/components/Txt";
+import { perfil, proyectoDestacado } from "@/content";
 import { imagenCompartir } from "@/content/compartir";
 import { esPendiente } from "@/content/pendiente";
 import type { Idioma } from "@/i18n/config";
@@ -72,7 +72,7 @@ export default async function Contratacion({ params }: { params: Params }) {
         </dl>
       </Banda>
 
-      {/* N1: el proyecto principal en vista previa y los demás proyectos. */}
+      {/* N1: el proyecto principal en vista previa; la lista completa está en /proyectos/. */}
       <Banda tono="n1" id="proyecto" className="flex flex-col gap-8 py-20">
         <Nivel n={1}>{t.niveles.proyectos}</Nivel>
         <div className="flex flex-col gap-4">
@@ -116,55 +116,21 @@ export default async function Contratacion({ params }: { params: Params }) {
           </ul>
         )}
 
-        <Link
-          href={casoPrincipal}
-          className="inline-flex min-h-12 items-center self-start bg-accion px-5 font-semibold text-sobre-accion hover:bg-accion-hover"
-        >
-          {t.proyecto.verCaso} →
-        </Link>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+          <Link
+            href={casoPrincipal}
+            className="inline-flex min-h-12 items-center bg-accion px-5 font-semibold text-sobre-accion hover:bg-accion-hover"
+          >
+            {t.proyecto.verCaso} →
+          </Link>
 
-        {otrosProyectos.length > 0 && (
-          <div id="otros" className="flex scroll-mt-6 flex-col gap-5 pt-10">
-            <Etiqueta>{t.proyecto.otros}</Etiqueta>
-            <ul className="m-0 grid list-none border-t-2 border-texto p-0 md:grid-cols-2">
-              {otrosProyectos.map((o) => (
-                <li key={o.slug} className="flex flex-col gap-3 border-b border-borde py-6 md:border-b-0 md:px-6 md:first:pl-0 md:[&+&]:border-l">
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                    <h3 className="m-0 text-2xl font-extrabold tracking-[-0.02em] [font-stretch:115%]">
-                      <Txt t={o.nombre} idioma={idioma} />
-                    </h3>
-                    <Insignia estado={o.estado} idioma={idioma} />
-                  </div>
-                  <p className="m-0 text-suave">
-                    <Txt t={o.resumen} idioma={idioma} />
-                  </p>
-                  <div className="font-mono text-[0.8125rem] text-tenue">
-                    {esPendiente(o.stack) ? <MarcaPendiente nota={o.stack.nota} /> : o.stack.join(" · ")}
-                  </div>
-                  <div className="mt-auto flex flex-wrap gap-x-5">
-                    {o.caso && (
-                      <Link
-                        href={`/${idioma}/proyectos/${o.slug}/`}
-                        className="inline-flex min-h-11 items-center font-semibold underline decoration-2 underline-offset-[6px] hover:decoration-senal"
-                      >
-                        {t.proyecto.verCaso}
-                      </Link>
-                    )}
-                    {o.enlaces?.map((e) => (
-                      <a
-                        key={e.href}
-                        href={e.href}
-                        className="inline-flex min-h-11 items-center font-semibold underline decoration-2 underline-offset-[6px] hover:decoration-senal"
-                      >
-                        <Txt t={e.etiqueta} idioma={idioma} />
-                      </a>
-                    ))}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+          <Link
+            href={`/${idioma}/proyectos/`}
+            className="inline-flex min-h-11 items-center font-semibold underline decoration-2 underline-offset-[6px] hover:decoration-senal"
+        >
+            {t.proyecto.todos} →
+          </Link>
+        </div>
       </Banda>
 
       {/* N2: las cifras del repositorio, en grande; el detalle está en «Cómo lo compruebo» del caso. */}

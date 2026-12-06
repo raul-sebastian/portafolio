@@ -3,6 +3,7 @@ import type { Idioma } from "./config";
 // Textos fijos de la interfaz. El contenido (proyectos, perfil) vive en src/content.
 const es = {
   nav: {
+    proyectos: "Proyectos",
     contratacion: "Contratación",
     contacto: "Contacto",
     principal: "Secciones",
@@ -23,6 +24,11 @@ const es = {
     pruebasTitulo: "Lo que respalda lo que digo.",
     pruebasVer: "Ver cómo lo compruebo",
     corte: "Las capas de un sistema",
+  },
+  paginaProyectos: {
+    eyebrow: "Proyectos",
+    titulo: "Lo que he construido",
+    ayuda: "Sistemas reales, con su problema, su arquitectura y cómo los pruebo. Abre cualquiera para ver cómo está hecho por dentro.",
   },
   contratacion: {
     titulo: "Contratación",
@@ -47,7 +53,8 @@ const es = {
   proyecto: {
     principal: "Proyecto principal",
     verCaso: "Ver el caso de estudio completo",
-    volver: "Volver al inicio",
+    volver: "Todos los proyectos",
+    todos: "Ver todos los proyectos",
     periodo: "Periodo",
     rol: "Mi rol",
     stack: "Tecnologías",
@@ -82,6 +89,7 @@ const es = {
     cv: "CV",
     titulo: "¿Hablamos?",
     ayuda: "Escríbeme por correo o descarga mi CV. Respondo pronto.",
+    ayudaPagina: "¿Quieres sumarme a tu equipo o tienes un proyecto en mente? Escríbeme por correo y te respondo pronto.",
     cvDescargar: "Descargar CV (PDF)",
   },
   estado: {
@@ -103,6 +111,7 @@ type Diccionario = { [K in keyof typeof es]: (typeof es)[K] extends string ? str
 
 const en: Diccionario = {
   nav: {
+    proyectos: "Projects",
     contratacion: "Hiring",
     contacto: "Contact",
     principal: "Sections",
@@ -123,6 +132,11 @@ const en: Diccionario = {
     pruebasTitulo: "What backs up what I say.",
     pruebasVer: "See how I test it",
     corte: "The layers of a system",
+  },
+  paginaProyectos: {
+    eyebrow: "Projects",
+    titulo: "What I have built",
+    ayuda: "Real systems, with their problem, architecture and how I test them. Open any of them to see how it is built inside.",
   },
   contratacion: {
     titulo: "Hiring",
@@ -147,7 +161,8 @@ const en: Diccionario = {
   proyecto: {
     principal: "Main project",
     verCaso: "Read the full case study",
-    volver: "Back to home",
+    volver: "All projects",
+    todos: "See all projects",
     periodo: "Timeline",
     rol: "My role",
     stack: "Technologies",
@@ -182,6 +197,7 @@ const en: Diccionario = {
     cv: "Résumé",
     titulo: "Let's talk",
     ayuda: "Email me or download my résumé. I reply quickly.",
+    ayudaPagina: "Want me on your team or have a project in mind? Email me and I will reply soon.",
     cvDescargar: "Download résumé (PDF)",
   },
   estado: {

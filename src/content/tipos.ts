@@ -122,6 +122,8 @@ export interface Perfil {
   stackPrincipal: string;
   formacion: Texto;
   ubicacion: Texto;
+  /** Marca de la cabecera, separada del nombre: hoy un monograma; mañana, el logo de la marca. */
+  marca: { monograma: string };
   /** URL pública definitiva; se usa en el sitemap y en las etiquetas para buscadores. */
   sitio: string;
   /** Repositorio público con el código de este sitio; se enlaza en el pie de página. */

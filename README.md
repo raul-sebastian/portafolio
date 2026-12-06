@@ -62,6 +62,10 @@ Cada componente lleva una lista de evidencias de tres tipos:
 
 Antes de pegar código del expediente clínico: quita nombres, datos de pacientes, URLs internas y cualquier secreto.
 
+## Revisión automática
+
+Cada pull request y cada cambio en `main` corre en GitHub Actions (`.github/workflows/revisar.yml`) lo mismo que haces a mano: `npm run revisar`, `npm run typecheck` y `npm run build`. Si algo falla, el PR muestra una cruz roja con el paso que falló.
+
 ## Publicar en Cloudflare Pages
 
 1. Sube este repositorio a GitHub.

@@ -118,6 +118,7 @@ export function validarContenido({ perfil, proyectos, habilidades }: Contenido):
     exigir(perfil.lema.linea2, "perfil.lema.linea2");
     exigir(perfil.presentacion, "perfil.presentacion");
     exigir(perfil.bajada, "perfil.bajada");
+    if (!/^\S{1,4}$/.test(perfil.marca.monograma)) errores.push("perfil.marca.monograma debe tener de 1 a 4 caracteres, sin espacios.");
     exigir(perfil.resumen, "perfil.resumen");
     exigir(perfil.busco, "perfil.busco");
     exigir(perfil.formacion, "perfil.formacion");

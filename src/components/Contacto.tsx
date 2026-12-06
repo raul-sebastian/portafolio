@@ -26,15 +26,23 @@ function Valor({ v, href }: { v: string | Pendiente; href?: (s: string) => strin
   );
 }
 
-export function Contacto({ idioma, nivel }: { idioma: Idioma; nivel?: number }) {
+/** `principal`: es el contenido de la página /contacto/ (título h1 y texto para ambos públicos). */
+export function Contacto({ idioma, nivel, principal = false }: { idioma: Idioma; nivel?: number; principal?: boolean }) {
   const t = ui(idioma).contacto;
   const { correo, github, linkedin, cv } = perfil.contacto;
   return (
-    <section id="contacto" className="grid scroll-mt-6 gap-x-16 gap-y-8 pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+    <section
+      id="contacto"
+      className={`grid scroll-mt-6 gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] ${principal ? "pt-10 sm:pt-14" : "pt-24"}`}
+    >
       <div className="flex min-w-0 flex-col gap-4">
         <Nivel n={nivel}>{t.eyebrow}</Nivel>
-        <h2 className={`${titulo2} mt-1`}>{t.titulo}</h2>
-        <p className="m-0 max-w-[40ch] text-[1.0625rem] text-suave">{t.ayuda}</p>
+        {principal ? (
+          <h1 className={`${titulo2} mt-1`}>{t.titulo}</h1>
+        ) : (
+          <h2 className={`${titulo2} mt-1`}>{t.titulo}</h2>
+        )}
+        <p className="m-0 max-w-[40ch] text-[1.0625rem] text-suave">{principal ? t.ayudaPagina : t.ayuda}</p>
       </div>
       <dl className="m-0 flex min-w-0 flex-col self-end border-t-2 border-texto">
         <Fila nombre={t.correo}>

@@ -65,7 +65,7 @@ export default async function CasoDeEstudio({ params }: { params: Params }) {
   return (
     <article>
       <header className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 pb-12 pt-10">
-        <Link href={`/${idioma}/`} className="inline-flex min-h-11 items-center self-start text-[0.9375rem] text-suave hover:text-texto">
+        <Link href={`/${idioma}/proyectos/`} className="inline-flex min-h-11 items-center self-start text-[0.9375rem] text-suave hover:text-texto">
           ← {t.volver}
         </Link>
         <div className="flex flex-col gap-4">

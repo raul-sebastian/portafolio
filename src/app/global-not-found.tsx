@@ -34,7 +34,7 @@ export default function GlobalNotFound() {
               Ir al inicio
             </a>
             <a
-              href="/es/contratacion/#contacto"
+              href="/es/contacto/"
               className="inline-flex min-h-12 items-center rounded-lg border border-borde-fuerte px-5 font-medium text-texto hover:border-enlace"
             >
               Contacto

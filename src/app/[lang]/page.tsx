@@ -25,7 +25,7 @@ export default async function Inicio({ params }: { params: Promise<{ lang: strin
             </p>
             <h1 className="m-0 text-[clamp(2.75rem,7.4vw,4.5rem)] font-extrabold leading-[0.92] tracking-[-0.045em] [font-stretch:120%] lg:text-[clamp(2.75rem,min(5.4vw,9.2svh),4.5rem)]">
               <Txt t={perfil.lema.linea1} idioma={idioma} />{" "}
-              <span className="block text-transparent [-webkit-text-stroke:2px_var(--color-texto)]">
+              <span className="block text-enlace">
                 <Txt t={perfil.lema.linea2} idioma={idioma} />
               </span>
             </h1>
@@ -33,27 +33,30 @@ export default async function Inicio({ params }: { params: Promise<{ lang: strin
               <Txt t={perfil.bajada} idioma={idioma} />
             </p>
 
-            {/* Dos puertas, una por objetivo: empleo (con su página) y freelance (por ahora, por correo). */}
-            <div className="grid gap-3 pt-1 sm:grid-cols-2 sm:max-w-[34rem]">
-              <Link
-                href={`/${idioma}/contratacion/`}
-                className="group flex flex-col gap-0.5 bg-accion px-5 py-3 text-sobre-accion hover:bg-accion-hover"
-              >
-                <span className="font-semibold">
-                  {t.inicio.empresa} <span aria-hidden="true">→</span>
-                </span>
-                <span className="text-[0.8125rem] opacity-80">{t.inicio.empresaNota}</span>
-              </Link>
-              {!esPendiente(correo) && (
-                <a
-                  href={`mailto:${correo}?subject=${encodeURIComponent(t.inicio.freelanceAsunto)}`}
-                  className="group flex flex-col gap-0.5 border-2 border-texto px-5 py-[0.625rem] text-texto hover:bg-texto hover:text-fondo"
+            {/* Dos puertas, una por objetivo: empleo (con su página) y freelance (por ahora, por correo).
+                Cada botón dice una sola cosa; la nota va debajo, fuera de la caja. */}
+            <div className="flex flex-wrap gap-x-4 gap-y-4 pt-1">
+              <div className="flex flex-col gap-2">
+                <Link
+                  href={`/${idioma}/contratacion/`}
+                  className="inline-flex min-h-12 items-center gap-2 bg-accion px-6 font-semibold text-sobre-accion transition-colors hover:bg-accion-hover"
                 >
-                  <span className="font-semibold">
-                    {t.inicio.freelance} <span aria-hidden="true">→</span>
-                  </span>
-                  <span className="text-[0.8125rem] opacity-80">{t.inicio.freelanceNota}</span>
-                </a>
+                  {t.inicio.empresa}
+                  <span aria-hidden="true">→</span>
+                </Link>
+                <span className="font-mono text-xs text-tenue">{t.inicio.empresaNota}</span>
+              </div>
+              {!esPendiente(correo) && (
+                <div className="flex flex-col gap-2">
+                  <a
+                    href={`mailto:${correo}?subject=${encodeURIComponent(t.inicio.freelanceAsunto)}`}
+                    className="inline-flex min-h-12 items-center gap-2 border border-borde-fuerte px-6 font-semibold text-texto transition-colors hover:border-texto"
+                  >
+                    {t.inicio.freelance}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <span className="font-mono text-xs text-tenue">{t.inicio.freelanceNota}</span>
+                </div>
               )}
             </div>
           </div>

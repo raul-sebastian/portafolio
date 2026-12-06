@@ -3,6 +3,7 @@ import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Cabecera } from "@/components/Cabecera";
+import { EnlaceArriba } from "@/components/EnlaceArriba";
 import { textoPlano } from "@/components/Txt";
 import { perfil } from "@/content";
 import { imagenCompartir } from "@/content/compartir";
@@ -65,9 +66,7 @@ export default async function Layout({ children, params }: { children: ReactNode
                   {ui(lang).pie.codigo} <span aria-hidden="true">&nbsp;↗</span>
                 </a>
               )}
-              <a href="#contenido" className="inline-flex min-h-11 items-center hover:text-texto">
-                {ui(lang).pie.arriba} <span aria-hidden="true">&nbsp;↑</span>
-              </a>
+              <EnlaceArriba texto={ui(lang).pie.arriba} portada={`/${lang}/`} />
             </span>
           </div>
         </footer>

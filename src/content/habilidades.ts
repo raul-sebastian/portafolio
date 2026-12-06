@@ -1,36 +1,89 @@
-import type { Habilidad } from "./tipos";
+import type { GrupoHabilidades } from "./tipos";
 
-// Solo entra una tecnología si apunta a un componente real de un proyecto.
-// Si la referencia no existe, `npm run build` falla.
-export const habilidades: Habilidad[] = [
+// Solo entra una tecnología si apunta a un proyecto real donde se usó.
+// Con `componente`, el enlace abre esa parte del caso de estudio.
+// Si un proyecto o componente no existe, `npm run build` falla.
+export const habilidades: GrupoHabilidades[] = [
   {
-    nombre: "PostgreSQL",
-    contexto: "Modelado relacional del expediente y de las áreas clínicas",
-    enlaceTexto: "Ver el modelo de datos",
-    referencia: { proyecto: "expediente-clinico", componente: "base-de-datos" },
+    titulo: "Backend y datos",
+    habilidades: [
+      {
+        nombre: "PostgreSQL",
+        usos: [
+          { proyecto: "expediente-clinico", componente: "base-de-datos" },
+          { proyecto: "venueflow", componente: "asistencia" },
+        ],
+      },
+      {
+        nombre: "Prisma",
+        usos: [
+          { proyecto: "expediente-clinico", componente: "datos" },
+          { proyecto: "venueflow", componente: "reservaciones" },
+        ],
+      },
+      {
+        nombre: "Server Actions",
+        usos: [{ proyecto: "expediente-clinico", componente: "interfaz" }],
+      },
+    ],
   },
   {
-    nombre: "Prisma",
-    contexto: "Acceso a datos y migraciones",
-    enlaceTexto: "Ver el acceso a datos",
-    referencia: { proyecto: "expediente-clinico", componente: "datos" },
+    titulo: "Seguridad",
+    habilidades: [
+      {
+        nombre: "Autenticación",
+        usos: [{ proyecto: "expediente-clinico", componente: "autenticacion" }],
+      },
+      {
+        nombre: "Permisos por rol y área",
+        usos: [{ proyecto: "expediente-clinico", componente: "autorizacion" }],
+      },
+      {
+        nombre: "Bitácoras de auditoría",
+        usos: [{ proyecto: "expediente-clinico", componente: "base-de-datos" }],
+      },
+    ],
   },
   {
-    nombre: "Next.js",
-    contexto: "Rutas y pantallas del sistema",
-    enlaceTexto: "Ver las pantallas por rol",
-    referencia: { proyecto: "expediente-clinico", componente: "interfaz" },
+    titulo: "Frontend",
+    habilidades: [
+      {
+        nombre: "Next.js",
+        usos: [
+          { proyecto: "expediente-clinico", componente: "interfaz" },
+          { proyecto: "venueflow" },
+          { proyecto: "atomiccurious" },
+        ],
+      },
+      {
+        nombre: "TypeScript",
+        usos: [{ proyecto: "expediente-clinico" }, { proyecto: "venueflow" }, { proyecto: "atomiccurious" }],
+      },
+      {
+        nombre: "Tailwind CSS",
+        usos: [{ proyecto: "expediente-clinico" }, { proyecto: "venueflow" }, { proyecto: "atomiccurious" }],
+      },
+    ],
   },
   {
-    nombre: "Autenticación",
-    contexto: "Sesiones del personal y protección de rutas",
-    enlaceTexto: "Ver la autenticación",
-    referencia: { proyecto: "expediente-clinico", componente: "autenticacion" },
-  },
-  {
-    nombre: "Autorización",
-    contexto: "Restricciones de acceso por rol y por área",
-    enlaceTexto: "Ver las reglas de acceso",
-    referencia: { proyecto: "expediente-clinico", componente: "autorizacion" },
+    titulo: "Servicios y herramientas",
+    habilidades: [
+      {
+        nombre: "GitHub Actions",
+        usos: [{ proyecto: "expediente-clinico" }],
+      },
+      {
+        nombre: "Stripe",
+        usos: [{ proyecto: "atomiccurious" }],
+      },
+      {
+        nombre: "Supabase",
+        usos: [{ proyecto: "atomiccurious" }],
+      },
+      {
+        nombre: "Resend",
+        usos: [{ proyecto: "atomiccurious" }],
+      },
+    ],
   },
 ];

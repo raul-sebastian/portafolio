@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Contacto } from "@/components/Contacto";
 import { Etiqueta } from "@/components/Etiqueta";
-import { ExploradorProyecto } from "@/components/ExploradorProyecto";
 import { Habilidades } from "@/components/Habilidades";
 import { Insignia } from "@/components/Insignia";
 import { MarcaPendiente, Txt } from "@/components/Txt";
@@ -67,7 +66,7 @@ export default async function Inicio({ params }: { params: Promise<{ lang: strin
         </dl>
       </section>
 
-      {/* Proyecto principal con su arquitectura explorable. */}
+      {/* Vista previa del proyecto principal: cifras y puntos fuertes; el detalle vive en su caso de estudio. */}
       <section id="proyecto" className="mx-auto flex w-full max-w-6xl flex-col gap-7 px-6 py-16">
         <div className="flex flex-col gap-3">
           <Etiqueta>{t.proyecto.principal}</Etiqueta>
@@ -81,10 +80,56 @@ export default async function Inicio({ params }: { params: Promise<{ lang: strin
             <Txt t={p.resumen} idioma={idioma} />
           </p>
         </div>
-        {p.caso && <ExploradorProyecto caso={p.caso} idioma={idioma} />}
+
+        {p.cifras && p.cifras.length > 0 && (
+          <div className="flex flex-col gap-3">
+            <Etiqueta>{t.proyecto.cifras}</Etiqueta>
+            <dl className="m-0 grid grid-cols-2 border-y border-borde sm:grid-cols-3 lg:grid-cols-5">
+              {p.cifras.map((c) => (
+                <div key={c.valor} className="flex flex-col-reverse gap-1 py-5 pr-4">
+                  <dt className="text-[0.9375rem] text-suave">
+                    <Txt t={c.etiqueta} idioma={idioma} />
+                  </dt>
+                  <dd className="m-0 font-mono text-[clamp(1.75rem,3.5vw,2.25rem)] font-medium leading-none text-texto">
+                    {c.valor}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+
+        {p.destacados && p.destacados.length > 0 && (
+          <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(17rem,100%),1fr))] gap-4 p-0">
+            {p.destacados.map((d) => {
+              const c = p.caso?.arquitectura.find((x) => x.id === d.componente);
+              return (
+                <li key={d.componente}>
+                  <Link
+                    href={`/${idioma}/proyectos/${p.slug}/#componente-${d.componente}`}
+                    className="group flex h-full flex-col gap-3 rounded-2xl border border-borde bg-superficie p-5 hover:border-menta sm:p-6"
+                  >
+                    {c && (
+                      <span className="font-mono text-xs uppercase tracking-[0.08em] text-menta">
+                        <Txt t={c.etiqueta} idioma={idioma} />
+                      </span>
+                    )}
+                    <span className="text-texto">
+                      <Txt t={d.texto} idioma={idioma} />
+                    </span>
+                    <span className="mt-auto text-[0.9375rem] font-medium text-suave group-hover:text-menta">
+                      {t.proyecto.verComo} →
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+
         <Link
           href={`/${idioma}/proyectos/${p.slug}/`}
-          className="inline-flex min-h-11 items-center self-start font-medium text-menta hover:text-menta-claro"
+          className="inline-flex min-h-12 items-center self-start rounded-lg bg-menta px-5 font-semibold text-[#06231a] hover:bg-menta-claro"
         >
           {t.proyecto.verCaso} →
         </Link>

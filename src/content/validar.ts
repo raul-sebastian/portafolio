@@ -2,12 +2,12 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { idiomasPublicados } from "../i18n/config";
 import { esPendiente } from "./pendiente";
-import type { Habilidad, Perfil, Proyecto, Texto } from "./tipos";
+import type { GrupoHabilidades, Perfil, Proyecto, Texto } from "./tipos";
 
 export interface Contenido {
   perfil: Perfil;
   proyectos: Proyecto[];
-  habilidades: Habilidad[];
+  habilidades: GrupoHabilidades[];
 }
 
 export interface ResultadoValidacion {
@@ -38,7 +38,7 @@ export function validarContenido({ perfil, proyectos, habilidades }: Contenido):
   };
   recorrer(perfil, "perfil");
   proyectos.forEach((p) => recorrer(p, `proyectos[${p.slug}]`));
-  habilidades.forEach((h) => recorrer(h, `habilidades[${h.nombre}]`));
+  habilidades.forEach((g, i) => recorrer(g, `habilidades[${i}]`));
 
   // 2. Proyectos: slugs, destacado, componentes.
   const slugs = new Set<string>();
@@ -62,19 +62,35 @@ export function validarContenido({ perfil, proyectos, habilidades }: Contenido):
         errores.push(`proyectos[${p.slug}].${c.id}: un componente sin evidencia no se publica.`);
       }
     }
+
+    for (const d of p.destacados ?? []) {
+      if (!ids.has(d.componente)) {
+        errores.push(`proyectos[${p.slug}]: un destacado apunta al componente «${d.componente}», que no existe.`);
+      }
+    }
   }
 
   const destacados = proyectos.filter((p) => p.destacado);
   if (destacados.length !== 1) errores.push(`Debe haber exactamente un proyecto destacado (hay ${destacados.length}).`);
   if (destacados[0] && !destacados[0].caso) errores.push("El proyecto destacado necesita un caso de estudio.");
 
-  // 3. Habilidades: cada una debe apuntar a un componente que exista.
-  for (const h of habilidades) {
-    const p = proyectos.find((x) => x.slug === h.referencia.proyecto);
-    if (!p) {
-      errores.push(`La habilidad «${h.nombre}» apunta al proyecto «${h.referencia.proyecto}», que no existe.`);
-    } else if (!p.caso?.arquitectura.some((c) => c.id === h.referencia.componente)) {
-      errores.push(`La habilidad «${h.nombre}» apunta al componente «${h.referencia.componente}», que no existe en «${p.slug}».`);
+  // 3. Habilidades: cada uso apunta a un proyecto real. Con componente, ese componente debe existir;
+  //    sin componente, la tecnología debe estar en el stack del proyecto.
+  for (const h of habilidades.flatMap((g) => g.habilidades)) {
+    if (h.usos.length === 0) errores.push(`La habilidad «${h.nombre}» no dice dónde se usó.`);
+    for (const uso of h.usos) {
+      const p = proyectos.find((x) => x.slug === uso.proyecto);
+      if (!p) {
+        errores.push(`La habilidad «${h.nombre}» apunta al proyecto «${uso.proyecto}», que no existe.`);
+      } else if (uso.componente) {
+        if (!p.caso?.arquitectura.some((c) => c.id === uso.componente)) {
+          errores.push(`La habilidad «${h.nombre}» apunta al componente «${uso.componente}», que no existe en «${p.slug}».`);
+        }
+      } else if (!esPendiente(p.stack) && !p.stack.includes(h.nombre)) {
+        errores.push(`La habilidad «${h.nombre}» no está en el stack de «${p.slug}»: agrégala ahí o indica el componente.`);
+      } else if (!p.caso && !p.enlaces?.length) {
+        errores.push(`La habilidad «${h.nombre}» apunta a «${p.slug}», que no tiene caso de estudio ni enlace.`);
+      }
     }
   }
 
@@ -101,6 +117,9 @@ export function validarContenido({ perfil, proyectos, habilidades }: Contenido):
     for (const p of proyectos) {
       const r = `proyectos[${p.slug}]`;
       exigir(p.nombre, `${r}.nombre`);
+      exigir(p.nombreCorto, `${r}.nombreCorto`);
+      p.cifras?.forEach((c, i) => exigir(c.etiqueta, `${r}.cifras[${i}]`));
+      p.destacados?.forEach((d, i) => exigir(d.texto, `${r}.destacados[${i}]`));
       exigir(p.resumen, `${r}.resumen`);
       exigir(p.periodo, `${r}.periodo`);
       exigir(p.rol, `${r}.rol`);
@@ -126,10 +145,7 @@ export function validarContenido({ perfil, proyectos, habilidades }: Contenido):
         });
       }
     }
-    for (const h of habilidades) {
-      exigir(h.contexto, `habilidades[${h.nombre}].contexto`);
-      exigir(h.enlaceTexto, `habilidades[${h.nombre}].enlaceTexto`);
-    }
+    habilidades.forEach((g, i) => exigir(g.titulo, `habilidades[${i}].titulo`));
   }
 
   return { errores, pendientes };

@@ -7,7 +7,7 @@ export const perfil: Perfil = {
   lema: { linea1: "Construyo lo que no se ve.", linea2: "Y lo explico." },
   presentacion: "Soy Raúl García, desarrollador full-stack enfocado en backend.",
   resumen:
-    "Debajo de cada pantalla hay sesiones, permisos y datos: eso es lo que diseño. Mi proyecto principal es un sistema web de expediente clínico; baja y te muestro cómo está hecho.",
+    "Debajo de cada pantalla hay sesiones, permisos y datos: eso es lo que diseño. Mi proyecto principal es un sistema web de expediente clínico; entra y te muestro cómo está hecho.",
   busco: "Puesto Junior, Full-Stack o Backend",
   stackPrincipal: "Next.js · TypeScript · Prisma · PostgreSQL",
   formacion: "Ingeniería en Computación, Centro Universitario UAEM Tianguistenco. Titulación esperada: 2027",

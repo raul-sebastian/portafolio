@@ -7,6 +7,7 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   return idiomasPublicados.flatMap((lang) => [
     { url: `${perfil.sitio}/${lang}/` },
+    { url: `${perfil.sitio}/${lang}/contratacion/` },
     ...proyectosConCaso.map((p) => ({ url: `${perfil.sitio}/${lang}/proyectos/${p.slug}/` })),
   ]);
 }

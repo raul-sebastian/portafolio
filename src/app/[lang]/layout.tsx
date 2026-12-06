@@ -47,12 +47,15 @@ export default async function Layout({ children, params }: { children: ReactNode
         >
           {ui(lang).saltar}
         </a>
-        <Cabecera idioma={lang} />
+        {/* Barra superior, del mismo tono que el pie: enmarca la página arriba y abajo. */}
+        <div className="tono-n3 border-b border-borde">
+          <Cabecera idioma={lang} />
+        </div>
         <main id="contenido" className="flex flex-1 flex-col">
           {children}
         </main>
-        <footer className="tono-n3">
-          <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-borde px-6 py-4 font-mono text-[0.8125rem] text-tenue">
+        <footer className="tono-n3 border-t border-borde">
+          <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-4 font-mono text-[0.8125rem] text-tenue">
             <span>
               © {new Date().getFullYear()} {perfil.nombre}
             </span>

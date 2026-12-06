@@ -3,15 +3,13 @@ import type { Idioma } from "./config";
 // Textos fijos de la interfaz. El contenido (proyectos, perfil) vive en src/content.
 const es = {
   nav: {
-    proyecto: "Proyectos",
-    pruebas: "Pruebas",
-    habilidades: "Habilidades",
+    contratacion: "Contratación",
     contacto: "Contacto",
     principal: "Secciones",
     oficio: "ingeniería de software",
   },
   inicio: {
-    explorar: "Explorar el proyecto principal",
+    contratame: "Contrátame",
     descargarCv: "Descargar CV",
     busco: "Busco",
     stack: "Stack principal",
@@ -22,6 +20,12 @@ const es = {
     pruebasTitulo: "Lo que respalda lo que digo.",
     pruebasVer: "Ver cómo lo compruebo",
     corte: "Las capas de un sistema",
+  },
+  contratacion: {
+    titulo: "Contratación",
+    busco: "Busco",
+    ayuda: "Aquí está todo lo que necesitas para evaluarme: el proyecto principal, cómo lo pruebo, las tecnologías que uso y cómo contactarme.",
+    descripcion: "Proyectos, pruebas, tecnologías y contacto.",
   },
   niveles: {
     proyectos: "Proyectos",
@@ -96,15 +100,13 @@ type Diccionario = { [K in keyof typeof es]: (typeof es)[K] extends string ? str
 
 const en: Diccionario = {
   nav: {
-    proyecto: "Projects",
-    pruebas: "Evidence",
-    habilidades: "Skills",
+    contratacion: "Hiring",
     contacto: "Contact",
     principal: "Sections",
     oficio: "software engineering",
   },
   inicio: {
-    explorar: "Explore the main project",
+    contratame: "Hire me",
     descargarCv: "Download résumé",
     busco: "Looking for",
     stack: "Main stack",
@@ -115,6 +117,12 @@ const en: Diccionario = {
     pruebasTitulo: "What backs up what I say.",
     pruebasVer: "See how I test it",
     corte: "The layers of a system",
+  },
+  contratacion: {
+    titulo: "Hiring",
+    busco: "Looking for",
+    ayuda: "Everything you need to evaluate me: the main project, how I test it, the technologies I use and how to reach me.",
+    descripcion: "Projects, evidence, technologies and contact.",
   },
   niveles: {
     proyectos: "Projects",

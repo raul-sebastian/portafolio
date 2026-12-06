@@ -6,7 +6,8 @@ import { Contacto } from "@/components/Contacto";
 import { ExploradorProyecto } from "@/components/ExploradorProyecto";
 import { Insignia } from "@/components/Insignia";
 import { MarcaPendiente, Txt, textoPlano } from "@/components/Txt";
-import { proyectosConCaso } from "@/content";
+import { perfil, proyectosConCaso } from "@/content";
+import { imagenCompartir } from "@/content/compartir";
 import { esPendiente } from "@/content/pendiente";
 import type { Idioma } from "@/i18n/config";
 import { idiomasPublicados } from "@/i18n/config";
@@ -29,10 +30,15 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const p = buscar(slug);
   if (!p) return {};
   const idioma = lang as Idioma;
+  const titulo = textoPlano(p.nombre, idioma);
+  const descripcion = textoPlano(p.resumen, idioma);
+  const url = `/${idioma}/proyectos/${p.slug}/`;
   return {
-    title: textoPlano(p.nombre, idioma),
-    description: textoPlano(p.resumen, idioma),
-    alternates: { canonical: `/${idioma}/proyectos/${p.slug}/` },
+    title: titulo,
+    description: descripcion,
+    alternates: { canonical: url },
+    // Al compartir el enlace de un caso, la vista previa muestra ese caso.
+    openGraph: { type: "article", title: `${titulo} · ${perfil.nombre}`, description: descripcion, url, images: [imagenCompartir] },
   };
 }
 

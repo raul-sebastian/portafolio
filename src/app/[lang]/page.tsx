@@ -55,7 +55,6 @@ export default async function Inicio({ params }: { params: Promise<{ lang: strin
 
         <dl className="m-0 flex min-w-0 flex-[1_1_20rem] flex-col border-t border-borde text-[0.9375rem]">
           {[
-            [t.inicio.busco, <Txt key="b" t={perfil.busco} idioma={idioma} />],
             [t.inicio.stack, perfil.stackPrincipal],
             [t.inicio.formacion, <Txt key="f" t={perfil.formacion} idioma={idioma} />],
             [t.inicio.ubicacion, <Txt key="u" t={perfil.ubicacion} idioma={idioma} />],

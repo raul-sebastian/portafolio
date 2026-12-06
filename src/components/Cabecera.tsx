@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MarcaCabecera } from "./MarcaCabecera";
 import { perfil } from "@/content";
 import type { Idioma } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
@@ -6,13 +7,12 @@ import { ui } from "@/i18n/ui";
 export function Cabecera({ idioma }: { idioma: Idioma }) {
   const t = ui(idioma);
   const inicio = `/${idioma}/`;
-  const enlace = "inline-flex min-h-11 items-center text-[0.9375rem] text-suave hover:text-texto";
+  // En celular solo queda «Contacto»: las secciones se recorren bajando la página.
+  const enlace = "hidden min-h-11 items-center text-[0.9375rem] text-suave hover:text-texto sm:inline-flex";
   return (
-    <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-4">
-      <Link href={inicio} className="inline-flex min-h-11 items-center font-mono text-[0.9375rem] font-medium lowercase text-texto">
-        {perfil.nombre}
-      </Link>
-      <nav aria-label={t.nav.principal} className="flex flex-wrap items-center gap-x-6 gap-y-1">
+    <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-x-6 px-6 py-4">
+      <MarcaCabecera nombre={perfil.nombre} inicio={inicio} />
+      <nav aria-label={t.nav.principal} className="flex items-center gap-x-6">
         <Link href={`${inicio}#proyecto`} className={enlace}>
           {t.nav.proyecto}
         </Link>

@@ -39,6 +39,7 @@ const es = {
     otros: "Otros proyectos",
     abrir: "Abrir",
     cifras: "Cifras del repositorio",
+    siguiente: "Siguiente proyecto",
     verComo: "Ver cómo funciona",
   },
   habilidades: {
@@ -62,6 +63,10 @@ const es = {
     "en-pausa": "En pausa",
     demo: "Demo funcional",
     terminado: "Terminado",
+  },
+  pie: {
+    codigo: "Código de este sitio",
+    arriba: "Volver arriba",
   },
   pendiente: "Pendiente",
   saltar: "Saltar al contenido",
@@ -107,6 +112,7 @@ const en: Diccionario = {
     otros: "Other projects",
     abrir: "Open",
     cifras: "Repository figures",
+    siguiente: "Next project",
     verComo: "See how it works",
   },
   habilidades: {
@@ -130,6 +136,10 @@ const en: Diccionario = {
     "en-pausa": "Paused",
     demo: "Working demo",
     terminado: "Completed",
+  },
+  pie: {
+    codigo: "Source code of this site",
+    arriba: "Back to top",
   },
   pendiente: "Pending",
   saltar: "Skip to content",

@@ -94,6 +94,10 @@ export function validarContenido({ perfil, proyectos, habilidades }: Contenido):
     }
   }
 
+  if (perfil.codigoSitio !== undefined && !perfil.codigoSitio.startsWith("https://")) {
+    errores.push(`perfil.codigoSitio debe empezar con https:// («${perfil.codigoSitio}»).`);
+  }
+
   // 4. Contacto.
   const { correo, cv } = perfil.contacto;
   if (typeof correo === "string" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {

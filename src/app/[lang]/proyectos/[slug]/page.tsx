@@ -58,6 +58,8 @@ export default async function CasoDeEstudio({ params }: { params: Params }) {
   if (!p?.caso) notFound();
   const caso = p.caso;
   const t = ui(idioma).proyecto;
+  // El siguiente caso de estudio de la lista; al llegar al último vuelve al primero.
+  const siguiente = proyectosConCaso[(proyectosConCaso.indexOf(p) + 1) % proyectosConCaso.length];
 
   return (
     <article>
@@ -158,6 +160,29 @@ export default async function CasoDeEstudio({ params }: { params: Params }) {
           )}
         </Bloque>
       </div>
+
+      {siguiente !== p && (
+        <nav aria-label={t.siguiente} className="mx-auto w-full max-w-6xl px-6 pt-6">
+          <Link
+            href={`/${idioma}/proyectos/${siguiente.slug}/`}
+            className="group flex flex-col gap-3 rounded-2xl border border-borde bg-superficie p-6 hover:border-menta sm:p-8"
+          >
+            <span className="font-mono text-xs uppercase tracking-[0.08em] text-tenue">{t.siguiente}</span>
+            <span className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <span className="text-[clamp(1.375rem,2.8vw,1.75rem)] font-semibold leading-tight text-texto">
+                <Txt t={siguiente.nombre} idioma={idioma} />
+              </span>
+              <Insignia estado={siguiente.estado} idioma={idioma} />
+            </span>
+            <span className="max-w-[65ch] text-suave">
+              <Txt t={siguiente.resumen} idioma={idioma} />
+            </span>
+            <span className="font-medium text-menta group-hover:text-menta-claro">
+              {t.verCaso} →
+            </span>
+          </Link>
+        </nav>
+      )}
 
       <Contacto idioma={idioma} />
     </article>

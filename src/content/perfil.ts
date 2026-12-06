@@ -12,6 +12,7 @@ export const perfil: Perfil = {
   ubicacion: "Estado de México · Remoto (preferente) o presencial · Abierto a reubicación",
   // Dirección pública actual (Cloudflare Pages). Cámbiala cuando conectes tu dominio.
   sitio: "https://raul-garcia-dev.pages.dev",
+  codigoSitio: "https://github.com/raul-sebastian/portafolio",
   contacto: {
     // Cámbialo por hola@raulgarcia.dev cuando tengas el dominio.
     correo: "raul.sebastian.dev@gmail.com",

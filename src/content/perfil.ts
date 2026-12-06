@@ -5,7 +5,7 @@ export const perfil: Perfil = {
   rol: "Desarrollador Full-Stack enfocado en Backend",
   disponibilidad: "Disponible para puestos Junior",
   resumen:
-    "Construyo aplicaciones web con Next.js, Prisma y PostgreSQL. Mi proyecto principal es un sistema web de expediente clínico con autenticación y control de acceso por rol y por área. Aquí puedes explorar cómo está hecho.",
+    "Construyo aplicaciones web de punta a punta, con el foco en el backend: modelo de datos, autenticación y permisos. Mi proyecto principal es un sistema web de expediente clínico; aquí puedes explorar cómo está hecho.",
   busco: "Puesto Junior, Full-Stack o Backend",
   stackPrincipal: "Next.js · TypeScript · Prisma · PostgreSQL",
   formacion: "Ingeniería en Computación, Centro Universitario UAEM Tianguistenco. Titulación esperada: 2027",

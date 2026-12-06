@@ -32,9 +32,8 @@ export function Contacto({ idioma }: { idioma: Idioma }) {
     <section id="contacto" className="mx-auto flex w-full max-w-6xl flex-wrap gap-x-12 gap-y-8 px-6 pb-20 pt-16">
       <div className="flex min-w-0 flex-[1_1_20rem] flex-col gap-3">
         <Etiqueta>{t.eyebrow}</Etiqueta>
-        <h2 className="text-[clamp(1.625rem,3.4vw,2.25rem)] font-semibold leading-tight tracking-[-0.015em]">
-          <Txt t={perfil.busco} idioma={idioma} />
-        </h2>
+        <h2 className="text-[clamp(1.625rem,3.4vw,2.25rem)] font-semibold leading-tight tracking-[-0.015em]">{t.titulo}</h2>
+        <p className="max-w-[40ch] text-suave">{t.ayuda}</p>
       </div>
       <dl className="m-0 flex min-w-0 flex-[999_1_26rem] flex-col border-t border-borde">
         <Fila nombre={t.correo}>
@@ -53,7 +52,7 @@ export function Contacto({ idioma }: { idioma: Idioma }) {
             <MarcaPendiente nota={cv.nota} />
           ) : (
             <a href={cv} className="font-mono text-[0.9375rem] text-menta hover:text-menta-claro">
-              {cv.split("/").pop()}
+              {t.cvDescargar}
             </a>
           )}
         </Fila>

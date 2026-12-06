@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { Cabecera } from "@/components/Cabecera";
 import { textoPlano } from "@/components/Txt";
 import { perfil } from "@/content";
+import { imagenCompartir } from "@/content/compartir";
 import { esIdioma, idiomasPublicados } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
 import "../globals.css";
@@ -28,7 +29,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     title: { default: titulo, template: `%s · ${perfil.nombre}` },
     description: descripcion,
     alternates: { canonical: `/${lang}/` },
-    openGraph: { type: "website", title: titulo, description: descripcion, url: `/${lang}/` },
+    openGraph: { type: "website", title: titulo, description: descripcion, url: `/${lang}/`, images: [imagenCompartir] },
+    twitter: { card: "summary_large_image" },
   };
 }
 

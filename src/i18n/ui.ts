@@ -50,6 +50,9 @@ const es = {
     github: "GitHub",
     linkedin: "LinkedIn",
     cv: "CV",
+    titulo: "¿Hablamos?",
+    ayuda: "Escríbeme por correo o descarga mi CV. Respondo pronto.",
+    cvDescargar: "Descargar CV (PDF)",
   },
   estado: {
     "en-desarrollo": "En desarrollo",
@@ -113,6 +116,9 @@ const en: Diccionario = {
     github: "GitHub",
     linkedin: "LinkedIn",
     cv: "Résumé",
+    titulo: "Let's talk",
+    ayuda: "Email me or download my résumé. I reply quickly.",
+    cvDescargar: "Download résumé (PDF)",
   },
   estado: {
     "en-desarrollo": "In development",

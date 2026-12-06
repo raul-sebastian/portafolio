@@ -49,20 +49,22 @@ export default async function Layout({ children, params }: { children: ReactNode
         </a>
         <Cabecera idioma={lang} />
         <main id="contenido">{children}</main>
-        <footer className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-borde px-6 py-4 font-mono text-[0.8125rem] text-tenue">
-          <span>
-            © {new Date().getFullYear()} {perfil.nombre}
-          </span>
-          <span className="flex flex-wrap gap-x-6">
-            {perfil.codigoSitio && (
-              <a href={perfil.codigoSitio} className="inline-flex min-h-11 items-center hover:text-texto">
-                {ui(lang).pie.codigo} <span aria-hidden="true">&nbsp;↗</span>
+        <footer className="tono-profundo">
+          <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-borde px-6 py-4 font-mono text-[0.8125rem] text-tenue">
+            <span>
+              © {new Date().getFullYear()} {perfil.nombre}
+            </span>
+            <span className="flex flex-wrap gap-x-6">
+              {perfil.codigoSitio && (
+                <a href={perfil.codigoSitio} className="inline-flex min-h-11 items-center hover:text-texto">
+                  {ui(lang).pie.codigo} <span aria-hidden="true">&nbsp;↗</span>
+                </a>
+              )}
+              <a href="#contenido" className="inline-flex min-h-11 items-center hover:text-texto">
+                {ui(lang).pie.arriba} <span aria-hidden="true">&nbsp;↑</span>
               </a>
-            )}
-            <a href="#contenido" className="inline-flex min-h-11 items-center hover:text-texto">
-              {ui(lang).pie.arriba} <span aria-hidden="true">&nbsp;↑</span>
-            </a>
-          </span>
+            </span>
+          </div>
         </footer>
       </body>
     </html>

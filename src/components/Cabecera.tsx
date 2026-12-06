@@ -16,11 +16,11 @@ export function Cabecera({ idioma }: { idioma: Idioma }) {
         <Link href={`${inicio}#proyecto`} className={enlace}>
           {t.nav.proyecto}
         </Link>
+        <Link href={`${inicio}#pruebas`} className={enlace}>
+          {t.nav.pruebas}
+        </Link>
         <Link href={`${inicio}#habilidades`} className={enlace}>
           {t.nav.habilidades}
-        </Link>
-        <Link href={`${inicio}#otros`} className={enlace}>
-          {t.nav.otros}
         </Link>
         <Link
           href={`${inicio}#contacto`}

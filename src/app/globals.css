@@ -140,3 +140,38 @@
     }
   }
 }
+
+/* Tonos por nivel. Redefinen la paleta dentro de la franja, así cada componente
+   de adentro se adapta solo (texto claro sobre fondo oscuro, botones invertidos). */
+@layer base {
+  .tono-tierra {
+    --color-borde: #c4b8a3;
+    background-color: #e2d8c8;
+  }
+  .tono-oscuro,
+  .tono-profundo {
+    --color-fondo: #15110d;
+    --color-superficie: #2a241d;
+    --color-superficie-2: #3a3229;
+    --color-borde: #4a4036;
+    --color-borde-fuerte: #8a7c66;
+    --color-texto: #f1e8da;
+    --color-suave: #cdbfaa;
+    --color-tenue: #a89a85;
+    --color-accion: #f1e8da;
+    --color-accion-hover: #ffffff;
+    --color-accion-fondo: #3a3229;
+    --color-aviso: #ffb38a;
+    --color-aviso-fondo: #3a2216;
+    --color-aviso-borde: #8a4a2a;
+    color: var(--color-texto);
+  }
+  .tono-oscuro {
+    --color-superficie: #352e25;
+    background-color: #2a241d;
+  }
+  .tono-profundo {
+    --color-superficie: #211b15;
+    background-color: #15110d;
+  }
+}

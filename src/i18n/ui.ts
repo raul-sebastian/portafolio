@@ -3,9 +3,9 @@ import type { Idioma } from "./config";
 // Textos fijos de la interfaz. El contenido (proyectos, perfil) vive en src/content.
 const es = {
   nav: {
-    proyecto: "Proyecto",
+    proyecto: "Proyectos",
+    pruebas: "Pruebas",
     habilidades: "Habilidades",
-    otros: "Otros proyectos",
     contacto: "Contacto",
     principal: "Secciones",
     oficio: "ingeniería de software",
@@ -19,7 +19,13 @@ const es = {
     ubicacion: "Ubicación y modalidad",
     disponibilidad: "Disponibilidad",
     nivel: "Superficie",
+    pruebasTitulo: "Lo que respalda lo que digo.",
+    pruebasVer: "Ver cómo lo compruebo",
     corte: "Las capas de un sistema",
+  },
+  niveles: {
+    proyectos: "Proyectos",
+    pruebas: "Pruebas",
   },
   capas: {
     interfaz: "Interfaz",
@@ -90,9 +96,9 @@ type Diccionario = { [K in keyof typeof es]: (typeof es)[K] extends string ? str
 
 const en: Diccionario = {
   nav: {
-    proyecto: "Project",
+    proyecto: "Projects",
+    pruebas: "Evidence",
     habilidades: "Skills",
-    otros: "Other projects",
     contacto: "Contact",
     principal: "Sections",
     oficio: "software engineering",
@@ -106,7 +112,13 @@ const en: Diccionario = {
     ubicacion: "Location and work mode",
     disponibilidad: "Availability",
     nivel: "Surface",
+    pruebasTitulo: "What backs up what I say.",
+    pruebasVer: "See how I test it",
     corte: "The layers of a system",
+  },
+  niveles: {
+    proyectos: "Projects",
+    pruebas: "Evidence",
   },
   capas: {
     interfaz: "Interface",

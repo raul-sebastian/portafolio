@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { Banda } from "@/components/Banda";
 import { Contacto } from "@/components/Contacto";
 import { ExploradorProyecto } from "@/components/ExploradorProyecto";
 import { Insignia } from "@/components/Insignia";
@@ -42,9 +43,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   };
 }
 
-function Bloque({ titulo, children }: { titulo: string; children: ReactNode }) {
+function Bloque({ titulo, id, children }: { titulo: string; id?: string; children: ReactNode }) {
   return (
-    <section className="grid gap-x-12 gap-y-3 border-t border-borde py-10 md:grid-cols-[14rem_minmax(0,1fr)]">
+    <section id={id} className="grid gap-x-12 gap-y-3 border-t border-borde py-10 md:grid-cols-[14rem_minmax(0,1fr)]">
       <h2 className="text-xl font-semibold">{titulo}</h2>
       <div className="flex max-w-[65ch] flex-col gap-4 text-suave">{children}</div>
     </section>
@@ -141,7 +142,7 @@ export default async function CasoDeEstudio({ params }: { params: Params }) {
             ))
           )}
         </Bloque>
-        <Bloque titulo={t.pruebas}>
+        <Bloque titulo={t.pruebas} id="pruebas">
           <p>
             <Txt t={caso.pruebas} idioma={idioma} />
           </p>
@@ -184,7 +185,9 @@ export default async function CasoDeEstudio({ params }: { params: Params }) {
         </nav>
       )}
 
-      <Contacto idioma={idioma} />
+      <Banda tono="profundo" className="mt-16 pb-20">
+        <Contacto idioma={idioma} />
+      </Banda>
     </article>
   );
 }

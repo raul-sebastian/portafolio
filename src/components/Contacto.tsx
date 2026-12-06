@@ -4,7 +4,8 @@ import { esPendiente } from "@/content/pendiente";
 import type { Pendiente } from "@/content/tipos";
 import type { Idioma } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
-import { Etiqueta } from "./Etiqueta";
+import { titulo2 } from "./estilos";
+import { Nivel } from "./Nivel";
 import { MarcaPendiente, Txt } from "./Txt";
 
 function Fila({ nombre, children }: { nombre: string; children: ReactNode }) {
@@ -25,17 +26,17 @@ function Valor({ v, href }: { v: string | Pendiente; href?: (s: string) => strin
   );
 }
 
-export function Contacto({ idioma }: { idioma: Idioma }) {
+export function Contacto({ idioma, nivel }: { idioma: Idioma; nivel?: number }) {
   const t = ui(idioma).contacto;
   const { correo, github, linkedin, cv } = perfil.contacto;
   return (
-    <section id="contacto" className="mx-auto flex w-full max-w-6xl flex-wrap gap-x-12 gap-y-8 px-6 pb-20 pt-16">
-      <div className="flex min-w-0 flex-[1_1_20rem] flex-col gap-3">
-        <Etiqueta>{t.eyebrow}</Etiqueta>
-        <h2 className="text-[clamp(1.625rem,3.4vw,2.25rem)] font-semibold leading-tight tracking-[-0.015em]">{t.titulo}</h2>
-        <p className="max-w-[40ch] text-suave">{t.ayuda}</p>
+    <section id="contacto" className="grid scroll-mt-6 gap-x-16 gap-y-8 pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+      <div className="flex min-w-0 flex-col gap-4">
+        <Nivel n={nivel}>{t.eyebrow}</Nivel>
+        <h2 className={`${titulo2} mt-1`}>{t.titulo}</h2>
+        <p className="m-0 max-w-[40ch] text-[1.0625rem] text-suave">{t.ayuda}</p>
       </div>
-      <dl className="m-0 flex min-w-0 flex-[999_1_26rem] flex-col border-t border-borde">
+      <dl className="m-0 flex min-w-0 flex-col self-end border-t-2 border-texto">
         <Fila nombre={t.correo}>
           <Valor v={correo} href={(s) => `mailto:${s}`} />
         </Fila>

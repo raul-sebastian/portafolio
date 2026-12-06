@@ -3,7 +3,8 @@ import { habilidades, proyectos } from "@/content";
 import type { Uso } from "@/content/tipos";
 import type { Idioma } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
-import { Etiqueta } from "./Etiqueta";
+import { titulo2 } from "./estilos";
+import { Nivel } from "./Nivel";
 import { Txt } from "./Txt";
 
 const chip =
@@ -29,14 +30,14 @@ function EtiquetaUso({ uso, idioma }: { uso: Uso; idioma: Idioma }) {
   );
 }
 
-export function Habilidades({ idioma }: { idioma: Idioma }) {
+export function Habilidades({ idioma, nivel }: { idioma: Idioma; nivel?: number }) {
   const t = ui(idioma).habilidades;
   return (
-    <section id="habilidades" className="mx-auto flex w-full max-w-6xl flex-col gap-7 px-6 py-16">
-      <div className="flex flex-col gap-3">
-        <Etiqueta>{t.eyebrow}</Etiqueta>
-        <h2 className="text-[clamp(1.625rem,3.4vw,2.25rem)] font-semibold leading-tight tracking-[-0.015em]">{t.titulo}</h2>
-        <p className="max-w-[65ch] text-suave">{t.ayuda}</p>
+    <section id="habilidades" className="flex scroll-mt-6 flex-col gap-8">
+      <div className="flex flex-col gap-4">
+        <Nivel n={nivel}>{t.eyebrow}</Nivel>
+        <h2 className={`${titulo2} mt-1`}>{t.titulo}</h2>
+        <p className="m-0 max-w-[62ch] text-[1.0625rem] text-suave">{t.ayuda}</p>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         {habilidades.map((g, i) => (

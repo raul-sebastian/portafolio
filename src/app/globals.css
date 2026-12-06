@@ -1,30 +1,30 @@
 @import "tailwindcss";
 
-/* Paleta «YInMn noche»: fondo azul casi negro, azul YInMn como color de marca
+/* Paleta «YInMn noche», versión intensa: fondo abismo, azul ultramar como color de marca
    y una luz ámbar para lo que está «encendido» (datos, estados, foco).
    accion: relleno de botones; enlace: texto de enlaces sobre fondo oscuro;
    aviso: pendientes. Cada nivel de profundidad oscurece el fondo (ver .tono-n*). */
 @theme {
-  --color-fondo: #0e1424;
-  --color-superficie: #151d33;
-  --color-superficie-2: #1c2640;
-  --color-borde: #26304a;
-  --color-borde-fuerte: #55607e;
-  --color-texto: #eef1f8;
-  --color-suave: #b9c2d9;
-  --color-tenue: #97a1bc;
-  --color-accion: #2e5090;
-  --color-accion-hover: #3a62ad;
-  --color-accion-fondo: #1c2a4d;
+  --color-fondo: #080c1a;
+  --color-superficie: #101d43;
+  --color-superficie-2: #16265a;
+  --color-borde: #1c2a55;
+  --color-borde-fuerte: #4a5a8a;
+  --color-texto: #f0f2f8;
+  --color-suave: #b9c3dc;
+  --color-tenue: #95a0bf;
+  --color-accion: #254fb5;
+  --color-accion-hover: #2f5fcf;
+  --color-accion-fondo: #16265a;
   --color-sobre-accion: #ffffff;
-  --color-enlace: #9db4f0;
-  --color-enlace-hover: #c5d3f7;
+  --color-enlace: #8fb0ff;
+  --color-enlace-hover: #bccfff;
   --color-aviso: #f5b27a;
   --color-aviso-fondo: #2e2216;
   --color-aviso-borde: #8a5a32;
-  --color-senal: #f2a541;
+  --color-senal: #ffb866;
   /* Azul noche fijo, para dibujar sobre las capas claras del corte. */
-  --color-tinta: #0e1424;
+  --color-tinta: #080c1a;
 
   /* Esquinas rectas: piezas cortadas, no burbujas. rounded-full se conserva. */
   --radius-sm: 0px;
@@ -134,7 +134,7 @@
     right: calc(100% - var(--izq) - 34%);
     top: 8%;
     bottom: 0;
-    background: radial-gradient(closest-side, rgb(46 80 144 / 0.45), rgb(46 80 144 / 0.12) 60%, transparent);
+    background: radial-gradient(closest-side, rgb(37 79 181 / 0.5), rgb(37 79 181 / 0.14) 60%, transparent);
     pointer-events: none;
   }
   .corte-pila {
@@ -220,10 +220,10 @@
 }
 @keyframes corte-brillo {
   from {
-    box-shadow: 0 0 3px rgb(242 165 65 / 0.2);
+    box-shadow: 0 0 3px rgb(255 184 102 / 0.2);
   }
   to {
-    box-shadow: 0 0 14px rgb(242 165 65 / 0.75);
+    box-shadow: 0 0 14px rgb(255 184 102 / 0.75);
   }
 }
 @keyframes corte-aparecer {
@@ -244,17 +244,17 @@
     border-top: 0;
   }
   .tono-n1 {
-    --color-superficie: #121a2e;
-    background-color: #0b1120;
+    --color-superficie: #0e1838;
+    background-color: #070b18;
   }
   .tono-n2 {
-    --color-superficie: #0f1627;
-    --color-borde: #212a42;
-    background-color: #090e1a;
+    --color-superficie: #0c1530;
+    --color-borde: #19264c;
+    background-color: #060915;
   }
   .tono-n3 {
-    --color-superficie: #0c1221;
-    --color-borde: #1d253b;
-    background-color: #060a13;
+    --color-superficie: #0a1229;
+    --color-borde: #172246;
+    background-color: #050812;
   }
 }

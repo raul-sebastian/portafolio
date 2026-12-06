@@ -65,8 +65,8 @@ export function CorteCapas({ idioma }: { idioma: Idioma }) {
       nota: t.capas.permisosNota,
       z: 90,
       flote: 5,
-      cara: "#2e5090",
-      canto: "#213b6c",
+      cara: "#254fb5",
+      canto: "#1b3c8c",
       arriba: 31,
       dibujo: (
         <div
@@ -90,7 +90,7 @@ export function CorteCapas({ idioma }: { idioma: Idioma }) {
       linea: "rgb(157 176 216 / 0.4)",
       arriba: 44,
       dibujo: (
-        <div className="absolute inset-[26px] grid grid-cols-3 gap-2.5 [background:radial-gradient(closest-side,rgb(242_165_65/0.16),transparent)]">
+        <div className="absolute inset-[26px] grid grid-cols-3 gap-2.5 [background:radial-gradient(closest-side,rgb(255_184_102/0.16),transparent)]">
           {Array.from({ length: 6 }, (_, i) => (
             <span
               key={i}

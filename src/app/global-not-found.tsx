@@ -19,7 +19,7 @@ export default function GlobalNotFound() {
     <html lang="es" className={`${sans.variable} ${mono.variable}`}>
       <body className="min-h-screen leading-relaxed">
         <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-center gap-5 px-6 py-16">
-          <p className="font-mono text-[0.8125rem] tracking-[0.04em] text-accion">Error 404</p>
+          <p className="font-mono text-[0.8125rem] tracking-[0.04em] text-enlace">Error 404</p>
           <h1 className="text-[clamp(2.25rem,6vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.025em]">
             Esta página no existe
           </h1>
@@ -29,13 +29,13 @@ export default function GlobalNotFound() {
           <div className="flex flex-wrap gap-3 pt-2">
             <a
               href="/es/"
-              className="inline-flex min-h-12 items-center rounded-lg bg-accion px-5 font-semibold text-fondo hover:bg-accion-hover"
+              className="inline-flex min-h-12 items-center rounded-lg bg-accion px-5 font-semibold text-sobre-accion hover:bg-accion-hover"
             >
               Ir al inicio
             </a>
             <a
               href="/es/contratacion/#contacto"
-              className="inline-flex min-h-12 items-center rounded-lg border border-borde-fuerte px-5 font-medium text-texto hover:border-accion"
+              className="inline-flex min-h-12 items-center rounded-lg border border-borde-fuerte px-5 font-medium text-texto hover:border-enlace"
             >
               Contacto
             </a>

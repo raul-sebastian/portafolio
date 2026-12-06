@@ -14,7 +14,7 @@ export function MarcaCabecera({ nombre, oficio, inicio }: { nombre: string; ofic
       <b aria-hidden="true" className="text-[1.625rem] font-extrabold leading-none tracking-[-0.03em] [font-stretch:125%]">
         {iniciales}
       </b>
-      <span aria-hidden="true" className="hidden text-sm text-suave sm:inline">
+      <span aria-hidden="true" className="hidden text-sm text-suave md:inline">
         {nombre} · {oficio}
       </span>
     </Link>

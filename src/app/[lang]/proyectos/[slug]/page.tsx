@@ -102,7 +102,7 @@ export default async function CasoDeEstudio({ params }: { params: Params }) {
         {p.enlaces && p.enlaces.length > 0 && (
           <div className="flex flex-wrap gap-x-6">
             {p.enlaces.map((e) => (
-              <a key={e.href} href={e.href} className="inline-flex min-h-11 items-center font-medium text-accion hover:text-accion-hover">
+              <a key={e.href} href={e.href} className="inline-flex min-h-11 items-center font-medium text-enlace hover:text-enlace-hover">
                 <Txt t={e.etiqueta} idioma={idioma} />
               </a>
             ))}
@@ -151,7 +151,7 @@ export default async function CasoDeEstudio({ params }: { params: Params }) {
           {esPendiente(caso.aprendizajes) ? (
             <MarcaPendiente nota={caso.aprendizajes.nota} />
           ) : (
-            <ul className="m-0 flex list-disc flex-col gap-2 pl-5 marker:text-accion">
+            <ul className="m-0 flex list-disc flex-col gap-2 pl-5 marker:text-enlace">
               {caso.aprendizajes.map((a, i) => (
                 <li key={i}>
                   <Txt t={a} idioma={idioma} />
@@ -166,7 +166,7 @@ export default async function CasoDeEstudio({ params }: { params: Params }) {
         <nav aria-label={t.siguiente} className="mx-auto w-full max-w-6xl px-6 pt-6">
           <Link
             href={`/${idioma}/proyectos/${siguiente.slug}/`}
-            className="group flex flex-col gap-3 rounded-2xl border border-borde bg-superficie p-6 hover:border-accion sm:p-8"
+            className="group flex flex-col gap-3 rounded-2xl border border-borde bg-superficie p-6 hover:border-enlace sm:p-8"
           >
             <span className="font-mono text-xs uppercase tracking-[0.08em] text-tenue">{t.siguiente}</span>
             <span className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -178,14 +178,14 @@ export default async function CasoDeEstudio({ params }: { params: Params }) {
             <span className="max-w-[65ch] text-suave">
               <Txt t={siguiente.resumen} idioma={idioma} />
             </span>
-            <span className="font-medium text-accion group-hover:text-accion-hover">
+            <span className="font-medium text-enlace group-hover:text-enlace-hover">
               {t.verCaso} →
             </span>
           </Link>
         </nav>
       )}
 
-      <Banda tono="profundo" className="mt-16 pb-20">
+      <Banda tono="n3" className="mt-16 pb-20">
         <Contacto idioma={idioma} />
       </Banda>
     </article>

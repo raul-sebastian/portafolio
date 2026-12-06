@@ -1,23 +1,30 @@
 @import "tailwindcss";
 
-/* Paleta «Bajo la superficie»: papel arriba, tinta abajo, naranja solo como señal.
-   accion: botones y enlaces; aviso: estados intermedios y pendientes. */
+/* Paleta «YInMn noche»: fondo azul casi negro, azul YInMn como color de marca
+   y una luz ámbar para lo que está «encendido» (datos, estados, foco).
+   accion: relleno de botones; enlace: texto de enlaces sobre fondo oscuro;
+   aviso: pendientes. Cada nivel de profundidad oscurece el fondo (ver .tono-n*). */
 @theme {
-  --color-fondo: #efe9df;
-  --color-superficie: #f8f4ec;
-  --color-superficie-2: #e2d8c8;
-  --color-borde: #cfc5b3;
-  --color-borde-fuerte: #8a7c66;
-  --color-texto: #16130f;
-  --color-suave: #4c463d;
-  --color-tenue: #6a6257;
-  --color-accion: #16130f;
-  --color-accion-hover: #3a332b;
-  --color-accion-fondo: #e2d8c8;
-  --color-aviso: #9a3d0c;
-  --color-aviso-fondo: #f6e1cf;
-  --color-aviso-borde: #d99a6c;
-  --color-senal: #ff5a1f;
+  --color-fondo: #0e1424;
+  --color-superficie: #151d33;
+  --color-superficie-2: #1c2640;
+  --color-borde: #26304a;
+  --color-borde-fuerte: #55607e;
+  --color-texto: #eef1f8;
+  --color-suave: #b9c2d9;
+  --color-tenue: #97a1bc;
+  --color-accion: #2e5090;
+  --color-accion-hover: #3a62ad;
+  --color-accion-fondo: #1c2a4d;
+  --color-sobre-accion: #ffffff;
+  --color-enlace: #9db4f0;
+  --color-enlace-hover: #c5d3f7;
+  --color-aviso: #f5b27a;
+  --color-aviso-fondo: #2e2216;
+  --color-aviso-borde: #8a5a32;
+  --color-senal: #f2a541;
+  /* Azul noche fijo, para dibujar sobre las capas claras del corte. */
+  --color-tinta: #0e1424;
 
   /* Esquinas rectas: piezas cortadas, no burbujas. rounded-full se conserva. */
   --radius-sm: 0px;
@@ -34,7 +41,7 @@
 
 @layer base {
   html {
-    color-scheme: light;
+    color-scheme: dark;
     scroll-behavior: smooth;
     scroll-padding-top: 1.5rem;
   }
@@ -48,7 +55,7 @@
 
   ::selection {
     background: var(--color-senal);
-    color: var(--color-texto);
+    color: var(--color-tinta);
   }
 
   :focus-visible {
@@ -73,24 +80,52 @@
 /* Corte isométrico de la portada: cuatro capas de un sistema, de la interfaz a los datos.
    Solo CSS; las capas son decorativas y la leyenda es la que se lee. */
 @layer components {
+  /* La escala y la altura del dibujo van juntas (altura ≈ 39.5rem × escala), así las
+     etiquetas, que se colocan en % del alto, siguen apuntando a su capa. En escritorio
+     se encoge con la altura de la ventana para que la portada quepa sin desplazarse. */
+  .corte-figura {
+    --escala: 0.62;
+    --alto: 24.5rem;
+    --arriba: 46%;
+    --izq: 50%;
+  }
+  @media (max-width: 40rem) {
+    .corte-figura {
+      --escala: 0.42;
+      --alto: 13rem;
+      --arriba: 52%;
+    }
+  }
+  @media (min-width: 64rem) {
+    .corte-figura {
+      --escala: 0.86;
+      --alto: 34rem;
+      --izq: 40%;
+    }
+  }
+  @media (min-width: 64rem) and (max-height: 860px) {
+    .corte-figura {
+      --escala: 0.72;
+      --alto: 28.5rem;
+    }
+  }
+  @media (min-width: 64rem) and (max-height: 740px) {
+    .corte-figura {
+      --escala: 0.6;
+      --alto: 23.75rem;
+    }
+  }
   .corte {
     position: relative;
-    height: 34rem;
+    height: var(--alto);
     perspective: 2000px;
   }
   .corte-pila {
     position: absolute;
-    left: 50%;
-    top: 46%;
+    left: var(--izq);
+    top: var(--arriba);
     transform-style: preserve-3d;
-    transform: translate(-50%, -50%) rotateX(58deg) rotateZ(-42deg);
-  }
-  /* En escritorio la pila se corre a la izquierda para dejar sitio a las etiquetas. */
-  @media (min-width: 64rem) {
-    .corte-pila {
-      left: 40%;
-      transform: translate(-50%, -50%) scale(0.86) rotateX(58deg) rotateZ(-42deg);
-    }
+    transform: translate(-50%, -50%) scale(var(--escala)) rotateX(58deg) rotateZ(-42deg);
   }
   .corte-capa {
     --canto: 18px;
@@ -106,7 +141,7 @@
   .corte-canto-a,
   .corte-canto-b {
     position: absolute;
-    border: 1.5px solid rgb(22 19 15 / 0.55);
+    border: 1.5px solid var(--linea, rgb(0 0 0 / 0.6));
   }
   .corte-cara {
     inset: 0;
@@ -130,48 +165,30 @@
     transform: rotateY(90deg);
     background: var(--canto-color);
   }
-  @media (max-width: 40rem) {
-    .corte {
-      height: 19.5rem;
-    }
-    .corte-pila {
-      top: 56%;
-      transform: translate(-50%, -50%) scale(0.62) rotateX(58deg) rotateZ(-42deg);
-    }
-  }
 }
 
-/* Tonos por nivel. Redefinen la paleta dentro de la franja, así cada componente
-   de adentro se adapta solo (texto claro sobre fondo oscuro, botones invertidos). */
+/* Tonos por nivel: entre más abajo, más oscuro el fondo. N0 usa la paleta base.
+   Cada franja redefine sus superficies, así lo de adentro se adapta solo. */
 @layer base {
-  .tono-tierra {
-    --color-borde: #c4b8a3;
-    background-color: #e2d8c8;
+  /* Una línea marca dónde empieza cada nivel (no entre dos franjas del mismo nivel). */
+  section:is(.tono-n1, .tono-n2, .tono-n3) {
+    border-top: 1px solid var(--color-borde);
   }
-  .tono-oscuro,
-  .tono-profundo {
-    --color-fondo: #15110d;
-    --color-superficie: #2a241d;
-    --color-superficie-2: #3a3229;
-    --color-borde: #4a4036;
-    --color-borde-fuerte: #8a7c66;
-    --color-texto: #f1e8da;
-    --color-suave: #cdbfaa;
-    --color-tenue: #a89a85;
-    --color-accion: #f1e8da;
-    --color-accion-hover: #ffffff;
-    --color-accion-fondo: #3a3229;
-    --color-aviso: #ffb38a;
-    --color-aviso-fondo: #3a2216;
-    --color-aviso-borde: #8a4a2a;
-    color: var(--color-texto);
+  section.tono-n3 + section.tono-n3 {
+    border-top: 0;
   }
-  .tono-oscuro {
-    --color-superficie: #352e25;
-    background-color: #2a241d;
+  .tono-n1 {
+    --color-superficie: #121a2e;
+    background-color: #0b1120;
   }
-  .tono-profundo {
-    --color-superficie: #211b15;
-    background-color: #15110d;
+  .tono-n2 {
+    --color-superficie: #0f1627;
+    --color-borde: #212a42;
+    background-color: #090e1a;
+  }
+  .tono-n3 {
+    --color-superficie: #0c1221;
+    --color-borde: #1d253b;
+    background-color: #060a13;
   }
 }

@@ -5,10 +5,10 @@ import { ui } from "@/i18n/ui";
 import { MarcaPendiente } from "./Txt";
 
 const estilos: Record<Estado, { borde: string; texto: string; punto: string }> = {
-  "en-linea": { borde: "border-accion/40", texto: "text-accion", punto: "bg-accion" },
+  "en-linea": { borde: "border-enlace/40", texto: "text-enlace", punto: "bg-senal" },
   "en-desarrollo": { borde: "border-aviso-borde", texto: "text-aviso", punto: "bg-aviso" },
   "en-pausa": { borde: "border-borde-fuerte", texto: "text-tenue", punto: "bg-tenue" },
-  demo: { borde: "border-borde-fuerte", texto: "text-suave", punto: "bg-accion" },
+  demo: { borde: "border-borde-fuerte", texto: "text-suave", punto: "bg-senal" },
   terminado: { borde: "border-borde-fuerte", texto: "text-suave", punto: "bg-suave" },
 };
 

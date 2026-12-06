@@ -9,9 +9,10 @@ type Capa = {
   z: number;
   cara: string;
   canto: string;
+  /** Color de las aristas; por defecto oscuro, claro en la capa más honda. */
+  linea?: string;
   dibujo: ReactNode;
-  /** Posición de la etiqueta en escritorio, en % del contenedor. */
-  izquierda: number;
+  /** Altura de la etiqueta en escritorio, en % del dibujo (la x la calcula el CSS según la escala). */
   arriba: number;
 };
 
@@ -25,17 +26,16 @@ export function CorteCapas({ idioma }: { idioma: Idioma }) {
       nombre: t.capas.interfaz,
       nota: t.capas.interfazNota,
       z: 270,
-      cara: "#fbf8f2",
-      canto: "#d9d2c4",
-      izquierda: 71,
+      cara: "#eef1f8",
+      canto: "#b9c2d9",
       arriba: 4,
       dibujo: (
-        <div className="absolute inset-[18px] border-[1.5px] border-texto bg-white">
-          <div className="h-[22px] border-b-[1.5px] border-texto" />
-          <i className="absolute left-4 top-10 h-[9px] w-[120px] bg-texto" />
-          <i className="absolute left-4 top-[62px] h-[9px] w-[200px] bg-texto/25" />
-          <i className="absolute left-4 top-20 h-[9px] w-[170px] bg-texto/25" />
-          <i className="absolute left-4 top-28 h-[26px] w-20 bg-senal" />
+        <div className="absolute inset-[18px] border-[1.5px] border-tinta bg-white">
+          <div className="h-[22px] border-b-[1.5px] border-tinta" />
+          <i className="absolute left-4 top-10 h-[9px] w-[120px] bg-tinta" />
+          <i className="absolute left-4 top-[62px] h-[9px] w-[200px] bg-tinta/20" />
+          <i className="absolute left-4 top-20 h-[9px] w-[170px] bg-tinta/20" />
+          <i className="absolute left-4 top-28 h-[26px] w-20 bg-senal shadow-[0_0_16px_var(--color-senal)]" />
         </div>
       ),
     },
@@ -44,13 +44,12 @@ export function CorteCapas({ idioma }: { idioma: Idioma }) {
       nombre: t.capas.sesion,
       nota: t.capas.sesionNota,
       z: 180,
-      cara: "#cfc5b3",
-      canto: "#ab9f89",
-      izquierda: 71,
+      cara: "#9db0d8",
+      canto: "#7488b8",
       arriba: 18,
       dibujo: (
-        <div className="absolute left-1/2 top-1/2 -m-[35px] size-[70px] rounded-full border-[3px] border-texto">
-          <i className="absolute left-[62px] top-7 h-[9px] w-[90px] bg-texto" />
+        <div className="absolute left-1/2 top-1/2 -m-[35px] size-[70px] rounded-full border-[3px] border-tinta">
+          <i className="absolute left-[62px] top-7 h-[9px] w-[90px] bg-tinta" />
         </div>
       ),
     },
@@ -59,16 +58,15 @@ export function CorteCapas({ idioma }: { idioma: Idioma }) {
       nombre: t.capas.permisos,
       nota: t.capas.permisosNota,
       z: 90,
-      cara: "#8a7c66",
-      canto: "#6b5f4c",
-      izquierda: 71,
+      cara: "#2e5090",
+      canto: "#213b6c",
       arriba: 31,
       dibujo: (
         <div
           className="absolute inset-[22px] opacity-50"
           style={{
             backgroundImage:
-              "linear-gradient(#f0e9dc 2px, transparent 2px), linear-gradient(90deg, #f0e9dc 2px, transparent 2px)",
+              "linear-gradient(#c7d4ff 2px, transparent 2px), linear-gradient(90deg, #c7d4ff 2px, transparent 2px)",
             backgroundSize: "40px 40px",
           }}
         />
@@ -79,14 +77,14 @@ export function CorteCapas({ idioma }: { idioma: Idioma }) {
       nombre: t.capas.datos,
       nota: t.capas.datosNota,
       z: 0,
-      cara: "#2c261f",
-      canto: "#1a1612",
-      izquierda: 71,
+      cara: "#070b16",
+      canto: "#04070f",
+      linea: "rgb(157 176 216 / 0.4)",
       arriba: 44,
       dibujo: (
         <div className="absolute inset-[26px] grid grid-cols-3 gap-2.5">
           {Array.from({ length: 6 }, (_, i) => (
-            <span key={i} className="border-[1.5px] border-senal" />
+            <span key={i} className="border-[1.5px] border-senal shadow-[0_0_10px_rgb(242_165_65/0.5)]" />
           ))}
         </div>
       ),
@@ -94,7 +92,7 @@ export function CorteCapas({ idioma }: { idioma: Idioma }) {
   ];
 
   return (
-    <figure className="relative m-0 min-w-0">
+    <figure className="corte-figura relative m-0 grid min-w-0 mt-4 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 sm:mt-0 sm:block">
       <div className="corte" aria-hidden="true">
         <div className="corte-pila">
           {/* Se pintan de abajo hacia arriba para que la interfaz quede encima. */}
@@ -102,7 +100,7 @@ export function CorteCapas({ idioma }: { idioma: Idioma }) {
             <div
               key={c.nivel}
               className="corte-capa"
-              style={{ "--z": `${c.z}px`, "--cara": c.cara, "--canto-color": c.canto } as CSSProperties}
+              style={{ "--z": `${c.z}px`, "--cara": c.cara, "--canto-color": c.canto, "--linea": c.linea } as CSSProperties}
             >
               <div className="corte-cara">{c.dibujo}</div>
               <div className="corte-canto-a" />
@@ -113,13 +111,13 @@ export function CorteCapas({ idioma }: { idioma: Idioma }) {
       </div>
 
       <figcaption className="sr-only">{t.inicio.corte}</figcaption>
-      {/* En escritorio cada etiqueta apunta a su capa; en pantallas chicas es una leyenda debajo. */}
-      <ol className="m-0 grid list-none grid-cols-2 gap-x-6 gap-y-3 border-t-2 border-texto p-0 pt-4 text-[0.875rem] lg:contents">
+      {/* En escritorio cada etiqueta apunta a su capa; en tableta es una leyenda debajo y en celular va al lado. */}
+      <ol className="m-0 grid list-none gap-y-3 border-l-2 border-texto p-0 pl-4 text-[0.875rem] sm:mt-0 sm:grid-cols-2 sm:gap-x-6 sm:border-l-0 sm:border-t-2 sm:pl-0 sm:pt-4 lg:contents">
         {capas.map((c) => (
           <li
             key={c.nivel}
-            className="flex flex-col lg:absolute lg:top-(--y) lg:left-(--x) lg:z-10 lg:flex-row lg:items-center lg:gap-2.5 lg:whitespace-nowrap lg:before:h-[1.5px] lg:before:w-8 lg:before:bg-current lg:before:content-['']"
-            style={{ "--x": `${c.izquierda}%`, "--y": `${c.arriba}%` } as CSSProperties}
+            className="flex flex-col lg:absolute lg:top-(--y) lg:left-[calc(var(--izq)+201px*var(--escala))] lg:z-10 lg:flex-row lg:items-center lg:gap-2.5 lg:whitespace-nowrap lg:before:h-[1.5px] lg:before:w-8 lg:before:bg-current lg:before:content-['']"
+            style={{ "--y": `${c.arriba}%` } as CSSProperties}
           >
             <span className="flex flex-col">
               <span className="font-semibold">

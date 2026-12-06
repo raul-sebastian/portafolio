@@ -7,7 +7,7 @@ import { BloqueDesplazable } from "./BloqueDesplazable";
 import { MarcaPendiente, Txt } from "./Txt";
 
 function Subtitulo({ children }: { children: ReactNode }) {
-  return <h4 className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-accion">{children}</h4>;
+  return <h4 className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-enlace">{children}</h4>;
 }
 
 export function PanelComponente({ c, idioma }: { c: Componente; idioma: Idioma }) {
@@ -52,7 +52,7 @@ function BloqueEvidencia({ e, idioma }: { e: Evidencia; idioma: Idioma }) {
 
   if (e.tipo === "enlace") {
     return (
-      <a href={e.href} className="inline-flex min-h-11 items-center font-medium text-accion hover:text-accion-hover">
+      <a href={e.href} className="inline-flex min-h-11 items-center font-medium text-enlace hover:text-enlace-hover">
         <Txt t={e.titulo} idioma={idioma} />
       </a>
     );

@@ -6,7 +6,7 @@ const es = {
     contratacion: "Contratación",
     contacto: "Contacto",
     principal: "Secciones",
-    oficio: "ingeniería de software",
+    oficio: "ingeniería en computación",
   },
   inicio: {
     contratame: "Contrátame",
@@ -103,7 +103,7 @@ const en: Diccionario = {
     contratacion: "Hiring",
     contacto: "Contact",
     principal: "Sections",
-    oficio: "software engineering",
+    oficio: "computer engineering",
   },
   inicio: {
     contratame: "Hire me",

@@ -4,5 +4,5 @@ export const imagenCompartir = {
   url: "/og.png",
   width: 1200,
   height: 630,
-  alt: "Raúl García, desarrollador Full-Stack enfocado en Backend",
+  alt: "Raúl Sebastián, desarrollador Full-Stack enfocado en Backend",
 };

@@ -1,11 +1,11 @@
 import type { Perfil } from "./tipos";
 
 export const perfil: Perfil = {
-  nombre: "Raúl García",
+  nombre: "Raúl Sebastián",
   rol: "Desarrollador Full-Stack enfocado en Backend",
   disponibilidad: "Disponible para puestos Junior",
   lema: { linea1: "Construyo lo que no se ve.", linea2: "Y lo explico." },
-  presentacion: "Soy Raúl García, desarrollador full-stack enfocado en backend.",
+  presentacion: "Soy Raúl Sebastián, desarrollador full-stack enfocado en backend.",
   resumen:
     "Debajo de cada pantalla hay sesiones, permisos y datos: eso es lo que diseño. Mi proyecto principal es un sistema web de expediente clínico; entra y te muestro cómo está hecho.",
   busco: "Puesto Junior, Full-Stack o Backend",

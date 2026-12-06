@@ -40,16 +40,18 @@ export default async function Layout({ children, params }: { children: ReactNode
   if (!esIdioma(lang)) notFound();
   return (
     <html lang={lang} className={`${sans.variable} ${mono.variable}`}>
-      <body className="min-h-screen leading-relaxed">
+      <body className="flex min-h-svh flex-col leading-relaxed">
         <a
           href="#contenido"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-10 focus:rounded-lg focus:bg-accion focus:px-4 focus:py-2 focus:text-fondo"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-10 focus:rounded-lg focus:bg-accion focus:px-4 focus:py-2 focus:text-sobre-accion"
         >
           {ui(lang).saltar}
         </a>
         <Cabecera idioma={lang} />
-        <main id="contenido">{children}</main>
-        <footer className="tono-profundo">
+        <main id="contenido" className="flex flex-1 flex-col">
+          {children}
+        </main>
+        <footer className="tono-n3">
           <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-borde px-6 py-4 font-mono text-[0.8125rem] text-tenue">
             <span>
               © {new Date().getFullYear()} {perfil.nombre}

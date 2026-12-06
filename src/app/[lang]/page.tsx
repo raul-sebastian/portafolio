@@ -18,17 +18,17 @@ export default async function Inicio({ params }: { params: Promise<{ lang: strin
   return (
     <>
       {/* Superficie (N0): lo único que vive en la portada. Lo demás está un nivel abajo, en su página. */}
-      <Banda tono="superficie" className="flex min-h-[calc(100svh-5.5rem)] flex-col justify-center pb-16 pt-8 sm:pt-12">
-        <div className="grid items-center gap-x-10 gap-y-8 lg:grid-cols-2">
-          <div className="flex min-w-0 flex-col gap-6">
+      <Banda tono="n0" crecer className="flex flex-col justify-center py-5 lg:py-[clamp(1rem,3svh,2.5rem)]">
+        <div className="grid items-center gap-x-10 gap-y-6 lg:grid-cols-2">
+          <div className="flex min-w-0 flex-col gap-6 lg:gap-[clamp(0.875rem,2.6svh,1.5rem)]">
             <Nivel n={0}>{t.inicio.nivel}</Nivel>
-            <h1 className="m-0 text-[clamp(2.75rem,7.4vw,4.5rem)] font-extrabold leading-[0.92] tracking-[-0.045em] [font-stretch:120%]">
+            <h1 className="m-0 text-[clamp(2.75rem,7.4vw,4.5rem)] lg:text-[clamp(2.75rem,min(5.6vw,8.6svh),4.5rem)] font-extrabold leading-[0.92] tracking-[-0.045em] [font-stretch:120%]">
               <Txt t={perfil.lema.linea1} idioma={idioma} />{" "}
               <span className="block text-transparent [-webkit-text-stroke:2px_var(--color-texto)]">
                 <Txt t={perfil.lema.linea2} idioma={idioma} />
               </span>
             </h1>
-            <div className="flex max-w-[34rem] flex-col gap-3 text-[1.125rem] leading-relaxed text-suave">
+            <div className="flex max-w-[34rem] flex-col gap-3 text-[1.0625rem] leading-relaxed text-suave lg:text-[clamp(1rem,2.2svh,1.125rem)]">
               <p className="m-0 font-semibold text-texto">
                 <Txt t={perfil.presentacion} idioma={idioma} />
               </p>
@@ -39,7 +39,7 @@ export default async function Inicio({ params }: { params: Promise<{ lang: strin
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 href={`/${idioma}/contratacion/`}
-                className="inline-flex min-h-12 items-center bg-accion px-5 font-semibold text-fondo hover:bg-accion-hover"
+                className="inline-flex min-h-12 items-center bg-accion px-5 font-semibold text-sobre-accion hover:bg-accion-hover"
               >
                 {t.inicio.contratame} →
               </Link>

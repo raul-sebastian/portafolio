@@ -7,7 +7,7 @@ import { ui } from "@/i18n/ui";
 export function Cabecera({ idioma }: { idioma: Idioma }) {
   const t = ui(idioma);
   const inicio = `/${idioma}/`;
-  const enlace = "hidden min-h-11 items-center text-[0.9375rem] font-medium text-texto underline-offset-[6px] hover:underline sm:inline-flex";
+  const enlace = "inline-flex min-h-11 items-center text-[0.9375rem] font-medium text-texto underline-offset-[6px] hover:underline";
   return (
     <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-x-6 px-6 py-5">
       <MarcaCabecera nombre={perfil.nombre} oficio={t.nav.oficio} inicio={inicio} />
@@ -17,7 +17,7 @@ export function Cabecera({ idioma }: { idioma: Idioma }) {
         </Link>
         <Link
           href={`${inicio}contratacion/#contacto`}
-          className="inline-flex min-h-11 items-center bg-accion px-4 text-[0.9375rem] font-semibold text-fondo hover:bg-accion-hover"
+          className="inline-flex min-h-11 items-center bg-accion px-4 text-[0.9375rem] font-semibold text-sobre-accion hover:bg-accion-hover"
         >
           {t.nav.contacto}
         </Link>

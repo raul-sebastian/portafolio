@@ -1,4 +1,4 @@
-# Portafolio · Raúl García
+# Portafolio · Raúl Sebastián
 
 Sitio personal estático hecho con Next.js, TypeScript y Tailwind CSS. Se publica en Cloudflare Pages, sin servidor ni base de datos.
 

@@ -41,7 +41,7 @@ export default async function Contratacion({ params }: { params: Params }) {
   return (
     <>
       {/* Lo que un reclutador busca primero, a la vista y sin abrir el CV. */}
-      <Banda tono="superficie" className="flex flex-col gap-6 pb-16 pt-10 sm:pt-14">
+      <Banda tono="n0" className="flex flex-col gap-6 pb-16 pt-10 sm:pt-14">
         <Etiqueta>
           {t.contratacion.titulo} · {t.contratacion.busco}
         </Etiqueta>
@@ -52,7 +52,7 @@ export default async function Contratacion({ params }: { params: Params }) {
         {!esPendiente(cv) && (
           <a
             href={cv}
-            className="inline-flex min-h-12 items-center self-start bg-accion px-5 font-semibold text-fondo hover:bg-accion-hover"
+            className="inline-flex min-h-12 items-center self-start bg-accion px-5 font-semibold text-sobre-accion hover:bg-accion-hover"
           >
             {t.inicio.descargarCv}
           </a>
@@ -73,7 +73,7 @@ export default async function Contratacion({ params }: { params: Params }) {
       </Banda>
 
       {/* N1: el proyecto principal en vista previa y los demás proyectos. */}
-      <Banda tono="tierra" id="proyecto" className="flex flex-col gap-8 py-20">
+      <Banda tono="n1" id="proyecto" className="flex flex-col gap-8 py-20">
         <Nivel n={1}>{t.niveles.proyectos}</Nivel>
         <div className="flex flex-col gap-4">
           <Etiqueta>{t.proyecto.principal}</Etiqueta>
@@ -118,7 +118,7 @@ export default async function Contratacion({ params }: { params: Params }) {
 
         <Link
           href={casoPrincipal}
-          className="inline-flex min-h-12 items-center self-start bg-accion px-5 font-semibold text-fondo hover:bg-accion-hover"
+          className="inline-flex min-h-12 items-center self-start bg-accion px-5 font-semibold text-sobre-accion hover:bg-accion-hover"
         >
           {t.proyecto.verCaso} →
         </Link>
@@ -169,7 +169,7 @@ export default async function Contratacion({ params }: { params: Params }) {
 
       {/* N2: las cifras del repositorio, en grande; el detalle está en «Cómo lo compruebo» del caso. */}
       {p.cifras && p.cifras.length > 0 && (
-        <Banda tono="oscuro" id="pruebas" className="flex flex-col gap-8 py-20">
+        <Banda tono="n2" id="pruebas" className="flex flex-col gap-8 py-20">
           <Nivel n={2}>{t.niveles.pruebas}</Nivel>
           <div className="flex flex-col gap-4">
             <h2 className={titulo2}>{t.inicio.pruebasTitulo}</h2>
@@ -199,10 +199,10 @@ export default async function Contratacion({ params }: { params: Params }) {
       )}
 
       {/* N3 y N4: las herramientas y, al fondo, el contacto. */}
-      <Banda tono="profundo" className="pt-20">
+      <Banda tono="n3" className="pt-20">
         <Habilidades idioma={idioma} nivel={3} />
       </Banda>
-      <Banda tono="profundo" className="pb-20">
+      <Banda tono="n3" className="pb-20">
         <Contacto idioma={idioma} nivel={4} />
       </Banda>
     </>

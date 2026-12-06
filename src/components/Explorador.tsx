@@ -79,11 +79,11 @@ export function Explorador({ nodos, titulo, ayuda }: { nodos: NodoExplorador[]; 
                 onKeyDown={(e) => alTeclear(e, i)}
                 className={`flex min-h-[4.25rem] w-full min-w-0 flex-col justify-center gap-0.5 rounded-xl border px-4 py-3 text-left transition-colors ${
                   seleccionado
-                    ? "border-accion bg-accion-fondo"
+                    ? "border-enlace bg-accion-fondo"
                     : "border-borde bg-fondo hover:border-borde-fuerte hover:bg-superficie-2"
                 }`}
               >
-                <span className={`font-mono text-xs ${seleccionado ? "text-accion" : "text-tenue"}`}>{n.tecnologia}</span>
+                <span className={`font-mono text-xs ${seleccionado ? "text-enlace" : "text-tenue"}`}>{n.tecnologia}</span>
                 <span className="font-semibold text-texto">{n.etiqueta}</span>
               </button>
               {i < nodos.length - 1 && (

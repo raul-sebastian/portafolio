@@ -38,7 +38,7 @@ export function BloqueDesplazable({ children, aviso }: { children: ReactNode; av
         <pre
           ref={ref}
           tabIndex={desborda ? 0 : undefined}
-          className="m-0 overflow-x-auto rounded-lg border border-borde bg-fondo px-4 py-3.5 font-mono text-[0.8125rem] leading-[1.7] text-texto focus-visible:outline-2 focus-visible:outline-accion"
+          className="m-0 overflow-x-auto rounded-lg border border-borde bg-fondo px-4 py-3.5 font-mono text-[0.8125rem] leading-[1.7] text-texto focus-visible:outline-2 focus-visible:outline-enlace"
         >
           {children}
         </pre>

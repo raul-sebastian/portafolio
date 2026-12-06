@@ -32,7 +32,7 @@ public/cv/            tu CV en PDF
 
 ## Datos pendientes
 
-Lo que aún no tiene dato real está marcado con `pendiente("...")`. En `npm run dev` se ve como un aviso ámbar, y `npm run build` **se niega a publicar** mientras quede alguno. Para ver la lista:
+Lo que aún no tiene dato real está marcado con `pendiente("...")`. En `npm run dev` se ve como un aviso naranja, y `npm run build` **se niega a publicar** mientras quede alguno. Para ver la lista:
 
 ```bash
 npm run revisar

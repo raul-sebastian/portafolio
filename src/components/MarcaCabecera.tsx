@@ -1,12 +1,8 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
-// Monograma de la cabecera. En la portada tu nombre ya es el título principal,
-// así que ahí solo va el monograma; en las demás páginas se agrega el nombre.
-export function MarcaCabecera({ nombre, inicio }: { nombre: string; inicio: string }) {
-  const enPortada = usePathname() === inicio;
+// Marca provisional mientras se elige el nombre de la marca: monograma en Archivo expandido,
+// y en pantallas medianas en adelante, el nombre y el oficio.
+export function MarcaCabecera({ nombre, oficio, inicio }: { nombre: string; oficio: string; inicio: string }) {
   const iniciales = nombre
     .split(/\s+/)
     .map((parte) => parte[0])
@@ -14,18 +10,13 @@ export function MarcaCabecera({ nombre, inicio }: { nombre: string; inicio: stri
     .toLowerCase();
 
   return (
-    <Link href={inicio} aria-label={`${nombre}, inicio`} className="group inline-flex min-h-11 items-center gap-3">
-      <span
-        aria-hidden="true"
-        className="grid size-9 place-items-center rounded-lg border border-borde-fuerte font-mono text-sm font-medium text-menta group-hover:border-menta"
-      >
+    <Link href={inicio} aria-label={`${nombre}, inicio`} className="inline-flex min-h-11 items-baseline gap-3">
+      <b aria-hidden="true" className="text-[1.625rem] font-extrabold leading-none tracking-[-0.03em] [font-stretch:125%]">
         {iniciales}
+      </b>
+      <span aria-hidden="true" className="hidden text-sm text-suave sm:inline">
+        {nombre} · {oficio}
       </span>
-      {!enPortada && (
-        <span aria-hidden="true" className="font-mono text-[0.9375rem] font-medium lowercase text-texto">
-          {nombre}
-        </span>
-      )}
     </Link>
   );
 }

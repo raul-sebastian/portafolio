@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Contacto } from "@/components/Contacto";
+import { CorteCapas } from "@/components/CorteCapas";
 import { Etiqueta } from "@/components/Etiqueta";
 import { Habilidades } from "@/components/Habilidades";
 import { Insignia } from "@/components/Insignia";
@@ -19,46 +20,58 @@ export default async function Inicio({ params }: { params: Promise<{ lang: strin
 
   return (
     <>
-      {/* Primera pantalla: quién es, qué busca y cómo contactarlo, en diez segundos. */}
-      <section className="mx-auto flex w-full max-w-6xl flex-wrap items-end gap-12 px-6 pb-18 pt-14">
-        <div className="flex min-w-0 flex-[999_1_32rem] flex-col gap-5">
-          <div className="font-mono text-[0.8125rem] tracking-[0.04em] text-menta">
-            <Txt t={perfil.disponibilidad} idioma={idioma} />
-          </div>
-          <h1 className="m-0 text-[clamp(2.75rem,7vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.025em]">
-            {perfil.nombre}
-          </h1>
-          <p className="m-0 text-[clamp(1.25rem,2.4vw,1.625rem)] font-medium leading-snug">
-            <Txt t={perfil.rol} idioma={idioma} />
-          </p>
-          <p className="m-0 max-w-[58ch] text-[1.0625rem] text-suave">
-            <Txt t={perfil.resumen} idioma={idioma} />
-          </p>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <a
-              href="#proyecto"
-              className="inline-flex min-h-12 items-center rounded-lg bg-menta px-5 font-semibold text-[#06231a] hover:bg-menta-claro"
-            >
-              {t.inicio.explorar}
-            </a>
-            {!esPendiente(cv) && (
+      {/* Superficie (N0): lo que hace, quién es y la ilustración de lo que hay debajo. */}
+      <section className="mx-auto w-full max-w-6xl px-6 pb-16 pt-8 sm:pt-12">
+        <div className="grid items-center gap-x-10 gap-y-8 lg:grid-cols-2">
+          <div className="flex min-w-0 flex-col gap-6">
+            <div className="flex items-center gap-3 text-[0.8125rem] font-semibold">
+              <b className="border-[1.5px] border-texto px-2 py-0.5 font-extrabold [font-stretch:125%]">N0</b>
+              {t.inicio.nivel}
+            </div>
+            <h1 className="m-0 text-[clamp(2.75rem,7.4vw,4.5rem)] font-extrabold leading-[0.92] tracking-[-0.045em] [font-stretch:120%]">
+              <Txt t={perfil.lema.linea1} idioma={idioma} />{" "}
+              <span className="block text-transparent [-webkit-text-stroke:2px_var(--color-texto)]">
+                <Txt t={perfil.lema.linea2} idioma={idioma} />
+              </span>
+            </h1>
+            <div className="flex max-w-[34rem] flex-col gap-3 text-[1.125rem] leading-relaxed text-suave">
+              <p className="m-0 font-semibold text-texto">
+                <Txt t={perfil.presentacion} idioma={idioma} />
+              </p>
+              <p className="m-0">
+                <Txt t={perfil.resumen} idioma={idioma} />
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 pt-1">
               <a
-                href={cv}
-                className="inline-flex min-h-12 items-center rounded-lg border border-borde-fuerte px-5 font-medium text-texto hover:border-menta"
+                href="#proyecto"
+                className="inline-flex min-h-12 items-center bg-accion px-5 font-semibold text-fondo hover:bg-accion-hover"
               >
-                {t.inicio.descargarCv}
+                {t.inicio.explorar}
               </a>
-            )}
+              {!esPendiente(cv) && (
+                <a
+                  href={cv}
+                  className="inline-flex min-h-12 items-center border-2 border-texto px-5 font-semibold text-texto hover:bg-texto hover:text-fondo"
+                >
+                  {t.inicio.descargarCv}
+                </a>
+              )}
+            </div>
           </div>
+
+          <CorteCapas idioma={idioma} />
         </div>
 
-        <dl className="m-0 flex min-w-0 flex-[1_1_20rem] flex-col border-t border-borde text-[0.9375rem]">
+        {/* Lo que un reclutador busca primero, a la vista y sin abrir el CV. */}
+        <dl className="m-0 mt-12 grid border-t-2 border-texto text-[0.9375rem] sm:grid-cols-2 lg:grid-cols-4">
           {[
+            [t.inicio.disponibilidad, <Txt key="d" t={perfil.disponibilidad} idioma={idioma} />],
             [t.inicio.stack, perfil.stackPrincipal],
             [t.inicio.formacion, <Txt key="f" t={perfil.formacion} idioma={idioma} />],
             [t.inicio.ubicacion, <Txt key="u" t={perfil.ubicacion} idioma={idioma} />],
           ].map(([nombre, valor]) => (
-            <div key={String(nombre)} className="flex flex-col gap-0.5 border-b border-borde py-3.5">
+            <div key={String(nombre)} className="flex flex-col gap-1 border-b border-borde py-4 pr-6">
               <dt className="font-mono text-xs uppercase tracking-[0.06em] text-tenue">{nombre}</dt>
               <dd className="m-0">{valor}</dd>
             </div>
@@ -107,17 +120,17 @@ export default async function Inicio({ params }: { params: Promise<{ lang: strin
                 <li key={d.componente}>
                   <Link
                     href={`/${idioma}/proyectos/${p.slug}/#componente-${d.componente}`}
-                    className="group flex h-full flex-col gap-3 rounded-2xl border border-borde bg-superficie p-5 hover:border-menta sm:p-6"
+                    className="group flex h-full flex-col gap-3 rounded-2xl border border-borde bg-superficie p-5 hover:border-accion sm:p-6"
                   >
                     {c && (
-                      <span className="font-mono text-xs uppercase tracking-[0.08em] text-menta">
+                      <span className="font-mono text-xs uppercase tracking-[0.08em] text-accion">
                         <Txt t={c.etiqueta} idioma={idioma} />
                       </span>
                     )}
                     <span className="text-texto">
                       <Txt t={d.texto} idioma={idioma} />
                     </span>
-                    <span className="mt-auto text-[0.9375rem] font-medium text-suave group-hover:text-menta">
+                    <span className="mt-auto text-[0.9375rem] font-medium text-suave group-hover:text-accion">
                       {t.proyecto.verComo} →
                     </span>
                   </Link>
@@ -129,7 +142,7 @@ export default async function Inicio({ params }: { params: Promise<{ lang: strin
 
         <Link
           href={`/${idioma}/proyectos/${p.slug}/`}
-          className="inline-flex min-h-12 items-center self-start rounded-lg bg-menta px-5 font-semibold text-[#06231a] hover:bg-menta-claro"
+          className="inline-flex min-h-12 items-center self-start rounded-lg bg-accion px-5 font-semibold text-fondo hover:bg-accion-hover"
         >
           {t.proyecto.verCaso} →
         </Link>
@@ -159,13 +172,13 @@ export default async function Inicio({ params }: { params: Promise<{ lang: strin
                   {o.caso && (
                     <Link
                       href={`/${idioma}/proyectos/${o.slug}/`}
-                      className="inline-flex min-h-11 items-center font-medium text-menta hover:text-menta-claro"
+                      className="inline-flex min-h-11 items-center font-medium text-accion hover:text-accion-hover"
                     >
                       {t.proyecto.verCaso}
                     </Link>
                   )}
                   {o.enlaces?.map((e) => (
-                    <a key={e.href} href={e.href} className="inline-flex min-h-11 items-center font-medium text-menta hover:text-menta-claro">
+                    <a key={e.href} href={e.href} className="inline-flex min-h-11 items-center font-medium text-accion hover:text-accion-hover">
                       <Txt t={e.etiqueta} idioma={idioma} />
                     </a>
                   ))}

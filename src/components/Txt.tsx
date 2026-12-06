@@ -17,7 +17,7 @@ export function Txt({ t, idioma }: { t: Texto; idioma: Idioma }) {
 
 export function MarcaPendiente({ nota }: { nota: string }) {
   return (
-    <span className="inline-block rounded-md border border-dashed border-ambar-borde bg-ambar-fondo px-2 py-0.5 font-mono text-[0.8125rem] leading-relaxed text-ambar">
+    <span className="inline-block rounded-md border border-dashed border-aviso-borde bg-aviso-fondo px-2 py-0.5 font-mono text-[0.8125rem] leading-relaxed text-aviso">
       Pendiente: {nota}
     </span>
   );

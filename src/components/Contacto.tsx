@@ -19,7 +19,7 @@ function Fila({ nombre, children }: { nombre: string; children: ReactNode }) {
 function Valor({ v, href }: { v: string | Pendiente; href?: (s: string) => string }) {
   if (esPendiente(v)) return <MarcaPendiente nota={v.nota} />;
   return (
-    <a href={href ? href(v) : v} className="font-mono text-[0.9375rem] text-menta hover:text-menta-claro">
+    <a href={href ? href(v) : v} className="font-mono text-[0.9375rem] text-accion hover:text-accion-hover">
       {v.replace(/^https?:\/\/(www\.)?/, "")}
     </a>
   );
@@ -51,7 +51,7 @@ export function Contacto({ idioma }: { idioma: Idioma }) {
           {esPendiente(cv) ? (
             <MarcaPendiente nota={cv.nota} />
           ) : (
-            <a href={cv} className="font-mono text-[0.9375rem] text-menta hover:text-menta-claro">
+            <a href={cv} className="font-mono text-[0.9375rem] text-accion hover:text-accion-hover">
               {t.cvDescargar}
             </a>
           )}

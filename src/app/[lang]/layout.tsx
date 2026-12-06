@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Cabecera } from "@/components/Cabecera";
@@ -10,7 +10,8 @@ import { esIdioma, idiomasPublicados } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
 import "../globals.css";
 
-const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-sans" });
+// Archivo variable con eje de anchura: los títulos usan la versión expandida.
+const sans = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono" });
 
 // Solo se generan los idiomas publicados; cualquier otro da 404.
@@ -42,7 +43,7 @@ export default async function Layout({ children, params }: { children: ReactNode
       <body className="min-h-screen leading-relaxed">
         <a
           href="#contenido"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-10 focus:rounded-lg focus:bg-menta focus:px-4 focus:py-2 focus:text-[#06231a]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-10 focus:rounded-lg focus:bg-accion focus:px-4 focus:py-2 focus:text-fondo"
         >
           {ui(lang).saltar}
         </a>

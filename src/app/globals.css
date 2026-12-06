@@ -1,53 +1,58 @@
 @import "tailwindcss";
 
-/* Paleta: negro azulado de fondo, verde menta para lo que funciona, ámbar para estados intermedios. */
+/* Paleta «Bajo la superficie»: papel arriba, tinta abajo, naranja solo como señal.
+   accion: botones y enlaces; aviso: estados intermedios y pendientes. */
 @theme {
-  --color-fondo: #070b14;
-  --color-superficie: #0b1220;
-  --color-superficie-2: #0f1a2e;
-  --color-borde: #22304d;
-  --color-borde-fuerte: #2b3a5c;
-  --color-texto: #e6ecf5;
-  --color-suave: #b7c3d6;
-  --color-tenue: #93a1b8;
-  --color-menta: #5eeab5;
-  --color-menta-claro: #a7f5d6;
-  --color-menta-fondo: #0f2a2a;
-  --color-ambar: #f2b441;
-  --color-ambar-fondo: #2a2110;
-  --color-ambar-borde: #6b5320;
+  --color-fondo: #efe9df;
+  --color-superficie: #f8f4ec;
+  --color-superficie-2: #e2d8c8;
+  --color-borde: #cfc5b3;
+  --color-borde-fuerte: #8a7c66;
+  --color-texto: #16130f;
+  --color-suave: #4c463d;
+  --color-tenue: #6a6257;
+  --color-accion: #16130f;
+  --color-accion-hover: #3a332b;
+  --color-accion-fondo: #e2d8c8;
+  --color-aviso: #9a3d0c;
+  --color-aviso-fondo: #f6e1cf;
+  --color-aviso-borde: #d99a6c;
+  --color-senal: #ff5a1f;
+
+  /* Esquinas rectas: piezas cortadas, no burbujas. rounded-full se conserva. */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
 }
 
 @theme inline {
-  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
     scroll-behavior: smooth;
     scroll-padding-top: 1.5rem;
   }
 
   body {
     background-color: var(--color-fondo);
-    background-image:
-      linear-gradient(#0c1322 1px, transparent 1px),
-      linear-gradient(90deg, #0c1322 1px, transparent 1px);
-    background-size: 48px 48px;
     color: var(--color-texto);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    background: var(--color-menta);
-    color: #06231a;
+    background: var(--color-senal);
+    color: var(--color-texto);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-menta);
+    outline: 2px solid var(--color-senal);
     outline-offset: 3px;
   }
 
@@ -61,6 +66,77 @@
     }
     *, *::before, *::after {
       transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Corte isométrico de la portada: cuatro capas de un sistema, de la interfaz a los datos.
+   Solo CSS; las capas son decorativas y la leyenda es la que se lee. */
+@layer components {
+  .corte {
+    position: relative;
+    height: 34rem;
+    perspective: 2000px;
+  }
+  .corte-pila {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    transform-style: preserve-3d;
+    transform: translate(-50%, -50%) rotateX(58deg) rotateZ(-42deg);
+  }
+  /* En escritorio la pila se corre a la izquierda para dejar sitio a las etiquetas. */
+  @media (min-width: 64rem) {
+    .corte-pila {
+      left: 40%;
+      transform: translate(-50%, -50%) scale(0.86) rotateX(58deg) rotateZ(-42deg);
+    }
+  }
+  .corte-capa {
+    --canto: 18px;
+    position: absolute;
+    width: 330px;
+    height: 230px;
+    left: -165px;
+    top: -115px;
+    transform-style: preserve-3d;
+    transform: translateZ(var(--z));
+  }
+  .corte-cara,
+  .corte-canto-a,
+  .corte-canto-b {
+    position: absolute;
+    border: 1.5px solid rgb(22 19 15 / 0.55);
+  }
+  .corte-cara {
+    inset: 0;
+    background: var(--cara);
+  }
+  .corte-canto-a {
+    left: 0;
+    bottom: calc(var(--canto) * -1);
+    width: 100%;
+    height: var(--canto);
+    transform-origin: top;
+    transform: rotateX(-90deg);
+    background: var(--canto-color);
+  }
+  .corte-canto-b {
+    right: calc(var(--canto) * -1);
+    top: 0;
+    width: var(--canto);
+    height: 100%;
+    transform-origin: left;
+    transform: rotateY(90deg);
+    background: var(--canto-color);
+  }
+  @media (max-width: 40rem) {
+    .corte {
+      height: 19.5rem;
+    }
+    .corte-pila {
+      top: 56%;
+      transform: translate(-50%, -50%) scale(0.62) rotateX(58deg) rotateZ(-42deg);
     }
   }
 }

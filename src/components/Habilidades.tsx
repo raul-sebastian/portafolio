@@ -7,7 +7,7 @@ import { Etiqueta } from "./Etiqueta";
 import { Txt } from "./Txt";
 
 const chip =
-  "inline-flex min-h-9 items-center gap-1 rounded-md border border-borde px-2.5 font-mono text-[0.8125rem] text-suave hover:border-menta hover:text-menta";
+  "inline-flex min-h-9 items-center gap-1 rounded-md border border-borde px-2.5 font-mono text-[0.8125rem] text-suave hover:border-accion hover:text-accion";
 
 /** Etiqueta con el proyecto donde se usó la tecnología; lleva al componente, al caso o al sitio publicado. */
 function EtiquetaUso({ uso, idioma }: { uso: Uso; idioma: Idioma }) {
@@ -41,7 +41,7 @@ export function Habilidades({ idioma }: { idioma: Idioma }) {
       <div className="grid gap-4 md:grid-cols-2">
         {habilidades.map((g, i) => (
           <section key={i} className="flex flex-col gap-1 rounded-2xl border border-borde bg-superficie p-5 sm:p-6">
-            <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-menta">
+            <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-accion">
               <Txt t={g.titulo} idioma={idioma} />
             </h3>
             <ul className="m-0 flex list-none flex-col p-0">

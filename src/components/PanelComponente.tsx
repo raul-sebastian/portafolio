@@ -7,7 +7,7 @@ import { BloqueDesplazable } from "./BloqueDesplazable";
 import { MarcaPendiente, Txt } from "./Txt";
 
 function Subtitulo({ children }: { children: ReactNode }) {
-  return <h4 className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-menta">{children}</h4>;
+  return <h4 className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-accion">{children}</h4>;
 }
 
 export function PanelComponente({ c, idioma }: { c: Componente; idioma: Idioma }) {
@@ -16,13 +16,13 @@ export function PanelComponente({ c, idioma }: { c: Componente; idioma: Idioma }
     <div className="grid grid-cols-[repeat(auto-fit,minmax(min(17rem,100%),1fr))] gap-7">
       <div className="flex flex-col gap-2">
         <Subtitulo>{t.responsabilidadComp}</Subtitulo>
-        <p className="text-[#d5ddea]">
+        <p className="text-texto">
           <Txt t={c.responsabilidad} idioma={idioma} />
         </p>
       </div>
       <div className="flex flex-col gap-2">
         <Subtitulo>{t.decision}</Subtitulo>
-        <p className="text-[#d5ddea]">
+        <p className="text-texto">
           <Txt t={c.decision} idioma={idioma} />
         </p>
         {c.alternativas !== undefined && (
@@ -30,7 +30,7 @@ export function PanelComponente({ c, idioma }: { c: Componente; idioma: Idioma }
             <div className="pt-2">
               <Subtitulo>{t.alternativas}</Subtitulo>
             </div>
-            <p className="text-[#d5ddea]">
+            <p className="text-texto">
               <Txt t={c.alternativas} idioma={idioma} />
             </p>
           </>
@@ -52,7 +52,7 @@ function BloqueEvidencia({ e, idioma }: { e: Evidencia; idioma: Idioma }) {
 
   if (e.tipo === "enlace") {
     return (
-      <a href={e.href} className="inline-flex min-h-11 items-center font-medium text-menta hover:text-menta-claro">
+      <a href={e.href} className="inline-flex min-h-11 items-center font-medium text-accion hover:text-accion-hover">
         <Txt t={e.titulo} idioma={idioma} />
       </a>
     );

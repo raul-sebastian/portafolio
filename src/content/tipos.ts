@@ -110,6 +110,11 @@ export interface Perfil {
   nombre: string;
   rol: Texto;
   disponibilidad: Texto;
+  /** Título de la portada en dos tiempos: lo que haces y lo que te distingue. */
+  lema: { linea1: Texto; linea2: Texto };
+  /** Primera frase bajo el título: quién eres, en una línea. */
+  presentacion: Texto;
+  /** También es la descripción para buscadores. */
   resumen: Texto;
   busco: Texto;
   stackPrincipal: string;

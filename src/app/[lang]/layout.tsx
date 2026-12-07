@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import { ICONOS_SITIO } from "@/components/isotipo-trazos";
-import { DatosEstructurados } from "@/components/DatosEstructurados";
-import { datosPersona } from "@/content/datos-estructurados";
 import { Archivo, IBM_Plex_Mono } from "next/font/google";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Cabecera } from "@/components/Cabecera";
+import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { EnlaceArriba } from "@/components/EnlaceArriba";
+import { ICONOS_SITIO } from "@/components/isotipo-trazos";
 import { textoPlano } from "@/components/Txt";
 import { perfil } from "@/content";
 import { imagenCompartir } from "@/content/compartir";
+import { datosPersona } from "@/content/datos-estructurados";
 import { esIdioma, idiomasPublicados } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
 import "../globals.css";
@@ -66,6 +67,9 @@ export default async function Layout({ children, params }: { children: ReactNode
               © {new Date().getFullYear()} {perfil.nombre}
             </span>
             <span className="flex flex-wrap gap-x-6">
+              <Link href={`/${lang}/sobre-mi/`} className="inline-flex min-h-11 items-center hover:text-texto">
+                {ui(lang).pie.sobreMi}
+              </Link>
               {perfil.codigoSitio && (
                 <a href={perfil.codigoSitio} className="inline-flex min-h-11 items-center hover:text-texto">
                   {ui(lang).pie.codigo} <span aria-hidden="true">&nbsp;↗</span>

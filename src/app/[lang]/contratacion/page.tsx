@@ -49,14 +49,22 @@ export default async function Contratacion({ params }: { params: Params }) {
           <Txt t={perfil.busco} idioma={idioma} />
         </h1>
         <p className="m-0 max-w-[58ch] text-[1.125rem] leading-relaxed text-suave">{t.contratacion.ayuda}</p>
-        {!esPendiente(cv) && (
-          <a
-            href={cv}
-            className="inline-flex min-h-12 items-center self-start bg-accion px-5 font-semibold text-sobre-accion hover:bg-accion-hover"
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+          {!esPendiente(cv) && (
+            <a
+              href={cv}
+              className="inline-flex min-h-12 items-center bg-accion px-5 font-semibold text-sobre-accion hover:bg-accion-hover"
+            >
+              {t.inicio.descargarCv}
+            </a>
+          )}
+          <Link
+            href={`/${idioma}/sobre-mi/`}
+            className="inline-flex min-h-11 items-center font-semibold underline decoration-2 underline-offset-[6px] hover:decoration-senal"
           >
-            {t.inicio.descargarCv}
-          </a>
-        )}
+            {t.contratacion.historia} →
+          </Link>
+        </div>
         <dl className="m-0 mt-4 grid border-t-2 border-texto text-[0.9375rem] sm:grid-cols-2 lg:grid-cols-4">
           {[
             [t.inicio.disponibilidad, <Txt key="d" t={perfil.disponibilidad} idioma={idioma} />],

@@ -190,3 +190,21 @@ export interface Servicios {
   /** Cierre de la página: qué escribir en el correo. */
   contacto: { titulo: Texto; detalle: Texto; guia: Texto[] };
 }
+
+/** Una etapa de la ruta profesional en «Sobre mí». */
+export interface EtapaRuta {
+  nombre: Texto;
+  /** hecho: ya la recorrí · ahora: en la que estoy · despues: lo que sigue. */
+  estado: "hecho" | "ahora" | "despues";
+}
+
+/** Página /sobre-mi/: la historia en primera persona. */
+export interface SobreMi {
+  saludo: Texto;
+  titulo: Texto;
+  parrafos: Texto[];
+  ruta: EtapaRuta[];
+  cierre: Texto;
+  /** Imagen que acompaña la historia (hoy, el personaje). Ruta dentro de public/. */
+  imagen: { src: string; alt: Texto; ancho: number; alto: number };
+}

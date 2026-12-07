@@ -9,7 +9,7 @@
     "preview": "npx serve out",
     "revisar": "tsx scripts/revisar.ts",
     "typecheck": "tsc --noEmit",
-    "probar": "playwright test"
+    "probar": "tsx --test src/servidor/*.test.ts && playwright test"
   },
   "dependencies": {
     "next": "^16.3.0",

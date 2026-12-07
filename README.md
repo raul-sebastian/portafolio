@@ -61,6 +61,28 @@ Mientras no haya ninguno disponible, `/es/tienda/` existe pero no se enlaza ni s
 
 El cobro lo hace Stripe: `compra` es un *Payment Link* (`https://buy.stripe.com/...`) y este sitio nunca toca datos de pago. El build no deja publicar un producto con enlace de prueba (`test_`), ni una promoción cuya fecha ya pasó: ese día quita `promocion` de `tienda.ts` y cambia el precio en Stripe al normal.
 
+### Entrega después del pago
+
+1. **Comprar** lleva al Payment Link de Stripe. Al pagar, Stripe regresa al comprador a `/es/tienda/gracias/?session_id=...`.
+2. Esa página pregunta a `/api/compra` si el pago está hecho. Si lo está, muestra **Descargar**.
+3. `/api/descarga` lo vuelve a comprobar con Stripe y, solo entonces, entrega el archivo desde un almacén **privado** (R2). El archivo nunca está en `public/`.
+
+Las dos rutas `/api/` son Cloudflare Pages Functions (`functions/api/`); su lógica está en `src/servidor/entrega.ts`, con pruebas sin internet en `entrega.test.ts`. El enlace funciona `diasDescarga` días (30).
+
+**Configurarlo** (una vez; las llaves nunca van en el código):
+
+1. **Stripe** (cuenta a tu nombre, primero en *modo de prueba*):
+   - Crea el producto y copia su id (`prod_...`) a `entrega.productoStripe` en `tienda.ts`.
+   - Crea una **llave restringida** (Desarrolladores → Claves de API → Crear clave restringida) con permiso de **lectura** en *Checkout Sessions* y nada más.
+   - Crea el **Payment Link** y en *Después del pago* elige redirigir a `https://<tu-sitio>/es/tienda/gracias/?session_id={CHECKOUT_SESSION_ID}`. Deja solo pago con tarjeta.
+2. **Cloudflare**:
+   - R2 → crea un bucket privado (p. ej. `tienda-archivos`) y sube el archivo con la ruta exacta de `entrega.archivo`.
+   - Tu proyecto de Pages → Settings → Bindings → **R2 bucket** con el nombre `ARCHIVOS_TIENDA`.
+   - Settings → Variables and Secrets → **secreto** `STRIPE_CLAVE_LECTURA` con la llave restringida. Usa la de prueba (`rk_test_...`) en *Preview* y la real (`rk_live_...`) en *Production*.
+3. Prueba en la vista previa de una rama con la tarjeta de prueba `4242 4242 4242 4242`. Luego haz una compra real y reembólsala.
+
+Si algo falla, los avisos salen en Cloudflare → tu proyecto → Functions → *Real-time logs* («Falta el secreto…», «no está el archivo…»).
+
 ## Evidencias
 
 Cada componente lleva una lista de evidencias de tres tipos:
@@ -79,7 +101,7 @@ Cada pull request y cada cambio en `main` corre en GitHub Actions (`.github/work
 
 ## Pruebas en navegador
 
-`npm run probar` abre el sitio ya compilado (`out/`) en Chromium, en escritorio y en celular (Playwright):
+`npm run probar` corre primero las pruebas de la entrega de la tienda (`src/servidor/*.test.ts`, sin internet) y luego abre el sitio ya compilado (`out/`) en Chromium, en escritorio y en celular (Playwright):
 
 - **Navegación** (`pruebas/navegacion.spec.ts`): cada página del sitemap carga sin errores en la consola, con una sola `h1` y sin desborde horizontal; el menú y los botones de la portada llevan a su sección; una dirección inexistente da 404; la portada cabe en una pantalla de escritorio.
 - **Accesibilidad** (`pruebas/accesibilidad.spec.ts`): axe revisa cada página contra WCAG 2.2 AA (contraste, nombres de enlaces y botones, ARIA…).

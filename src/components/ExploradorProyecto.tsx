@@ -14,5 +14,5 @@ export function ExploradorProyecto({ caso, idioma }: { caso: CasoDeEstudio; idio
     etiqueta: <Txt t={c.etiqueta} idioma={idioma} />,
     panel: <PanelComponente c={c} idioma={idioma} />,
   }));
-  return <Explorador nodos={nodos} titulo={t.arquitectura} ayuda={t.arquitecturaAyuda} />;
+  return <Explorador nodos={nodos} titulo={t.arquitectura} />;
 }

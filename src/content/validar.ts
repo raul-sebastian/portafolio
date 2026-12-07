@@ -55,6 +55,17 @@ export function validarContenido({ perfil, proyectos, habilidades, servicios }: 
       }
     }
 
+    if (p.video) {
+      for (const [campo, ruta] of [["src", p.video.src], ["poster", p.video.poster], ["subtitulos", p.video.subtitulos]] as const) {
+        if (ruta === undefined) continue;
+        if (!/^(https:\/\/|\/)/.test(ruta)) errores.push(`proyectos[${p.slug}].video.${campo} debe empezar con https:// o /.`);
+        else if (ruta.startsWith("/") && !existsSync(join(process.cwd(), "public", ruta))) {
+          errores.push(`proyectos[${p.slug}].video.${campo} apunta a «${ruta}», pero ese archivo no está en public/.`);
+        }
+      }
+      if (!p.caso) errores.push(`proyectos[${p.slug}]: el video solo se muestra en el caso de estudio, y este proyecto no tiene.`);
+    }
+
     const ids = new Set<string>();
     for (const c of p.caso?.arquitectura ?? []) {
       if (!formatoId.test(c.id)) errores.push(`proyectos[${p.slug}]: el id «${c.id}» debe ir en minúsculas y con guiones.`);
@@ -161,6 +172,7 @@ export function validarContenido({ perfil, proyectos, habilidades, servicios }: 
       exigir(p.resumen, `${r}.resumen`);
       exigir(p.periodo, `${r}.periodo`);
       exigir(p.rol, `${r}.rol`);
+      exigir(p.video?.titulo, `${r}.video.titulo`);
       p.enlaces?.forEach((e, i) => exigir(e.etiqueta, `${r}.enlaces[${i}]`));
       if (!p.caso) continue;
       exigir(p.caso.problema, `${r}.problema`);

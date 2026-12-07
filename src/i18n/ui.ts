@@ -98,6 +98,10 @@ const es = {
     abrir: "Abrir",
     cifras: "Cifras del repositorio",
     siguiente: "Siguiente proyecto",
+    caso: "Caso de estudio",
+    arquitecturaTitulo: "Cómo está hecho por dentro.",
+    video: "Video demostrativo",
+    videoSinSoporte: "Tu navegador no puede reproducir este video.",
     verComo: "Ver cómo funciona",
   },
   habilidades: {
@@ -230,6 +234,10 @@ const en: Diccionario = {
     abrir: "Open",
     cifras: "Repository figures",
     siguiente: "Next project",
+    caso: "Case study",
+    arquitecturaTitulo: "How it is built inside.",
+    video: "Demo video",
+    videoSinSoporte: "Your browser cannot play this video.",
     verComo: "See how it works",
   },
   habilidades: {

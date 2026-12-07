@@ -61,6 +61,17 @@ export interface Destacado {
   componente: string;
 }
 
+export interface Video {
+  /** Ruta dentro de public/ (p. ej. "/video/expediente.mp4") o URL https. El build comprueba las rutas locales. */
+  src: string;
+  /** Imagen que se ve antes de reproducir (misma regla que src). */
+  poster?: string;
+  /** Qué muestra el video, en una frase; también es su nombre accesible. */
+  titulo: Texto;
+  /** Subtítulos en formato WebVTT (misma regla que src). Recomendado: el video sin sonido también se entiende. */
+  subtitulos?: string;
+}
+
 export interface Enlace {
   etiqueta: Texto;
   href: string;
@@ -87,6 +98,8 @@ export interface Proyecto {
   destacados?: Destacado[];
   /** Sin caso de estudio, el proyecto aparece como tarjeta sin página propia. */
   caso?: CasoDeEstudio;
+  /** Video demostrativo del caso. Solo aparece si existe: no se publica un espacio vacío. */
+  video?: Video;
 }
 
 /** Dónde se usó una tecnología. Con `componente`, el enlace abre esa parte del caso de estudio. */

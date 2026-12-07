@@ -2,9 +2,10 @@
 import { habilidades } from "../src/content/habilidades";
 import { perfil } from "../src/content/perfil";
 import { proyectos } from "../src/content/proyectos";
+import { servicios } from "../src/content/servicios";
 import { validarContenido } from "../src/content/validar";
 
-const { errores, pendientes } = validarContenido({ perfil, proyectos, habilidades });
+const { errores, pendientes } = validarContenido({ perfil, proyectos, habilidades, servicios });
 
 if (errores.length > 0) {
   console.log(`\nErrores (${errores.length}):`);

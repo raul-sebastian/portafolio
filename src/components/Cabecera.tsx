@@ -7,26 +7,33 @@ import { ui } from "@/i18n/ui";
 export function Cabecera({ idioma }: { idioma: Idioma }) {
   const t = ui(idioma);
   const inicio = `/${idioma}/`;
-  // Las tres secciones caben en cualquier pantalla: en las de menos de 380 px la letra y los espacios se compactan.
   const enlace =
-    "inline-flex min-h-11 items-center text-sm font-medium text-texto underline-offset-[6px] hover:underline max-[379px]:text-[0.8125rem] sm:text-[0.9375rem]";
+    "inline-flex min-h-11 items-center text-[0.8125rem] font-medium text-texto underline-offset-[6px] hover:underline min-[380px]:text-sm sm:text-[0.9375rem]";
+  // En celular: marca y «Contacto» arriba, y las tres secciones en una fila debajo (siempre a la vista).
+  // Desde sm, todo en una línea.
   return (
-    <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-x-3 px-4 py-3 sm:gap-x-4 sm:px-6">
+    <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 px-4 pt-3 sm:flex-nowrap sm:gap-x-6 sm:px-6 sm:pb-3">
       <MarcaCabecera nombre={perfil.nombre} oficio={t.nav.oficio} inicio={inicio} />
-      <nav aria-label={t.nav.principal} className="flex items-center gap-x-2.5 min-[380px]:gap-x-3 sm:gap-x-6">
+      <nav
+        aria-label={t.nav.principal}
+        className="order-last -mx-4 mt-2 flex w-[calc(100%+2rem)] items-center justify-between border-t border-borde px-4 min-[380px]:justify-start min-[380px]:gap-x-6 sm:order-none sm:mx-0 sm:ml-auto sm:mt-0 sm:w-auto sm:border-t-0 sm:px-0"
+      >
         <Link href={`${inicio}proyectos/`} className={enlace}>
           {t.nav.proyectos}
         </Link>
         <Link href={`${inicio}contratacion/`} className={enlace}>
           {t.nav.contratacion}
         </Link>
-        <Link
-          href={`${inicio}contacto/`}
-          className="inline-flex min-h-11 items-center bg-accion px-3 text-sm font-semibold text-sobre-accion hover:bg-accion-hover max-[379px]:px-2.5 max-[379px]:text-[0.8125rem] sm:px-4 sm:text-[0.9375rem]"
-        >
-          {t.nav.contacto}
+        <Link href={`${inicio}servicios/`} className={enlace}>
+          {t.nav.servicios}
         </Link>
       </nav>
+      <Link
+        href={`${inicio}contacto/`}
+        className="inline-flex min-h-11 items-center bg-accion px-3 text-sm font-semibold text-sobre-accion hover:bg-accion-hover sm:px-4 sm:text-[0.9375rem]"
+      >
+        {t.nav.contacto}
+      </Link>
     </header>
   );
 }

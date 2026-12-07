@@ -1,10 +1,11 @@
 import { habilidades } from "./habilidades";
 import { perfil } from "./perfil";
 import { proyectos } from "./proyectos";
+import { servicios } from "./servicios";
 import { validarContenido } from "./validar";
 
 // Se valida al cargar: si algo está mal, `next dev` muestra el error y `next build` se detiene.
-const { errores, pendientes } = validarContenido({ perfil, proyectos, habilidades });
+const { errores, pendientes } = validarContenido({ perfil, proyectos, habilidades, servicios });
 
 if (errores.length > 0) {
   throw new Error(`Contenido con errores:\n- ${errores.join("\n- ")}`);
@@ -20,7 +21,7 @@ if (esProduccion && !permitirPendientes && pendientes.length > 0) {
   );
 }
 
-export { habilidades, perfil, proyectos };
+export { habilidades, perfil, proyectos, servicios };
 export const proyectoDestacado = proyectos.find((p) => p.destacado)!;
 export const otrosProyectos = proyectos.filter((p) => !p.destacado);
 export const proyectosConCaso = proyectos.filter((p) => p.caso);

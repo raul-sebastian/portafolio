@@ -3,16 +3,14 @@ import { Banda } from "@/components/Banda";
 import { CorteCapas } from "@/components/CorteCapas";
 import { Txt } from "@/components/Txt";
 import { perfil } from "@/content";
-import { esPendiente } from "@/content/pendiente";
 import type { Idioma } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
 
 // La portada es solo la superficie (N0): qué hago, quién soy y a dónde ir.
-// Cada público baja a su página: Contratación (N1 a N4) y, más adelante, Servicios.
+// Cada público baja a su página: Contratación (para empleo) y Servicios (para proyectos).
 export default async function Inicio({ params }: { params: Promise<{ lang: string }> }) {
   const idioma = (await params).lang as Idioma;
   const t = ui(idioma);
-  const { correo } = perfil.contacto;
 
   return (
     <>
@@ -33,7 +31,7 @@ export default async function Inicio({ params }: { params: Promise<{ lang: strin
               <Txt t={perfil.bajada} idioma={idioma} />
             </p>
 
-            {/* Dos puertas, una por objetivo: empleo (con su página) y freelance (por ahora, por correo).
+            {/* Dos puertas, una por objetivo: empleo (Contratación) y freelance (Servicios).
                 Cada botón dice una sola cosa; la nota va debajo, fuera de la caja. */}
             <div className="flex flex-wrap gap-x-4 gap-y-4 pt-1">
               <div className="flex flex-col gap-2">
@@ -46,18 +44,16 @@ export default async function Inicio({ params }: { params: Promise<{ lang: strin
                 </Link>
                 <span className="font-mono text-xs text-tenue">{t.inicio.empresaNota}</span>
               </div>
-              {!esPendiente(correo) && (
-                <div className="flex flex-col gap-2">
-                  <a
-                    href={`mailto:${correo}?subject=${encodeURIComponent(t.inicio.freelanceAsunto)}`}
-                    className="inline-flex min-h-12 items-center gap-2 border border-borde-fuerte px-6 font-semibold text-texto transition-colors hover:border-texto"
-                  >
-                    {t.inicio.freelance}
-                    <span aria-hidden="true">→</span>
-                  </a>
-                  <span className="font-mono text-xs text-tenue">{t.inicio.freelanceNota}</span>
-                </div>
-              )}
+              <div className="flex flex-col gap-2">
+                <Link
+                  href={`/${idioma}/servicios/`}
+                  className="inline-flex min-h-12 items-center gap-2 border border-borde-fuerte px-6 font-semibold text-texto transition-colors hover:border-texto"
+                >
+                  {t.inicio.freelance}
+                  <span aria-hidden="true">→</span>
+                </Link>
+                <span className="font-mono text-xs text-tenue">{t.inicio.freelanceNota}</span>
+              </div>
             </div>
           </div>
 

@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${perfil.sitio}/${lang}/` },
     { url: `${perfil.sitio}/${lang}/proyectos/` },
     { url: `${perfil.sitio}/${lang}/contratacion/` },
+    { url: `${perfil.sitio}/${lang}/servicios/` },
     { url: `${perfil.sitio}/${lang}/contacto/` },
     ...proyectosConCaso.map((p) => ({ url: `${perfil.sitio}/${lang}/proyectos/${p.slug}/` })),
   ]);

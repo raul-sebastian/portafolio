@@ -64,7 +64,21 @@ Antes de pegar código del expediente clínico: quita nombres, datos de paciente
 
 ## Revisión automática
 
-Cada pull request y cada cambio en `main` corre en GitHub Actions (`.github/workflows/revisar.yml`) lo mismo que haces a mano: `npm run revisar`, `npm run typecheck` y `npm run build`. Si algo falla, el PR muestra una cruz roja con el paso que falló.
+Cada pull request y cada cambio en `main` corre en GitHub Actions (`.github/workflows/revisar.yml`) lo mismo que haces a mano: `npm run revisar`, `npm run typecheck`, `npm run build` y `npm run probar`. Si algo falla, el PR muestra una cruz roja con el paso que falló.
+
+## Pruebas en navegador
+
+`npm run probar` abre el sitio ya compilado (`out/`) en Chromium, en escritorio y en celular (Playwright):
+
+- **Navegación** (`pruebas/navegacion.spec.ts`): cada página del sitemap carga sin errores en la consola, con una sola `h1` y sin desborde horizontal; el menú y los botones de la portada llevan a su sección; una dirección inexistente da 404; la portada cabe en una pantalla de escritorio.
+- **Accesibilidad** (`pruebas/accesibilidad.spec.ts`): axe revisa cada página contra WCAG 2.2 AA (contraste, nombres de enlaces y botones, ARIA…).
+
+Las páginas nuevas entran solas: se leen de `out/sitemap.xml`.
+
+```bash
+npx playwright install chromium   # una sola vez
+npm run build && npm run probar
+```
 
 ## Publicar en Cloudflare Pages
 

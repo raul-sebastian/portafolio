@@ -1,4 +1,4 @@
-# Revisa cada pull request y cada cambio en main: contenido, tipos y build.
+# Revisa cada pull request y cada cambio en main: contenido, tipos, build y pruebas en navegador.
 # Es lo mismo que corres a mano antes de hacer commit.
 name: Revisar
 
@@ -23,3 +23,5 @@ jobs:
       - run: npm run revisar
       - run: npm run typecheck
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run probar

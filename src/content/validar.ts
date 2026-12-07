@@ -2,12 +2,13 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { idiomasPublicados } from "../i18n/config";
 import { esPendiente } from "./pendiente";
-import type { GrupoHabilidades, Perfil, Proyecto, Texto } from "./tipos";
+import type { GrupoHabilidades, Perfil, Proyecto, Servicios, Texto } from "./tipos";
 
 export interface Contenido {
   perfil: Perfil;
   proyectos: Proyecto[];
   habilidades: GrupoHabilidades[];
+  servicios: Servicios;
 }
 
 export interface ResultadoValidacion {
@@ -19,7 +20,7 @@ export interface ResultadoValidacion {
 
 const formatoId = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
-export function validarContenido({ perfil, proyectos, habilidades }: Contenido): ResultadoValidacion {
+export function validarContenido({ perfil, proyectos, habilidades, servicios }: Contenido): ResultadoValidacion {
   const errores: string[] = [];
   const pendientes: ResultadoValidacion["pendientes"] = [];
 
@@ -39,6 +40,7 @@ export function validarContenido({ perfil, proyectos, habilidades }: Contenido):
   recorrer(perfil, "perfil");
   proyectos.forEach((p) => recorrer(p, `proyectos[${p.slug}]`));
   habilidades.forEach((g, i) => recorrer(g, `habilidades[${i}]`));
+  recorrer(servicios, "servicios");
 
   // 2. Proyectos: slugs, destacado, componentes.
   const slugs = new Set<string>();
@@ -98,7 +100,26 @@ export function validarContenido({ perfil, proyectos, habilidades }: Contenido):
     errores.push(`perfil.codigoSitio debe empezar con https:// («${perfil.codigoSitio}»).`);
   }
 
-  // 4. Contacto.
+  // 4. Servicios: ids, precios y que la prueba sea un caso de estudio real.
+  const idsServicio = new Set<string>();
+  for (const l of servicios.lineas) {
+    if (!formatoId.test(l.id)) errores.push(`servicios: el id «${l.id}» debe ir en minúsculas y con guiones.`);
+    if (idsServicio.has(l.id)) errores.push(`servicios: el id «${l.id}» está repetido.`);
+    idsServicio.add(l.id);
+    if (!Number.isInteger(l.desde) || l.desde <= 0) errores.push(`servicios[${l.id}]: «desde» debe ser un número entero de pesos.`);
+    if (l.prueba && !proyectos.some((p) => p.slug === l.prueba && p.caso)) {
+      errores.push(`servicios[${l.id}]: la prueba apunta a «${l.prueba}», que no es un proyecto con caso de estudio.`);
+    }
+  }
+  if (servicios.lineas.length === 0) errores.push("servicios: debe haber al menos una línea de servicio.");
+  if (!Number.isInteger(servicios.mantenimiento.desde) || servicios.mantenimiento.desde <= 0) {
+    errores.push("servicios.mantenimiento: «desde» debe ser un número entero de pesos.");
+  }
+  const { descuento, clientes } = servicios.fundadores;
+  if (!(descuento > 0 && descuento <= 50)) errores.push("servicios.fundadores: el descuento debe estar entre 1 y 50 %.");
+  if (!Number.isInteger(clientes) || clientes <= 0) errores.push("servicios.fundadores: «clientes» debe ser un entero positivo.");
+
+  // 5. Contacto.
   const { correo, cv } = perfil.contacto;
   if (typeof correo === "string" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
     errores.push(`El correo «${correo}» no parece válido.`);
@@ -107,7 +128,7 @@ export function validarContenido({ perfil, proyectos, habilidades }: Contenido):
     errores.push(`El CV apunta a «${cv}», pero ese archivo no está en public/.`);
   }
 
-  // 5. Si el inglés está publicado, cada texto necesita su traducción.
+  // 6. Si el inglés está publicado, cada texto necesita su traducción.
   if (idiomasPublicados.includes("en")) {
     const exigir = (t: Texto | undefined, ruta: string) => {
       if (typeof t === "string") errores.push(`${ruta}: falta la versión en inglés.`);
@@ -122,6 +143,15 @@ export function validarContenido({ perfil, proyectos, habilidades }: Contenido):
     exigir(perfil.busco, "perfil.busco");
     exigir(perfil.formacion, "perfil.formacion");
     exigir(perfil.ubicacion, "perfil.ubicacion");
+    // En servicios, todo texto (menos los ids) necesita su versión en inglés.
+    const exigirTodo = (valor: unknown, ruta: string) => {
+      if (typeof valor === "string") errores.push(`${ruta}: falta la versión en inglés.`);
+      else if (Array.isArray(valor)) valor.forEach((v, i) => exigirTodo(v, `${ruta}[${i}]`));
+      else if (typeof valor === "object" && valor !== null && !("es" in valor)) {
+        for (const [clave, v] of Object.entries(valor)) if (clave !== "id" && clave !== "prueba") exigirTodo(v, `${ruta}.${clave}`);
+      }
+    };
+    exigirTodo(servicios, "servicios");
     for (const p of proyectos) {
       const r = `proyectos[${p.slug}]`;
       exigir(p.nombre, `${r}.nombre`);

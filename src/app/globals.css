@@ -99,16 +99,25 @@
       --escala-ancho: 0.34;
     }
   }
+  /* En escritorio el dibujo crece con la columna y se corre a la izquierda en las angostas,
+     para que las etiquetas no se salgan de la pantalla. */
   @media (min-width: 64rem) {
     .corte-figura {
+      --escala-ancho: 0.72;
+      --izq: 36%;
+    }
+  }
+  @media (min-width: 72rem) {
+    .corte-figura {
       --escala-ancho: 0.86;
-      --izq: 40%;
+      --izq: 38%;
     }
   }
   /* Desde aquí el contenedor ya no crece (max-w-6xl): la escala tampoco. */
   @media (min-width: 80rem) {
     .corte-figura {
       --escala-ancho: 0.96;
+      --izq: 40%;
     }
   }
   @media (min-width: 64rem) and (max-height: 820px) {

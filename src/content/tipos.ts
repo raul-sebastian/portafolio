@@ -134,3 +134,46 @@ export interface Perfil {
     cv: string | Pendiente;
   };
 }
+
+/** Una línea de servicio de la página /servicios/. */
+export interface LineaServicio {
+  /** Minúsculas y guiones; también es el ancla (#servicio-<id>). */
+  id: string;
+  nombre: Texto;
+  /** Lo que gana el cliente, en una frase. */
+  frase: Texto;
+  /** Para quién es. */
+  para: Texto;
+  ejemplos: Texto[];
+  /** Precio de referencia en pesos mexicanos («desde»). */
+  desde: number;
+  /** Proyecto real que sirve de prueba (slug de un proyecto con caso de estudio). */
+  prueba?: string;
+}
+
+export interface PasoServicio {
+  titulo: Texto;
+  detalle: Texto;
+}
+
+export interface PreguntaServicio {
+  pregunta: Texto;
+  respuesta: Texto;
+}
+
+/** Contenido comercial de la página /servicios/: precios, condiciones y preguntas. */
+export interface Servicios {
+  titulo: Texto;
+  bajada: Texto;
+  /** Franja de confianza bajo el título: lo que el cliente quiere saber antes de escribir. */
+  resumen: { etiqueta: Texto; valor: Texto }[];
+  lineas: LineaServicio[];
+  /** Aclaración bajo los precios. */
+  notaPrecios: Texto;
+  fundadores: { descuento: number; clientes: number; detalle: Texto; condiciones: Texto };
+  proceso: PasoServicio[];
+  mantenimiento: { desde: number; titulo: Texto; detalle: Texto; incluye: Texto[]; modalidades: Texto };
+  preguntas: PreguntaServicio[];
+  /** Cierre de la página: qué escribir en el correo. */
+  contacto: { titulo: Texto; detalle: Texto; guia: Texto[] };
+}

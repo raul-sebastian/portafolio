@@ -2,13 +2,14 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { idiomasPublicados } from "../i18n/config";
 import { esPendiente } from "./pendiente";
-import type { GrupoHabilidades, Perfil, Proyecto, Servicios, Texto } from "./tipos";
+import type { GrupoHabilidades, Perfil, Proyecto, Servicios, SobreMi, Texto } from "./tipos";
 
 export interface Contenido {
   perfil: Perfil;
   proyectos: Proyecto[];
   habilidades: GrupoHabilidades[];
   servicios: Servicios;
+  sobreMi: SobreMi;
 }
 
 export interface ResultadoValidacion {
@@ -20,7 +21,7 @@ export interface ResultadoValidacion {
 
 const formatoId = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
-export function validarContenido({ perfil, proyectos, habilidades, servicios }: Contenido): ResultadoValidacion {
+export function validarContenido({ perfil, proyectos, habilidades, servicios, sobreMi }: Contenido): ResultadoValidacion {
   const errores: string[] = [];
   const pendientes: ResultadoValidacion["pendientes"] = [];
 
@@ -41,6 +42,7 @@ export function validarContenido({ perfil, proyectos, habilidades, servicios }: 
   proyectos.forEach((p) => recorrer(p, `proyectos[${p.slug}]`));
   habilidades.forEach((g, i) => recorrer(g, `habilidades[${i}]`));
   recorrer(servicios, "servicios");
+  recorrer(sobreMi, "sobreMi");
 
   // 2. Proyectos: slugs, destacado, componentes.
   const slugs = new Set<string>();
@@ -130,6 +132,14 @@ export function validarContenido({ perfil, proyectos, habilidades, servicios }: 
   if (!(descuento > 0 && descuento <= 50)) errores.push("servicios.fundadores: el descuento debe estar entre 1 y 50 %.");
   if (!Number.isInteger(clientes) || clientes <= 0) errores.push("servicios.fundadores: «clientes» debe ser un entero positivo.");
 
+  // 4b. Sobre mí: la imagen existe y la ruta marca dónde estoy hoy.
+  if (!sobreMi.imagen.src.startsWith("/") || !existsSync(join(process.cwd(), "public", sobreMi.imagen.src))) {
+    errores.push(`sobreMi.imagen apunta a «${sobreMi.imagen.src}», pero ese archivo no está en public/.`);
+  }
+  if (sobreMi.ruta.filter((e) => e.estado === "ahora").length !== 1) {
+    errores.push("sobreMi.ruta: exactamente una etapa debe tener estado «ahora».");
+  }
+
   // 5. Contacto.
   const { correo, cv } = perfil.contacto;
   if (typeof correo === "string" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
@@ -163,6 +173,7 @@ export function validarContenido({ perfil, proyectos, habilidades, servicios }: 
       }
     };
     exigirTodo(servicios, "servicios");
+    exigirTodo({ ...sobreMi, imagen: { alt: sobreMi.imagen.alt }, ruta: sobreMi.ruta.map((e) => e.nombre) }, "sobreMi");
     for (const p of proyectos) {
       const r = `proyectos[${p.slug}]`;
       exigir(p.nombre, `${r}.nombre`);

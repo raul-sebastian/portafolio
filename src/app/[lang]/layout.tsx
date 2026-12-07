@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ICONOS_SITIO } from "@/components/isotipo-trazos";
 import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -33,6 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     alternates: { canonical: `/${lang}/` },
     openGraph: { type: "website", title: titulo, description: descripcion, url: `/${lang}/`, images: [imagenCompartir] },
     twitter: { card: "summary_large_image" },
+    icons: ICONOS_SITIO,
   };
 }
 

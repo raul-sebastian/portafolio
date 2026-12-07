@@ -21,8 +21,8 @@ type Capa = {
 
 // Corte isométrico de un sistema: arriba lo que ve la gente, abajo lo que no se ve.
 // El dibujo es decorativo; la lista de capas es lo que leen los lectores de pantalla.
-// Al cargar, las capas salen de una sola placa; luego respiran y, cada 10 s, se juntan y se
-// vuelven a abrir. Los datos brillan sin parar.
+// Al cargar, las capas salen de una sola placa, respiran unos segundos y reposan; los datos
+// brillan y se quedan encendidos.
 // Con «reducir movimiento» activado, todo queda quieto.
 export function CorteCapas({ idioma }: { idioma: Idioma }) {
   const t = ui(idioma);

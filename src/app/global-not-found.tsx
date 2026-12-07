@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ICONOS_SITIO } from "@/components/isotipo-trazos";
 import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { perfil } from "@/content";
 import "./globals.css";
@@ -12,6 +13,7 @@ const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variabl
 export const metadata: Metadata = {
   title: `Página no encontrada · ${perfil.nombre}`,
   robots: { index: false },
+  icons: ICONOS_SITIO,
 };
 
 export default function GlobalNotFound() {

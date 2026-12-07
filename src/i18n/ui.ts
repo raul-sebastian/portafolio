@@ -85,6 +85,8 @@ const es = {
     otraDuda: "¿Tienes otra duda? Escríbeme",
     borrador: "Borrador: solo se ve en npm run dev. Para publicarlo, cambia su estado a «disponible» en src/content/tienda.ts.",
     pronto: "Pronto",
+    aceptas: "Al comprar aceptas los",
+    y: "y el",
   },
   gracias: {
     titulo: "Gracias por tu compra",
@@ -180,7 +182,13 @@ const es = {
     verContratacion: "Ver lo que busco",
     escribirme: "Escribirme",
   },
+  legal: {
+    actualizado: "Última actualización",
+    otro: "Ver también",
+  },
   pie: {
+    privacidad: "Aviso de privacidad",
+    terminos: "Términos de venta",
     sobreMi: "Sobre mí",
     codigo: "Código de este sitio",
     arriba: "Volver arriba",
@@ -275,6 +283,8 @@ const en: Diccionario = {
     otraDuda: "Another question? Write to me",
     borrador: "Draft: only visible in npm run dev. To publish it, set its status to «disponible» in src/content/tienda.ts.",
     pronto: "Coming soon",
+    aceptas: "By buying you accept the",
+    y: "and the",
   },
   gracias: {
     titulo: "Thank you for your purchase",
@@ -370,7 +380,13 @@ const en: Diccionario = {
     verContratacion: "See what I am looking for",
     escribirme: "Email me",
   },
+  legal: {
+    actualizado: "Last updated",
+    otro: "See also",
+  },
   pie: {
+    privacidad: "Privacy notice",
+    terminos: "Terms of sale",
     sobreMi: "About me",
     codigo: "Source code of this site",
     arriba: "Back to top",

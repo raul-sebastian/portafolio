@@ -12,8 +12,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${perfil.sitio}/${lang}/servicios/` },
     { url: `${perfil.sitio}/${lang}/sobre-mi/` },
     { url: `${perfil.sitio}/${lang}/contacto/` },
+    { url: `${perfil.sitio}/${lang}/privacidad/` },
     ...proyectosConCaso.map((p) => ({ url: `${perfil.sitio}/${lang}/proyectos/${p.slug}/` })),
-    ...(hayTienda ? [{ url: `${perfil.sitio}/${lang}/tienda/` }] : []),
+    ...(hayTienda ? [{ url: `${perfil.sitio}/${lang}/tienda/` }, { url: `${perfil.sitio}/${lang}/terminos/` }] : []),
     ...productosVisibles.map((p) => ({ url: `${perfil.sitio}/${lang}/tienda/${p.slug}/` })),
   ]);
 }

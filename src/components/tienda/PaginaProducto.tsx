@@ -15,6 +15,25 @@ import { ui } from "@/i18n/ui";
 import { BotonComprar } from "./BotonComprar";
 import { Precio } from "./Precio";
 
+/** «Al comprar aceptas los Términos de venta y el Aviso de privacidad.» */
+export function AceptasTerminos({ idioma }: { idioma: Idioma }) {
+  const t = ui(idioma);
+  const enlace = "underline underline-offset-4 hover:text-texto";
+  return (
+    <>
+      {t.tienda.aceptas}{" "}
+      <Link href={`/${idioma}/terminos/`} className={enlace}>
+        {t.pie.terminos}
+      </Link>{" "}
+      {t.tienda.y}{" "}
+      <Link href={`/${idioma}/privacidad/`} className={enlace}>
+        {t.pie.privacidad}
+      </Link>
+      .
+    </>
+  );
+}
+
 function Lista({ elementos, idioma }: { elementos: Producto["incluye"]; idioma: Idioma }) {
   return (
     <ul className="m-0 list-none border-t-2 border-texto p-0">
@@ -82,7 +101,7 @@ export function PaginaProducto({ p, idioma }: { p: Producto; idioma: Idioma }) {
             <Precio p={p} idioma={idioma} grande />
             <BotonComprar p={p} idioma={idioma} />
             <p className="m-0 text-[0.875rem] text-tenue">
-              <Txt t={tienda.notaPrecio} idioma={idioma} />
+              <Txt t={tienda.notaPrecio} idioma={idioma} /> <AceptasTerminos idioma={idioma} />
             </p>
           </div>
           <dl className="m-0 border-t border-borde text-[0.9375rem]">

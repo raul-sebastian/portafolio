@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Banda } from "@/components/Banda";
+import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { Etiqueta } from "@/components/Etiqueta";
 import { titulo2 } from "@/components/estilos";
 import { Nivel } from "@/components/Nivel";
 import { Txt, textoPlano } from "@/components/Txt";
 import { perfil, proyectos, servicios } from "@/content";
 import { imagenCompartir } from "@/content/compartir";
+import { datosServicios } from "@/content/datos-estructurados";
 import { esPendiente } from "@/content/pendiente";
 import type { Idioma } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
@@ -48,6 +50,7 @@ export default async function PaginaServicios({ params }: { params: Params }) {
 
   return (
     <>
+      <DatosEstructurados datos={datosServicios(idioma)} />
       {/* N0: qué hago y la primera puerta. */}
       <Banda tono="n0" className="flex flex-col gap-6 pb-16 pt-10 sm:pt-14">
         <Etiqueta>{t.eyebrow}</Etiqueta>

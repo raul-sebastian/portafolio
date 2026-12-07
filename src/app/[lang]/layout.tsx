@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ICONOS_SITIO } from "@/components/isotipo-trazos";
+import { DatosEstructurados } from "@/components/DatosEstructurados";
+import { datosPersona } from "@/content/datos-estructurados";
 import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -54,6 +56,7 @@ export default async function Layout({ children, params }: { children: ReactNode
         <div className="tono-n3 border-b border-borde">
           <Cabecera idioma={lang} />
         </div>
+        <DatosEstructurados datos={datosPersona(lang)} />
         <main id="contenido" className="flex flex-1 flex-col">
           {children}
         </main>

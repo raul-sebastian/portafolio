@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { idiomasPublicados } from "../i18n/config";
 import { esPendiente } from "./pendiente";
-import type { GrupoHabilidades, Perfil, Proyecto, Servicios, SobreMi, Texto, Tienda } from "./tipos";
+import type { GrupoHabilidades, Legal, Perfil, Proyecto, Servicios, SobreMi, Texto, Tienda } from "./tipos";
 
 export interface Contenido {
   perfil: Perfil;
@@ -11,6 +11,7 @@ export interface Contenido {
   servicios: Servicios;
   sobreMi: SobreMi;
   tienda: Tienda;
+  legal: Legal;
 }
 
 export interface ResultadoValidacion {
@@ -24,7 +25,7 @@ export interface ResultadoValidacion {
 
 const formatoId = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
-export function validarContenido({ perfil, proyectos, habilidades, servicios, sobreMi, tienda }: Contenido): ResultadoValidacion {
+export function validarContenido({ perfil, proyectos, habilidades, servicios, sobreMi, tienda, legal }: Contenido): ResultadoValidacion {
   const errores: string[] = [];
   const pendientes: ResultadoValidacion["pendientes"] = [];
   const borradores: ResultadoValidacion["borradores"] = [];
@@ -48,6 +49,7 @@ export function validarContenido({ perfil, proyectos, habilidades, servicios, so
   recorrer(servicios, "servicios");
   recorrer(sobreMi, "sobreMi");
   recorrer({ ...tienda, productos: [] }, "tienda");
+  recorrer(legal, "legal");
   for (const p of tienda.productos) recorrer(p, `tienda[${p.slug}]`, p.estado === "borrador" ? borradores : pendientes);
 
   // 2. Proyectos: slugs, destacado, componentes.
@@ -198,6 +200,20 @@ export function validarContenido({ perfil, proyectos, habilidades, servicios, so
     if (p.incluye.length === 0) errores.push(`${r}: di qué incluye el producto.`);
   }
 
+  // 4d. Legal: para vender hace falta saber quién vende y dónde notificarle.
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(legal.actualizado) || Number.isNaN(Date.parse(legal.actualizado))) {
+    errores.push(`legal.actualizado debe ser una fecha AAAA-MM-DD («${legal.actualizado}»).`);
+  }
+  for (const doc of [legal.privacidad, legal.terminos]) {
+    if (doc.secciones.length === 0) errores.push("legal: el aviso de privacidad y los términos necesitan sus secciones.");
+  }
+  if (tienda.productos.some((p) => p.estado === "disponible")) {
+    if (legal.responsable.trim().split(/\s+/).length < 3) errores.push("legal.responsable: para vender, pon tu nombre legal completo.");
+    if (!/\b\d{5}\b/.test(legal.domicilio)) {
+      errores.push("legal.domicilio: para vender, el domicilio debe estar completo, con código postal (lo pide la ley de protección al consumidor).");
+    }
+  }
+
   // 5. Contacto.
   const { correo, cv } = perfil.contacto;
   if (typeof correo === "string" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
@@ -232,6 +248,7 @@ export function validarContenido({ perfil, proyectos, habilidades, servicios, so
     };
     exigirTodo(servicios, "servicios");
     exigirTodo({ ...sobreMi, imagen: { alt: sobreMi.imagen.alt }, ruta: sobreMi.ruta.map((e) => e.nombre) }, "sobreMi");
+    exigirTodo({ privacidad: legal.privacidad, terminos: legal.terminos }, "legal");
     exigirTodo(
       {
         ...tienda,

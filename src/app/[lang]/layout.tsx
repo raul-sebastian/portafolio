@@ -8,7 +8,7 @@ import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { EnlaceArriba } from "@/components/EnlaceArriba";
 import { ICONOS_SITIO } from "@/components/isotipo-trazos";
 import { textoPlano } from "@/components/Txt";
-import { perfil } from "@/content";
+import { hayTienda, perfil } from "@/content";
 import { imagenCompartir } from "@/content/compartir";
 import { datosPersona } from "@/content/datos-estructurados";
 import { esIdioma, idiomasPublicados } from "@/i18n/config";
@@ -70,6 +70,14 @@ export default async function Layout({ children, params }: { children: ReactNode
               <Link href={`/${lang}/sobre-mi/`} className="inline-flex min-h-11 items-center hover:text-texto">
                 {ui(lang).pie.sobreMi}
               </Link>
+              <Link href={`/${lang}/privacidad/`} className="inline-flex min-h-11 items-center hover:text-texto">
+                {ui(lang).pie.privacidad}
+              </Link>
+              {hayTienda && (
+                <Link href={`/${lang}/terminos/`} className="inline-flex min-h-11 items-center hover:text-texto">
+                  {ui(lang).pie.terminos}
+                </Link>
+              )}
               {perfil.codigoSitio && (
                 <a href={perfil.codigoSitio} className="inline-flex min-h-11 items-center hover:text-texto">
                   {ui(lang).pie.codigo} <span aria-hidden="true">&nbsp;↗</span>

@@ -112,9 +112,27 @@ test("la tienda solo aparece en el menú cuando tiene productos", async ({ page 
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     return;
   }
-  // Con productos: cada uno tiene su página y su botón lleva a Stripe.
+  // Con productos: cada uno tiene su página, su botón lleva a Stripe y los términos están a la vista.
   for (const ruta of paginas.filter((r) => /\/tienda\/[^/]+\/$/.test(r))) {
     await page.goto(ruta);
     await expect(page.getByRole("link", { name: "Comprar" }).first()).toHaveAttribute("href", /^https:\/\/buy\.stripe\.com\//);
+    await expect(page.getByRole("main").getByRole("link", { name: "Términos de venta" })).toHaveAttribute("href", "/es/terminos/");
   }
+});
+
+test("el aviso de privacidad está en el pie; los términos, solo con tienda", async ({ page }) => {
+  const conTienda = paginas.some((ruta) => ruta.endsWith("/tienda/"));
+  await page.goto("/es/");
+  const pie = page.getByRole("contentinfo");
+  await pie.getByRole("link", { name: "Aviso de privacidad" }).click();
+  await expect(page).toHaveURL("/es/privacidad/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Aviso de privacidad");
+  // Los datos del responsable se rellenan: no quedan marcas sin sustituir.
+  await expect(page.getByRole("main")).not.toContainText("{");
+  await expect(page.getByRole("main").getByRole("link", { name: /@/ }).first()).toHaveAttribute("href", /^mailto:/);
+
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: "Términos de venta" })).toHaveCount(conTienda ? 1 : 0);
+  await page.goto("/es/terminos/");
+  await expect(page.getByRole("main")).not.toContainText("{");
+  if (!conTienda) await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 });

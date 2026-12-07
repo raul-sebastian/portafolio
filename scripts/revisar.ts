@@ -1,5 +1,6 @@
 // npm run revisar → lista lo que falta antes de poder publicar.
 import { habilidades } from "../src/content/habilidades";
+import { legal } from "../src/content/legal";
 import { perfil } from "../src/content/perfil";
 import { proyectos } from "../src/content/proyectos";
 import { servicios } from "../src/content/servicios";
@@ -7,7 +8,7 @@ import { sobreMi } from "../src/content/sobre-mi";
 import { tienda } from "../src/content/tienda";
 import { validarContenido } from "../src/content/validar";
 
-const { errores, pendientes, borradores } = validarContenido({ perfil, proyectos, habilidades, servicios, sobreMi, tienda });
+const { errores, pendientes, borradores } = validarContenido({ perfil, proyectos, habilidades, servicios, sobreMi, tienda, legal });
 
 if (errores.length > 0) {
   console.log(`\nErrores (${errores.length}):`);

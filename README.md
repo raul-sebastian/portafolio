@@ -83,6 +83,12 @@ Las dos rutas `/api/` son Cloudflare Pages Functions (`functions/api/`); su lóg
 
 Si algo falla, los avisos salen en Cloudflare → tu proyecto → Functions → *Real-time logs* («Falta el secreto…», «no está el archivo…»).
 
+### Aviso de privacidad y términos de venta
+
+Viven en `src/content/legal.ts` (`/es/privacidad/` y `/es/terminos/`). En los textos, `{responsable}`, `{domicilio}`, `{correo}` y `{dias}` se rellenan solos. El aviso de privacidad está siempre en el pie; los términos aparecen (en el pie, junto a cada botón Comprar y en el sitemap) cuando hay tienda.
+
+Para poner un producto a la venta, el build exige el nombre legal completo y un domicilio con código postal. Si cambias algo de fondo (otro proveedor, analítica, boletín), actualiza el texto y la fecha `actualizado`.
+
 ## Evidencias
 
 Cada componente lleva una lista de evidencias de tres tipos:

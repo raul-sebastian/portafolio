@@ -52,9 +52,17 @@ export default async function PaginaGracias({ params }: { params: Params }) {
           </a>
         </p>
       )}
-      <Link href={`/${idioma}/tienda/`} className="inline-flex min-h-11 items-center self-start text-[0.9375rem] text-suave hover:text-texto">
-        ← {t.volver}
-      </Link>
+      <p className="m-0 flex flex-wrap gap-x-6 text-[0.9375rem] text-suave">
+        <Link href={`/${idioma}/tienda/`} className="inline-flex min-h-11 items-center hover:text-texto">
+          ← {t.volver}
+        </Link>
+        <Link href={`/${idioma}/terminos/`} className="inline-flex min-h-11 items-center hover:text-texto">
+          {ui(idioma).pie.terminos}
+        </Link>
+        <Link href={`/${idioma}/privacidad/`} className="inline-flex min-h-11 items-center hover:text-texto">
+          {ui(idioma).pie.privacidad}
+        </Link>
+      </p>
     </Banda>
   );
 }

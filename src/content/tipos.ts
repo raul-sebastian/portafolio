@@ -270,3 +270,27 @@ export interface Tienda {
   diasDescarga: number;
   productos: Producto[];
 }
+
+/** Una sección de un documento legal. Marcas que se rellenan solas: {responsable}, {domicilio}, {correo}, {dias}. */
+export interface SeccionLegal {
+  titulo: Texto;
+  parrafos: Texto[];
+}
+
+export interface DocumentoLegal {
+  titulo: Texto;
+  intro: Texto;
+  secciones: SeccionLegal[];
+}
+
+/** Aviso de privacidad y términos de venta (/privacidad/ y /terminos/). */
+export interface Legal {
+  /** Nombre legal completo, como en la identificación oficial. */
+  responsable: string;
+  /** Domicilio para notificaciones. Para vender debe estar completo, con código postal. */
+  domicilio: string;
+  /** Fecha de la última actualización, AAAA-MM-DD. */
+  actualizado: string;
+  privacidad: DocumentoLegal;
+  terminos: DocumentoLegal;
+}

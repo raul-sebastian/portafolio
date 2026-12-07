@@ -14,13 +14,15 @@ type Capa = {
   /** Color de las aristas; por defecto oscuro, claro en la capa más honda. */
   linea?: string;
   dibujo: ReactNode;
-  /** Altura de la etiqueta en escritorio, en % del dibujo (la x la calcula el CSS según la escala). */
-  arriba: number;
+  /** En escritorio, cuánto se separa la etiqueta del centro del dibujo, en px a escala 1
+   *  (negativo: arriba). El CSS lo multiplica por la escala; la x también la calcula el CSS. */
+  etiqueta: number;
 };
 
 // Corte isométrico de un sistema: arriba lo que ve la gente, abajo lo que no se ve.
 // El dibujo es decorativo; la lista de capas es lo que leen los lectores de pantalla.
-// Al cargar, las capas salen de una sola placa y luego «respiran»; los datos brillan.
+// Al cargar, las capas salen de una sola placa; luego respiran y, cada 10 s, se juntan y se
+// vuelven a abrir. Los datos brillan sin parar.
 // Con «reducir movimiento» activado, todo queda quieto.
 export function CorteCapas({ idioma }: { idioma: Idioma }) {
   const t = ui(idioma);
@@ -33,7 +35,7 @@ export function CorteCapas({ idioma }: { idioma: Idioma }) {
       flote: 16,
       cara: "#eef1f8",
       canto: "#b9c2d9",
-      arriba: 4,
+      etiqueta: -169,
       dibujo: (
         <div className="absolute inset-[18px] border-[1.5px] border-tinta bg-white">
           <div className="h-[22px] border-b-[1.5px] border-tinta" />
@@ -52,7 +54,7 @@ export function CorteCapas({ idioma }: { idioma: Idioma }) {
       flote: 10,
       cara: "#9db0d8",
       canto: "#7488b8",
-      arriba: 18,
+      etiqueta: -81,
       dibujo: (
         <div className="absolute left-1/2 top-1/2 -m-[35px] size-[70px] rounded-full border-[3px] border-tinta">
           <i className="absolute left-[62px] top-7 h-[9px] w-[90px] bg-tinta" />
@@ -67,7 +69,7 @@ export function CorteCapas({ idioma }: { idioma: Idioma }) {
       flote: 5,
       cara: "#254fb5",
       canto: "#1b3c8c",
-      arriba: 31,
+      etiqueta: 1,
       dibujo: (
         <div
           className="absolute inset-[22px] opacity-50"
@@ -88,7 +90,7 @@ export function CorteCapas({ idioma }: { idioma: Idioma }) {
       cara: "#070b16",
       canto: "#04070f",
       linea: "rgb(157 176 216 / 0.4)",
-      arriba: 44,
+      etiqueta: 83,
       dibujo: (
         <div className="absolute inset-[26px] grid grid-cols-3 gap-2.5 [background:radial-gradient(closest-side,rgb(255_184_102/0.16),transparent)]">
           {Array.from({ length: 6 }, (_, i) => (
@@ -138,8 +140,8 @@ export function CorteCapas({ idioma }: { idioma: Idioma }) {
         {capas.map((c, i) => (
           <li
             key={c.nivel}
-            className="corte-etiqueta flex flex-col lg:absolute lg:top-(--y) lg:left-[calc(var(--izq)+201px*var(--escala))] lg:z-10 lg:flex-row lg:items-center lg:gap-2.5 lg:whitespace-nowrap lg:before:h-[1.5px] lg:before:w-8 lg:before:bg-current lg:before:content-['']"
-            style={{ "--y": `${c.arriba}%`, "--i": i } as CSSProperties}
+            className="corte-etiqueta flex flex-col lg:absolute lg:top-[calc(50%+var(--y)*var(--escala))] lg:left-[calc(var(--izq)+201px*var(--escala))] lg:z-10 lg:flex-row lg:items-center lg:gap-2.5 lg:whitespace-nowrap lg:before:h-[1.5px] lg:before:w-8 lg:before:bg-current lg:before:content-['']"
+            style={{ "--y": `${c.etiqueta}px`, "--i": i } as CSSProperties}
           >
             <span className="flex flex-col">
               <span className="font-semibold">

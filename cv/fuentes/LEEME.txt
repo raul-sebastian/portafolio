@@ -1,0 +1,6 @@
+Fuentes del CV, las mismas del sitio:
+- Archivo, de Omnibus-Type: instancias fijas (400, 600, 700 y 800 ancha) sacadas de la
+  fuente variable. Fijas, para que el PDF incruste fuentes TrueType que todo ATS lee.
+- IBM Plex Mono 400, de IBM.
+Ambas con licencia SIL Open Font License 1.1, que permite usarlas e incluirlas aquí.
+Solo traen los caracteres latinos (incluye acentos y ñ).

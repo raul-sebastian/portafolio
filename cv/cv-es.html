@@ -4,66 +4,87 @@
 <meta charset="utf-8">
 <title>CV · Raúl Sebastián García Leyva</title>
 <!--
-  Fuente del CV. Para generar el PDF: ábrelo en Chrome, Imprimir,
-  «Guardar como PDF», tamaño Carta, márgenes «Ninguno» y con «Gráficos
-  de fondo». Guárdalo como public/cv/raul-garcia-cv-es.pdf.
-  Versión pública: sin teléfono, sin nombre de la clínica.
+  Fuente del CV, con la identidad del sitio: isotipo de capas, Archivo, IBM Plex Mono y ultramar.
+  En papel va en fondo claro; una sola columna y texto real, para que los sistemas de
+  reclutamiento (ATS) lo lean bien.
+
+  Para generar el PDF: ábrelo en Chrome, Imprimir, «Guardar como PDF», tamaño Carta,
+  márgenes «Ninguno» y con «Gráficos de fondo». Guárdalo como public/cv/raul-garcia-cv-es.pdf.
+  Debe caber en una hoja.
+
+  Versión pública: sin teléfono y sin el nombre de la clínica.
 -->
 <style>
+  /* Archivo en instancias fijas (no variable): así el PDF incrusta fuentes TrueType, que todo ATS lee. */
+  @font-face { font-family: "Archivo"; src: url("fuentes/archivo-400.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Archivo"; src: url("fuentes/archivo-600.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Archivo"; src: url("fuentes/archivo-700.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Archivo Ancha"; src: url("fuentes/archivo-800-ancha.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "Plex Mono"; src: url("fuentes/ibm-plex-mono-400.woff2") format("woff2"); font-weight: 400; }
   @page { size: Letter; margin: 0; }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif;
-    color: #1f2933;
-    font-size: 9.9pt;
-    line-height: 1.36;
-  }
-  .hoja { width: 8.5in; min-height: 11in; padding: 0.5in 0.72in 0.4in; }
-  h1 { font-size: 22pt; line-height: 1.1; margin: 0; color: #1a2433; letter-spacing: -0.01em; }
-  .puesto { font-size: 12pt; font-weight: bold; color: #1d5466; margin: 5px 0 6px; }
-  .datos { color: #52606d; font-size: 9.4pt; margin: 0; }
-  .datos a { color: #1d5466; text-decoration: none; }
-  hr { border: 0; border-top: 1px solid #cbd2d9; margin: 10px 0 0; }
-  h2 { font-size: 11.5pt; color: #1d5466; margin: 10px 0 3px; }
-  h3 { font-size: 10.3pt; margin: 7px 0 0; color: #1a2433; }
-  .meta { color: #52606d; font-size: 9.2pt; margin: 1px 0 3px; }
-  .meta a { color: #1d5466; text-decoration: none; }
+  :root { --tinta: #080c1a; --texto: #1f2533; --suave: #4a5470; --ultramar: #254fb5; --linea: #c9d0e2; }
+  body { margin: 0; font-family: "Archivo", Arial, sans-serif; color: var(--texto); font-size: 9.7pt; line-height: 1.38; }
+  a { color: var(--ultramar); text-decoration: none; }
+  .hoja { width: 8.5in; min-height: 11in; padding: 0.44in 0.62in 0.3in; }
+
+  /* Encabezado: isotipo, nombre en Archivo ancho y los datos en mono. */
+  .cabecera { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+  .cabecera svg { width: 34px; height: auto; }
+  h1 { margin: 0; color: var(--tinta); font-family: "Archivo Ancha", "Archivo", Arial, sans-serif; font-size: 23pt; line-height: 1; font-weight: 800; letter-spacing: -0.035em; }
+  .puesto { margin: 4px 0 0; color: var(--ultramar); font-size: 11.5pt; font-weight: 700; }
+  .datos { margin: 10px 0 0; padding-top: 8px; border-top: 2px solid var(--tinta); font-family: "Plex Mono", monospace; font-size: 8.3pt; color: var(--suave); display: flex; flex-wrap: wrap; column-gap: 16px; row-gap: 2px; }
+
+  /* Secciones: rótulo en mono, como los niveles del sitio. */
+  h2 { margin: 12px 0 4px; padding-top: 6px; border-top: 1px solid var(--linea); font-family: "Plex Mono", monospace; font-weight: 400; font-size: 8.3pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ultramar); }
+  h3 { margin: 6px 0 0; color: var(--tinta); font-size: 10.4pt; font-weight: 700; }
+  .meta { margin: 1px 0 3px; color: var(--suave); font-size: 9pt; }
   p { margin: 0; }
-  ul { margin: 2px 0 0; padding-left: 15px; }
-  li { margin: 1px 0; }
-  .stack { color: #3e4c59; font-size: 9.2pt; margin-top: 3px; }
-  .stack b { color: #1d5466; font-weight: bold; }
-  .tabla { display: grid; grid-template-columns: 150px 1fr; row-gap: 2px; }
-  .tabla b { color: #1a2433; }
+  ul { margin: 2px 0 0; padding-left: 14px; }
+  li { margin: 1.5px 0; }
+  li::marker { color: var(--ultramar); }
+  .cifras { margin: 5px 0 0; font-family: "Plex Mono", monospace; font-size: 8.3pt; color: var(--tinta); }
+  .stack { margin-top: 3px; color: var(--suave); font-size: 9pt; }
+  .stack b { color: var(--tinta); font-weight: 600; }
+  .tabla { display: grid; grid-template-columns: 128px 1fr; row-gap: 2px; }
+  .tabla b { color: var(--tinta); font-weight: 600; }
 </style>
 </head>
 <body>
 <div class="hoja">
-  <h1>Raúl Sebastián García Leyva</h1>
-  <p class="puesto">Desarrollador Full-Stack Jr. | Enfoque en Backend</p>
-  <p class="datos">Estado de México · Toluca, Metepec y Lerma · Remoto</p>
-  <p class="datos"><a href="mailto:raul.sebastian.dev@gmail.com">raul.sebastian.dev@gmail.com</a> &nbsp;·&nbsp; <a href="https://github.com/raul-sebastian">github.com/raul-sebastian</a></p>
-  <hr>
+  <header class="cabecera">
+    <svg viewBox="-1 -1 74.4 102" aria-hidden="true" stroke-width="0.6" stroke-linejoin="round"><path fill="#d98a3a" stroke="#d98a3a" d="M72.4 74.5 47.2 89.1 47.2 100.0 72.4 85.5Z"/><path fill="#ffb866" stroke="#ffb866" d="M0.0 61.8 47.2 89.1 47.2 100.0 0.0 72.7Z"/><path fill="#ffd29a" stroke="#ffd29a" d="M25.2 47.3 72.4 74.5 47.2 89.1 0.0 61.8Z"/><path fill="#a9b4cf" stroke="#a9b4cf" d="M72.4 61.8 47.2 76.4 47.2 89.1 72.4 74.5Z"/><path fill="#d5dcec" stroke="#d5dcec" d="M33.1 68.2 47.2 76.4 47.2 89.1 33.1 80.9Z"/><path fill="#ffffff" stroke="#ffffff" d="M58.3 53.6 72.4 61.8 47.2 76.4 33.1 68.2Z"/><path fill="#a9b4cf" stroke="#a9b4cf" d="M72.4 50.9 47.2 65.5 47.2 76.4 72.4 61.8Z"/><path fill="#d5dcec" stroke="#d5dcec" d="M0.0 38.2 47.2 65.5 47.2 76.4 0.0 49.1Z"/><path fill="#ffffff" stroke="#ffffff" d="M25.2 23.6 72.4 50.9 47.2 65.5 0.0 38.2Z"/><path fill="#1b3c8c" stroke="#1b3c8c" d="M39.4 19.1 14.2 33.6 14.2 46.4 39.4 31.8Z"/><path fill="#254fb5" stroke="#254fb5" d="M0.0 25.5 14.2 33.6 14.2 46.4 0.0 38.2Z"/><path fill="#4c78e0" stroke="#4c78e0" d="M25.2 10.9 39.4 19.1 14.2 33.6 0.0 25.5Z"/><path fill="#1b3c8c" stroke="#1b3c8c" d="M72.4 27.3 47.2 41.8 47.2 52.7 72.4 38.2Z"/><path fill="#254fb5" stroke="#254fb5" d="M0.0 14.5 47.2 41.8 47.2 52.7 0.0 25.5Z"/><path fill="#4c78e0" stroke="#4c78e0" d="M25.2 0.0 72.4 27.3 47.2 41.8 0.0 14.5Z"/></svg>
+    <div>
+      <h1>Raúl Sebastián García Leyva</h1>
+      <p class="puesto">Desarrollador Full-Stack Jr. · Enfoque en Backend</p>
+    </div>
+  </header>
+  <p class="datos">
+    <a href="https://raul-garcia-dev.pages.dev/es/">raul-garcia-dev.pages.dev</a>
+    <a href="mailto:raul.sebastian.dev@gmail.com">raul.sebastian.dev@gmail.com</a>
+    <a href="https://github.com/raul-sebastian">github.com/raul-sebastian</a>
+    <span>Estado de México (Toluca, Metepec, Lerma) · Remoto o presencial</span>
+  </p>
 
   <h2>Perfil profesional</h2>
-  <p>Desarrollo aplicaciones web con TypeScript, Next.js y PostgreSQL. En mis prácticas profesionales construí, como único programador, un sistema web de expediente clínico con control de acceso por rol y por área. Busco mi primer puesto junior de desarrollo para trabajar con APIs, bases de datos y pruebas de software.</p>
+  <p>Desarrollo aplicaciones web completas con TypeScript, Next.js y PostgreSQL, con foco en lo que no se ve: sesiones, permisos y datos. En mis prácticas profesionales construí, como único programador, un sistema web de expediente clínico con control de acceso por rol y por área. Busco mi primer puesto junior de desarrollo para trabajar con APIs, bases de datos y pruebas de software.</p>
 
   <h2>Experiencia</h2>
   <h3>Desarrollador de software · Prácticas profesionales</h3>
-  <p class="meta">Clínica privada · Agosto – diciembre 2026</p>
+  <p class="meta">Clínica privada · Agosto – diciembre 2026 · <a href="https://raul-garcia-dev.pages.dev/es/proyectos/expediente-clinico/">Ver el caso de estudio</a></p>
   <ul>
     <li>Desarrollé como único programador un sistema web de expediente clínico para recepción y cinco áreas clínicas.</li>
-    <li>Levanté requisitos con el director y el personal de las áreas, y diseñé el modelo de datos: paciente, visita y atención por área, con documentos firmados.</li>
+    <li>Levanté requisitos con el director y el personal de las áreas, y diseñé el modelo de datos: paciente, visita y atención por área, con documentos firmados que ya no se editan.</li>
     <li>Implementé autenticación con Auth.js, permisos por rol y por área revisados en el servidor, y bitácoras de acceso y de consultas al expediente.</li>
-    <li>El sistema tiene 404 pruebas automatizadas; GitHub Actions corre lint, pruebas, build y tipos en cada pull request.</li>
-    <li>Preparé una demo con datos ficticios para presentar el sistema a la dirección.</li>
+    <li>Automaticé la revisión: GitHub Actions corre lint, pruebas, build y tipos en cada pull request.</li>
+    <li>Preparé una demo con datos ficticios y presenté el sistema a la dirección con un video demostrativo.</li>
   </ul>
+  <p class="cifras">404 pruebas automáticas · 33 modelos de datos · 44 migraciones · 109 pull requests</p>
   <p class="stack"><b>Tecnologías:</b> Next.js, TypeScript, Prisma, PostgreSQL, Auth.js, Tailwind CSS, Zod, GitHub Actions</p>
 
   <h2>Proyectos</h2>
   <h3>VenueFlow</h3>
-  <p class="meta">Proyecto universitario individual · 2026</p>
+  <p class="meta">Proyecto universitario individual · 2026 · <a href="https://raul-garcia-dev.pages.dev/es/proyectos/venueflow/">Ver el caso de estudio</a></p>
   <ul>
     <li>Sistema web de reservación de espacios y gestión de eventos: valida que las reservas no se traslapen, controla el cupo y registra la asistencia con códigos QR.</li>
   </ul>

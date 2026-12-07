@@ -1,8 +1,8 @@
 import { textoPlano } from "@/components/Txt";
 import type { Idioma } from "@/i18n/config";
 import { esPendiente } from "./pendiente";
-import { habilidades, perfil, proyectos, servicios } from "./index";
-import type { Proyecto } from "./tipos";
+import { habilidades, perfil, productosVisibles, proyectos, servicios } from "./index";
+import type { Producto, Proyecto } from "./tipos";
 
 // Datos estructurados (schema.org, JSON-LD) para buscadores y asistentes de IA.
 // Todo sale del mismo contenido que se ve en la página: no se escribe nada dos veces.
@@ -83,6 +83,29 @@ export function datosCaso(p: Proyecto, idioma: Idioma) {
   };
 }
 
+/** Producto de la tienda: lo que es, cuánto cuesta y quién lo vende. */
+export function datosProducto(p: Producto, idioma: Idioma) {
+  const url = pagina(idioma, `tienda/${p.slug}/`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: textoPlano(p.nombre, idioma),
+    description: textoPlano(p.frase, idioma),
+    url,
+    ...(p.imagen ? { image: `${perfil.sitio}${p.imagen.src}` } : {}),
+    brand: { "@type": "Brand", name: perfil.nombre },
+    offers: {
+      "@type": "Offer",
+      url,
+      price: p.promocion?.precio ?? p.precio,
+      priceCurrency: "MXN",
+      ...(p.promocion ? { priceValidUntil: p.promocion.hasta } : {}),
+      availability: "https://schema.org/InStock",
+      seller: { "@id": idPersona },
+    },
+  };
+}
+
 /** Texto de /llms.txt (formato de llmstxt.org): un resumen en Markdown para asistentes de IA. */
 export function textoLlms(idioma: Idioma): string {
   const tx = (t: Parameters<typeof textoPlano>[0]) => textoPlano(t, idioma);
@@ -119,6 +142,16 @@ export function textoLlms(idioma: Idioma): string {
     ...servicios.lineas.map((l) => `- ${tx(l.nombre)}: ${tx(l.frase)} Desde ${precio(l.desde)} MXN.`),
     `- Mantenimiento opcional: desde ${precio(servicios.mantenimiento.desde)} MXN al mes.`,
     "",
+    ...(productosVisibles.length > 0
+      ? [
+          "## Tienda",
+          "",
+          ...productosVisibles.map(
+            (p) => `- [${tx(p.nombre)}](${pagina(idioma, `tienda/${p.slug}/`)}): ${tx(p.frase)} ${precio(p.promocion?.precio ?? p.precio)} MXN.`,
+          ),
+          "",
+        ]
+      : []),
     "## Contacto",
     "",
     ...(typeof correo === "string" ? [`- Correo: ${correo}`] : []),

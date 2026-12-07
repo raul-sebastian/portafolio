@@ -208,3 +208,54 @@ export interface SobreMi {
   /** Imagen que acompaña la historia (hoy, el personaje). Ruta dentro de public/. */
   imagen: { src: string; alt: Texto; ancho: number; alto: number };
 }
+
+/** Imagen dentro de public/. El build comprueba que exista. */
+export interface Imagen {
+  src: string;
+  alt: Texto;
+  ancho: number;
+  alto: number;
+}
+
+/** Un producto digital de la tienda. */
+export interface Producto {
+  /** Parte de la URL: /es/tienda/<slug>/ */
+  slug: string;
+  /**
+   * borrador: solo se ve en `npm run dev`; sus pendientes no frenan el build.
+   * disponible: se publica, y la tienda aparece en el menú, el sitemap y Google.
+   */
+  estado: "borrador" | "disponible";
+  nombre: Texto;
+  /** Qué resuelve, en una frase: tarjeta de la tienda y descripción para buscadores. */
+  frase: Texto;
+  descripcion: Texto[];
+  para: Texto[];
+  incluye: Texto[];
+  formato: Texto;
+  requisitos: Texto;
+  /** Precio final en pesos mexicanos: el mismo que cobra Stripe. */
+  precio: number;
+  /** Precio de lanzamiento. Al pasar la fecha, el build falla hasta que la quites (y cambies el precio en Stripe). */
+  promocion?: { precio: number; /** Último día, AAAA-MM-DD. */ hasta: string };
+  /** Payment Link de Stripe (https://buy.stripe.com/...). Uno de prueba (test_) solo vale en borrador. */
+  compra: string | Pendiente;
+  reembolso: { dias: number; condiciones: Texto };
+  licencia: Texto;
+  /** Aviso visible, p. ej. «no es asesoría financiera». */
+  aviso?: Texto;
+  imagen?: Imagen;
+  video?: Video;
+  preguntas: PreguntaServicio[];
+}
+
+/** Página /tienda/. Sin productos disponibles no aparece en el menú ni en el sitemap. */
+export interface Tienda {
+  titulo: Texto;
+  bajada: Texto;
+  /** Aclaración junto a cada precio: moneda, pago único, cómo se paga. */
+  notaPrecio: Texto;
+  /** Lo que se ve en /tienda/ mientras no hay productos disponibles (la página no se indexa). */
+  vacia: Texto;
+  productos: Producto[];
+}

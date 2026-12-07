@@ -50,6 +50,17 @@ Así no se puede publicar nada inventado por accidente. Para una vista previa pr
 
 Sin `caso`, el proyecto aparece como tarjeta en «Otros proyectos». Con `caso`, obtiene su propia página en `/es/proyectos/<slug>/`.
 
+## Tienda
+
+Los productos viven en `src/content/tienda.ts`. Cada uno tiene un `estado`:
+
+- **`borrador`**: solo se ve en `npm run dev` (en `/es/tienda/`), con un aviso arriba. Sus pendientes salen en `npm run revisar` como aviso, pero no frenan el build.
+- **`disponible`**: se publica. Con al menos uno, «Tienda» aparece sola en el menú, el sitemap, los datos para buscadores y `llms.txt`.
+
+Mientras no haya ninguno disponible, `/es/tienda/` existe pero no se enlaza ni se indexa.
+
+El cobro lo hace Stripe: `compra` es un *Payment Link* (`https://buy.stripe.com/...`) y este sitio nunca toca datos de pago. El build no deja publicar un producto con enlace de prueba (`test_`), ni una promoción cuya fecha ya pasó: ese día quita `promocion` de `tienda.ts` y cambia el precio en Stripe al normal.
+
 ## Evidencias
 
 Cada componente lleva una lista de evidencias de tres tipos:

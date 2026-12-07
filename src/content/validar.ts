@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { idiomasPublicados } from "../i18n/config";
 import { esPendiente } from "./pendiente";
-import type { GrupoHabilidades, Perfil, Proyecto, Servicios, SobreMi, Texto } from "./tipos";
+import type { GrupoHabilidades, Perfil, Proyecto, Servicios, SobreMi, Texto, Tienda } from "./tipos";
 
 export interface Contenido {
   perfil: Perfil;
@@ -10,6 +10,7 @@ export interface Contenido {
   habilidades: GrupoHabilidades[];
   servicios: Servicios;
   sobreMi: SobreMi;
+  tienda: Tienda;
 }
 
 export interface ResultadoValidacion {
@@ -17,25 +18,28 @@ export interface ResultadoValidacion {
   errores: string[];
   /** Datos marcados con pendiente(): detienen el build de producción. */
   pendientes: { ruta: string; nota: string }[];
+  /** Pendientes de productos en borrador: no se publican, así que no frenan el build. */
+  borradores: { ruta: string; nota: string }[];
 }
 
 const formatoId = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
-export function validarContenido({ perfil, proyectos, habilidades, servicios, sobreMi }: Contenido): ResultadoValidacion {
+export function validarContenido({ perfil, proyectos, habilidades, servicios, sobreMi, tienda }: Contenido): ResultadoValidacion {
   const errores: string[] = [];
   const pendientes: ResultadoValidacion["pendientes"] = [];
+  const borradores: ResultadoValidacion["borradores"] = [];
 
   // 1. Todo lo marcado como pendiente, en cualquier nivel.
-  const recorrer = (valor: unknown, ruta: string) => {
+  const recorrer = (valor: unknown, ruta: string, lista = pendientes) => {
     if (esPendiente(valor)) {
-      pendientes.push({ ruta, nota: valor.nota });
+      lista.push({ ruta, nota: valor.nota });
     } else if (Array.isArray(valor)) {
       valor.forEach((v, i) => {
         const id = typeof v === "object" && v !== null && "id" in v ? String(v.id) : i;
-        recorrer(v, `${ruta}[${id}]`);
+        recorrer(v, `${ruta}[${id}]`, lista);
       });
     } else if (typeof valor === "object" && valor !== null) {
-      for (const [clave, v] of Object.entries(valor)) recorrer(v, `${ruta}.${clave}`);
+      for (const [clave, v] of Object.entries(valor)) recorrer(v, `${ruta}.${clave}`, lista);
     }
   };
   recorrer(perfil, "perfil");
@@ -43,6 +47,8 @@ export function validarContenido({ perfil, proyectos, habilidades, servicios, so
   habilidades.forEach((g, i) => recorrer(g, `habilidades[${i}]`));
   recorrer(servicios, "servicios");
   recorrer(sobreMi, "sobreMi");
+  recorrer({ ...tienda, productos: [] }, "tienda");
+  for (const p of tienda.productos) recorrer(p, `tienda[${p.slug}]`, p.estado === "borrador" ? borradores : pendientes);
 
   // 2. Proyectos: slugs, destacado, componentes.
   const slugs = new Set<string>();
@@ -140,6 +146,43 @@ export function validarContenido({ perfil, proyectos, habilidades, servicios, so
     errores.push("sobreMi.ruta: exactamente una etapa debe tener estado «ahora».");
   }
 
+  // 4c. Tienda: cada producto con su precio, su enlace de compra y sus archivos.
+  const slugsProducto = new Set<string>();
+  const hoy = new Date().toISOString().slice(0, 10);
+  const enPublico = (ruta: string) => ruta.startsWith("/") && existsSync(join(process.cwd(), "public", ruta));
+  for (const p of tienda.productos) {
+    const r = `tienda[${p.slug}]`;
+    if (!formatoId.test(p.slug)) errores.push(`${r}: el slug debe ir en minúsculas y con guiones.`);
+    if (slugsProducto.has(p.slug)) errores.push(`${r}: el slug está repetido.`);
+    slugsProducto.add(p.slug);
+    if (!Number.isInteger(p.precio) || p.precio <= 0) errores.push(`${r}: el precio debe ser un número entero de pesos.`);
+    if (p.promocion) {
+      const { precio, hasta } = p.promocion;
+      if (!Number.isInteger(precio) || precio <= 0 || precio >= p.precio) {
+        errores.push(`${r}: el precio de promoción debe ser un entero menor que el precio normal.`);
+      }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(hasta) || Number.isNaN(Date.parse(hasta))) {
+        errores.push(`${r}: la promoción debe terminar en una fecha AAAA-MM-DD («${hasta}»).`);
+      } else if (hasta < hoy && p.estado === "disponible") {
+        errores.push(`${r}: la promoción terminó el ${hasta}. Quítala de tienda.ts y cambia el precio en Stripe al normal.`);
+      }
+    }
+    if (typeof p.compra === "string") {
+      if (!p.compra.startsWith("https://buy.stripe.com/")) {
+        errores.push(`${r}: el enlace de compra debe ser un Payment Link de Stripe (https://buy.stripe.com/...).`);
+      } else if (p.compra.includes("/test_") && p.estado === "disponible") {
+        errores.push(`${r}: el enlace de compra es de prueba (test_): no se publica un producto que no cobra de verdad.`);
+      }
+    }
+    if (!Number.isInteger(p.reembolso.dias) || p.reembolso.dias < 0) errores.push(`${r}: los días de reembolso deben ser un entero.`);
+    if (p.imagen && !enPublico(p.imagen.src)) errores.push(`${r}.imagen apunta a «${p.imagen.src}», pero ese archivo no está en public/.`);
+    for (const [campo, ruta] of [["src", p.video?.src], ["poster", p.video?.poster], ["subtitulos", p.video?.subtitulos]] as const) {
+      if (ruta === undefined) continue;
+      if (!ruta.startsWith("https://") && !enPublico(ruta)) errores.push(`${r}.video.${campo} apunta a «${ruta}», pero ese archivo no está en public/.`);
+    }
+    if (p.incluye.length === 0) errores.push(`${r}: di qué incluye el producto.`);
+  }
+
   // 5. Contacto.
   const { correo, cv } = perfil.contacto;
   if (typeof correo === "string" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
@@ -174,6 +217,20 @@ export function validarContenido({ perfil, proyectos, habilidades, servicios, so
     };
     exigirTodo(servicios, "servicios");
     exigirTodo({ ...sobreMi, imagen: { alt: sobreMi.imagen.alt }, ruta: sobreMi.ruta.map((e) => e.nombre) }, "sobreMi");
+    exigirTodo(
+      {
+        ...tienda,
+        productos: tienda.productos
+          .filter((p) => p.estado === "disponible")
+          .map(({ slug, estado, compra, precio, promocion, imagen, video, reembolso, ...textos }) => ({
+            ...textos,
+            reembolso: reembolso.condiciones,
+            imagen: imagen?.alt,
+            video: video?.titulo,
+          })),
+      },
+      "tienda",
+    );
     for (const p of proyectos) {
       const r = `proyectos[${p.slug}]`;
       exigir(p.nombre, `${r}.nombre`);
@@ -209,5 +266,5 @@ export function validarContenido({ perfil, proyectos, habilidades, servicios, so
     habilidades.forEach((g, i) => exigir(g.titulo, `habilidades[${i}].titulo`));
   }
 
-  return { errores, pendientes };
+  return { errores, pendientes, borradores };
 }

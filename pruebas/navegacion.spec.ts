@@ -100,3 +100,21 @@ test.describe("la portada cabe en una pantalla", () => {
     });
   }
 });
+
+test("la tienda solo aparece en el menú cuando tiene productos", async ({ page }) => {
+  const conTienda = paginas.some((ruta) => ruta.endsWith("/tienda/"));
+  await page.goto("/es/");
+  await expect(page.getByRole("navigation", { name: "Secciones" }).getByRole("link", { name: "Tienda" })).toHaveCount(conTienda ? 1 : 0);
+
+  await page.goto("/es/tienda/");
+  if (!conTienda) {
+    // Oculta: sigue existiendo, pero no se indexa.
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    return;
+  }
+  // Con productos: cada uno tiene su página y su botón lleva a Stripe.
+  for (const ruta of paginas.filter((r) => /\/tienda\/[^/]+\/$/.test(r))) {
+    await page.goto(ruta);
+    await expect(page.getByRole("link", { name: "Comprar" }).first()).toHaveAttribute("href", /^https:\/\/buy\.stripe\.com\//);
+  }
+});

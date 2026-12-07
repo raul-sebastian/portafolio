@@ -13,8 +13,9 @@ export interface NodoExplorador {
  * Diagrama de arquitectura navegable: cada componente es una pestaña.
  * Los paneles llegan ya renderizados desde el servidor; aquí solo se elige cuál se ve.
  * Un enlace con #componente-<id> abre ese componente (lo usan las habilidades).
+ * El título visible lo pone la página; aquí `titulo` solo nombra la lista de pestañas.
  */
-export function Explorador({ nodos, titulo, ayuda }: { nodos: NodoExplorador[]; titulo: string; ayuda: string }) {
+export function Explorador({ nodos, titulo }: { nodos: NodoExplorador[]; titulo: string }) {
   const [activo, setActivo] = useState(nodos[0]?.id);
   const base = useId();
   const contenedor = useRef<HTMLDivElement>(null);
@@ -54,17 +55,12 @@ export function Explorador({ nodos, titulo, ayuda }: { nodos: NodoExplorador[]; 
   };
 
   return (
-    <div ref={contenedor} className="flex flex-col gap-6 rounded-2xl border border-borde bg-superficie p-5 sm:p-6">
-      <div className="flex flex-col gap-1">
-        <h3 className="font-mono text-sm font-medium text-suave">{titulo}</h3>
-        <p className="text-sm text-tenue">{ayuda}</p>
-      </div>
-
+    <div ref={contenedor} className="flex scroll-mt-6 flex-col gap-8">
       <div role="tablist" aria-label={titulo} className="flex flex-wrap items-center gap-2">
         {nodos.map((n, i) => {
           const seleccionado = n.id === activo;
           return (
-            <div key={n.id} className="flex min-w-0 flex-[1_1_10.5rem] items-center gap-2">
+            <div key={n.id} className="flex min-w-0 flex-[1_1_9.5rem] items-center gap-2">
               <button
                 ref={(el) => {
                   botones.current[n.id] = el;
@@ -77,10 +73,10 @@ export function Explorador({ nodos, titulo, ayuda }: { nodos: NodoExplorador[]; 
                 tabIndex={seleccionado ? 0 : -1}
                 onClick={() => setActivo(n.id)}
                 onKeyDown={(e) => alTeclear(e, i)}
-                className={`flex min-h-[4.25rem] w-full min-w-0 flex-col justify-center gap-0.5 rounded-xl border px-4 py-3 text-left transition-colors ${
+                className={`flex min-h-[4.25rem] w-full min-w-0 flex-col justify-center gap-0.5 border px-4 py-3 text-left transition-colors ${
                   seleccionado
-                    ? "border-enlace bg-accion-fondo"
-                    : "border-borde bg-fondo hover:border-borde-fuerte hover:bg-superficie-2"
+                    ? "border-enlace bg-accion-fondo shadow-[inset_0_-3px_0_var(--color-senal)]"
+                    : "border-borde-fuerte bg-fondo hover:border-texto"
                 }`}
               >
                 <span className={`font-mono text-xs ${seleccionado ? "text-enlace" : "text-tenue"}`}>{n.tecnologia}</span>
@@ -115,7 +111,7 @@ export function Explorador({ nodos, titulo, ayuda }: { nodos: NodoExplorador[]; 
           aria-labelledby={`${base}-tab-${n.id}`}
           hidden={n.id !== activo}
           tabIndex={0}
-          className="border-t border-borde pt-6 focus-visible:outline-offset-8"
+          className="border-t-2 border-texto pt-8 focus-visible:outline-offset-8"
         >
           {n.panel}
         </div>

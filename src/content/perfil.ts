@@ -13,8 +13,6 @@ export const perfil: Perfil = {
   stackPrincipal: "Next.js · TypeScript · Prisma · PostgreSQL",
   formacion: "Ingeniería en Computación, Centro Universitario UAEM Tianguistenco. Titulación esperada: 2027",
   ubicacion: "Estado de México · Remoto (preferente) o presencial · Abierto a reubicación",
-  // Provisional hasta elegir el nombre de la marca.
-  marca: { monograma: "rs" },
   // Dirección pública actual (Cloudflare Pages). Cámbiala cuando conectes tu dominio.
   sitio: "https://raul-garcia-dev.pages.dev",
   codigoSitio: "https://github.com/raul-sebastian/portafolio",

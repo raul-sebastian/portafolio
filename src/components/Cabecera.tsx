@@ -12,7 +12,7 @@ export function Cabecera({ idioma }: { idioma: Idioma }) {
     "inline-flex min-h-11 items-center text-sm font-medium text-texto underline-offset-[6px] hover:underline max-[379px]:text-[0.8125rem] sm:text-[0.9375rem]";
   return (
     <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-x-3 px-4 py-3 sm:gap-x-4 sm:px-6">
-      <MarcaCabecera nombre={perfil.nombre} monograma={perfil.marca.monograma} oficio={t.nav.oficio} inicio={inicio} />
+      <MarcaCabecera nombre={perfil.nombre} oficio={t.nav.oficio} inicio={inicio} />
       <nav aria-label={t.nav.principal} className="flex items-center gap-x-2.5 min-[380px]:gap-x-3 sm:gap-x-6">
         <Link href={`${inicio}proyectos/`} className={enlace}>
           {t.nav.proyectos}

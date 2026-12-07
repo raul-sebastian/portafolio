@@ -155,15 +155,16 @@
     transform-style: preserve-3d;
     transform: translateZ(var(--z));
     /* Sin opacidad: en una pieza 3D aplanaría los cantos.
-       Al cargar, las capas salen de la placa; luego, en un ciclo de 10 s, respiran dos veces,
-       se juntan y se vuelven a abrir. En el ciclo se mueven a la par (sin escalonar): así
-       ninguna capa atraviesa a otra al bajar. */
+       Al cargar, las capas salen de la placa y respiran dos veces (unos 10 s); luego reposan,
+       para que el dibujo no compita con el mensaje. Nunca se juntan: las etiquetas siempre
+       apuntan a su capa. */
     animation:
       corte-abrir 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--orden) * 110ms) both,
-      corte-ciclo 10s ease-in-out 1.6s infinite;
+      corte-respirar 2.5s ease-in-out calc(1.4s + var(--orden) * 0.2s) 4 alternate;
   }
   .corte-celda {
-    animation: corte-brillo 2.6s ease-in-out calc(var(--i) * 0.4s) infinite alternate;
+    /* Número impar de vueltas y «forwards»: al terminar se quedan encendidas. */
+    animation: corte-brillo 2.4s ease-in-out calc(var(--i) * 0.3s) 5 alternate forwards;
   }
   .corte-etiqueta {
     animation: corte-aparecer 0.6s ease-out calc(0.7s + var(--i) * 0.1s) both;
@@ -213,28 +214,12 @@
     transform: translateZ(var(--z));
   }
 }
-@keyframes corte-ciclo {
-  0%,
-  36%,
-  95%,
-  100% {
+@keyframes corte-respirar {
+  from {
     transform: translateZ(var(--z));
   }
-  18%,
-  53% {
+  to {
     transform: translateZ(calc(var(--z) + var(--flote)));
-  }
-  /* Se juntan en una sola placa y se vuelven a abrir, como al cargar. */
-  70% {
-    transform: translateZ(var(--z));
-    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0);
-  }
-  79% {
-    transform: translateZ(0);
-  }
-  84% {
-    transform: translateZ(0);
-    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 }
 @keyframes corte-brillo {

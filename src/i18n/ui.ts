@@ -48,7 +48,7 @@ const es = {
     permisos: "Permisos",
     permisosNota: "qué puedes ver",
     datos: "Datos",
-    datosNota: "lo que no se pierde",
+    datosNota: "lo que se guarda",
   },
   proyecto: {
     principal: "Proyecto principal",
@@ -156,7 +156,7 @@ const en: Diccionario = {
     permisos: "Permissions",
     permisosNota: "what you can see",
     datos: "Data",
-    datosNota: "what never gets lost",
+    datosNota: "what gets stored",
   },
   proyecto: {
     principal: "Main project",

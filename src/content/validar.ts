@@ -148,12 +148,27 @@ export function validarContenido({ perfil, proyectos, habilidades, servicios, so
 
   // 4c. Tienda: cada producto con su precio, su enlace de compra y sus archivos.
   const slugsProducto = new Set<string>();
+  const productosStripe = new Set<string>();
+  if (!Number.isInteger(tienda.diasDescarga) || tienda.diasDescarga <= 0) errores.push("tienda.diasDescarga debe ser un entero positivo.");
   const hoy = new Date().toISOString().slice(0, 10);
   const enPublico = (ruta: string) => ruta.startsWith("/") && existsSync(join(process.cwd(), "public", ruta));
   for (const p of tienda.productos) {
     const r = `tienda[${p.slug}]`;
     if (!formatoId.test(p.slug)) errores.push(`${r}: el slug debe ir en minúsculas y con guiones.`);
     if (slugsProducto.has(p.slug)) errores.push(`${r}: el slug está repetido.`);
+    if (p.slug === "gracias") errores.push(`${r}: «gracias» está reservado para la página después del pago.`);
+    const { productoStripe, archivo, nombreDescarga } = p.entrega;
+    if (typeof productoStripe === "string") {
+      if (!/^prod_[A-Za-z0-9]+$/.test(productoStripe)) errores.push(`${r}.entrega: el producto de Stripe debe verse como prod_...`);
+      if (productosStripe.has(productoStripe)) errores.push(`${r}.entrega: el producto de Stripe ${productoStripe} está repetido.`);
+      productosStripe.add(productoStripe);
+    }
+    if (!/^[a-z0-9][a-z0-9._-]*(\/[a-z0-9][a-z0-9._-]*)*$/.test(archivo)) {
+      errores.push(`${r}.entrega.archivo: usa minúsculas, números, puntos, guiones y «/» («${archivo}»).`);
+    }
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]*\.[a-z0-9]+$/.test(nombreDescarga)) {
+      errores.push(`${r}.entrega.nombreDescarga: sin acentos ni espacios y con extensión («${nombreDescarga}»).`);
+    }
     slugsProducto.add(p.slug);
     if (!Number.isInteger(p.precio) || p.precio <= 0) errores.push(`${r}: el precio debe ser un número entero de pesos.`);
     if (p.promocion) {
@@ -222,7 +237,7 @@ export function validarContenido({ perfil, proyectos, habilidades, servicios, so
         ...tienda,
         productos: tienda.productos
           .filter((p) => p.estado === "disponible")
-          .map(({ slug, estado, compra, precio, promocion, imagen, video, reembolso, ...textos }) => ({
+          .map(({ slug, estado, compra, entrega, precio, promocion, imagen, video, reembolso, ...textos }) => ({
             ...textos,
             reembolso: reembolso.condiciones,
             imagen: imagen?.alt,

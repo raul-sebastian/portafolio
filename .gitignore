@@ -13,3 +13,6 @@ playwright-report/
 
 # Lo escribe `next dev` en cada arranque
 AGENTS.md
+
+# Estado local de wrangler (Cloudflare), si pruebas las funciones en tu máquina
+.wrangler/

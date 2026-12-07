@@ -240,6 +240,15 @@ export interface Producto {
   promocion?: { precio: number; /** Último día, AAAA-MM-DD. */ hasta: string };
   /** Payment Link de Stripe (https://buy.stripe.com/...). Uno de prueba (test_) solo vale en borrador. */
   compra: string | Pendiente;
+  /** Qué se entrega después del pago. Lo usan las funciones de functions/api/. */
+  entrega: {
+    /** Id del producto en Stripe (prod_...): se compara con lo que de verdad se pagó. */
+    productoStripe: string | Pendiente;
+    /** Ruta del archivo dentro del almacén privado R2 (no está en public/), p. ej. "finanzas/v1.xlsx". */
+    archivo: string;
+    /** Nombre con el que se descarga: letras sin acentos, números, puntos y guiones. */
+    nombreDescarga: string;
+  };
   reembolso: { dias: number; condiciones: Texto };
   licencia: Texto;
   /** Aviso visible, p. ej. «no es asesoría financiera». */
@@ -257,5 +266,7 @@ export interface Tienda {
   notaPrecio: Texto;
   /** Lo que se ve en /tienda/ mientras no hay productos disponibles (la página no se indexa). */
   vacia: Texto;
+  /** Días que funciona el enlace de descarga después de pagar. */
+  diasDescarga: number;
   productos: Producto[];
 }

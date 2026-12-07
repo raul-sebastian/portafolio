@@ -7,8 +7,9 @@ import type { Tienda } from "./tipos";
 export const tienda: Tienda = {
   titulo: "Herramientas que construyo para que las uses tú.",
   bajada: "Productos digitales que diseño y programo yo. Pagas una vez y son tuyos.",
-  notaPrecio: "Precio final en pesos mexicanos. Pago único y seguro con Stripe.",
+  notaPrecio: "Precio final en pesos mexicanos. Pago único con tarjeta, seguro con Stripe.",
   vacia: "Todavía no hay productos a la venta. El primero está en camino.",
+  diasDescarga: 30,
   productos: [
     {
       slug: "sistema-finanzas-personales",
@@ -41,6 +42,11 @@ export const tienda: Tienda = {
       precio: 299,
       promocion: { precio: 199, hasta: "2027-01-15" },
       compra: pendiente("Payment Link de Stripe, de la cuenta nueva a tu nombre (no la de AtomicCurious)"),
+      entrega: {
+        productoStripe: pendiente("Id del producto en Stripe (prod_...): Catálogo de productos → el producto → arriba a la derecha"),
+        archivo: "finanzas/sistema-finanzas-personales-v1.xlsx",
+        nombreDescarga: "Sistema-de-Finanzas-Personales.xlsx",
+      },
       reembolso: {
         dias: 14,
         condiciones: "Si en los primeros 14 días el sistema no te sirve, escríbeme y te devuelvo tu dinero completo.",
@@ -50,7 +56,8 @@ export const tienda: Tienda = {
       preguntas: [
         {
           pregunta: "¿Cómo lo recibo?",
-          respuesta: pendiente("Se define con la entrega por Stripe (siguiente parche)"),
+          respuesta:
+            "Al terminar el pago, Stripe te regresa a una página de este sitio donde lo descargas. El enlace funciona 30 días y el recibo te llega por correo. Si pierdes el archivo, escríbeme con el correo con el que pagaste.",
         },
         {
           pregunta: "¿Necesito saber mucho de Excel?",

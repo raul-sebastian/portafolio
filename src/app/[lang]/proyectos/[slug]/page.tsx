@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Banda } from "@/components/Banda";
 import { Contacto } from "@/components/Contacto";
+import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { Etiqueta } from "@/components/Etiqueta";
 import { titulo2 } from "@/components/estilos";
 import { ExploradorProyecto } from "@/components/ExploradorProyecto";
@@ -11,6 +12,7 @@ import { Nivel } from "@/components/Nivel";
 import { MarcaPendiente, Txt, textoPlano } from "@/components/Txt";
 import { perfil, proyectosConCaso } from "@/content";
 import { imagenCompartir } from "@/content/compartir";
+import { datosCaso } from "@/content/datos-estructurados";
 import { esPendiente } from "@/content/pendiente";
 import type { Idioma } from "@/i18n/config";
 import { idiomasPublicados } from "@/i18n/config";
@@ -62,6 +64,7 @@ export default async function CasoDeEstudio({ params }: { params: Params }) {
 
   return (
     <article>
+      <DatosEstructurados datos={datosCaso(p, idioma)} />
       {/* N0: qué es, en una pantalla. */}
       <Banda tono="n0" className="flex flex-col gap-6 pb-16 pt-6 sm:pt-8">
         <Link href={`/${idioma}/proyectos/`} className="inline-flex min-h-11 items-center self-start text-[0.9375rem] text-suave hover:text-texto">
